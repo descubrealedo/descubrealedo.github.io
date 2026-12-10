@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descubre Aledo — De aquí, de toda la vida</title>
+  <meta name="description" content="Los comercios y servicios de Aledo (Murcia) en un solo sitio: horarios, cómo llegar y reseñas.">
+  <meta property="og:title" content="Descubre Aledo">
+  <meta property="og:description" content="De aquí, de toda la vida. Los comercios de Aledo en un solo sitio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="portada">
+    <div class="portada__contenido">
+      <p class="portada__antetitulo">Aledo · Murcia</p>
+      <h1>Descubre <span>Aledo</span></h1>
+      <p class="portada__lema">«De aquí, de toda la vida»</p>
+      <p class="portada__texto">Los comercios y servicios del pueblo en un solo sitio: qué hay, cuándo abre y cómo llegar.</p>
+      <a class="boton boton--claro" href="#directorio">Ver el directorio</a>
+    </div>
+  </header>
+
+  <main id="directorio" class="directorio">
+    <div class="buscador">
+      <label class="visualmente-oculto" for="busqueda">Buscar negocio</label>
+      <input id="busqueda" type="search" placeholder="Busca: pan, bar, casa rural…" autocomplete="off">
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por sector"></div>
+    </div>
+
+    <p id="contador" class="contador" aria-live="polite"></p>
+    <ul id="lista" class="lista"></ul>
+    <p id="vacio" class="vacio" hidden>No hay nada con esa búsqueda. ¿Falta algún negocio? Avísanos abajo 👇</p>
+  </main>
+
+  <section class="cta">
+    <h2>¿Tienes un negocio en Aledo?</h2>
+    <p>Aparecer en Descubre Aledo es <strong>gratis</strong>. Rellena un formulario de un minuto y nosotros hacemos el resto.</p>
+    <a id="enlace-formulario" class="boton" href="#" target="_blank" rel="noopener">Pide tu ficha gratis</a>
+  </section>
+
+  <footer class="pie">
+    <p>Descubre Aledo · Hecho en Aledo con cariño</p>
+  </footer>
+
+  <script src="negocios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
