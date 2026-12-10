@@ -107,5 +107,230 @@ window.NEGOCIOS = [
     facebook: "",
     foto: "fotos/miguel.png",
     icono: "🛒"
+  },
+
+  // ---------------------------------------------------------------
+  //  Añadidos el 2026-12-10 desde Google Maps (elegidos por Jesús).
+  //  Horarios sacados de Google: pendientes de confirmar en persona.
+  //  Sin foto todavía: sale el icono hasta tener una del negocio.
+  // ---------------------------------------------------------------
+  {
+    nombre: "Origen Taberna",
+    sector: "Bares y restaurantes",
+    descripcion: "Taberna en plena Plaza de la Diputación, en el casco antiguo. De las mejor valoradas del pueblo por la gente que pasa por allí.",
+    horario: "Consulta el horario por teléfono.",
+    horarioConfirmado: false,
+    telefono: "+34621257930",
+    direccion: "Plaza de la Diputación, 6, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/ORIGEN+TABERNA/@37.795696,-1.5732605,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "🍽️"
+  },
+  {
+    nombre: "D'Tapeo Bar",
+    sector: "Bares y restaurantes",
+    descripcion: "Bar de tapeo en la calle Lorca. Abre temprano para el café y los fines de semana alarga hasta la madrugada.",
+    horario: "Domingo a jueves: 7:00–21:00. Viernes y sábado: 7:00–1:00.",
+    horarioConfirmado: false,
+    telefono: "",
+    direccion: "Calle Lorca, 1, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/D'TAPEO+BAR/@37.7953432,-1.572655,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "🍺"
+  },
+  {
+    nombre: "Panadería Isabel Cánovas",
+    sector: "Tiendas",
+    descripcion: "El pan de cada día en Aledo. Panadería de toda la vida en la calle Colón, abierta desde primera hora.",
+    horario: "Lunes a sábado: 6:00–14:00. Domingo: cerrado.",
+    horarioConfirmado: false,
+    telefono: "+34968484424",
+    direccion: "Calle Colón, 12, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Isabel+C%C3%A1novas+S%C3%A1nchez/@37.7931807,-1.572485,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "🥖"
+  },
+  {
+    nombre: "Frutería Plaza de la Fuente",
+    sector: "Tiendas",
+    descripcion: "Fruta y verdura en la Plaza de la Fuente. Para la compra fresca sin salir del pueblo.",
+    horario: "Lunes a sábado: 9:00–14:00. Domingo: cerrado.",
+    horarioConfirmado: false,
+    telefono: "",
+    direccion: "Calle Fuente, 1, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/FRUTER%C3%8DA+PLAZA+DE+LA+FUENTE/@37.7939487,-1.5726855,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "🍊"
+  },
+  {
+    nombre: "Farmacia Martín Rodríguez",
+    sector: "Servicios",
+    descripcion: "La farmacia del pueblo, en la calle Quintana. También parafarmacia.",
+    horario: "Lunes a viernes: 9:30–14:00 y 17:00–20:00. Sábado: 9:30–14:00. Domingo: cerrado.",
+    horarioConfirmado: false,
+    telefono: "+34968142878",
+    direccion: "Calle Quintana, 9, bajo, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Farmacia+Mart%C3%ADn+Rodr%C3%ADguez/@37.7944457,-1.5733809,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "💊"
+  },
+  {
+    nombre: "Gasolinera de Aledo",
+    sector: "Servicios",
+    descripcion: "Estación de servicio a la entrada del pueblo, en la carretera C-21. Combustible y tienda con lo básico.",
+    horario: "Lunes a viernes: 7:00–22:00. Sábado: 7:00–21:00. Domingo: 8:00–20:00.",
+    horarioConfirmado: false,
+    telefono: "",
+    direccion: "Carretera C-21, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/E.S.+Aledo/@37.7976229,-1.5758404,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "⛽"
+  },
+  {
+    nombre: "Cerámica de Aledo",
+    sector: "Tiendas",
+    descripcion: "Cooperativa de cerámica en Las Canales. Piezas hechas aquí, para casa o para regalar.",
+    horario: "Consulta el horario antes de ir.",
+    horarioConfirmado: false,
+    telefono: "",
+    direccion: "Las Canales, 20, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Cer%C3%A1mica+de+Aledo+S.Coop.Ltda./@37.7957813,-1.5810026,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "🏺"
+  },
+  {
+    nombre: "Aledorural",
+    sector: "Alojamientos",
+    descripcion: "Cabañas de madera con piscina en la calle Escuelas, dentro del pueblo. Para visitar Aledo andando, sin tener que coger el coche.",
+    horario: "Con reserva previa. Salida hasta las 11:00.",
+    horarioConfirmado: false,
+    telefono: "+34609808532",
+    direccion: "Calle Escuelas, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Aledorural/@37.794158,-1.5791405,17z",
+    web: "https://aledorural.com/",
+    instagram: "", facebook: "",
+    foto: "fotos/aledorural.jpg", // de su web
+
+    icono: "🏠"
+  },
+  {
+    nombre: "Casa Rural Los Faroles",
+    sector: "Alojamientos",
+    descripcion: "Casa rural entera para alquilar, con nueve plazas, en la calle Librilla (Montisol). Para venir en familia o con amigos.",
+    horario: "Con reserva previa.",
+    horarioConfirmado: false,
+    telefono: "+34622104454", // teléfono de reservas de su web (Google pone 606 09 94 13)
+    direccion: "Calle Librilla, 3, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Casa+Rural+Los+Faroles/@37.7933977,-1.559698,17z",
+    web: "https://sites.google.com/view/casa-rural-los-faroles/p%C3%A1gina-principal",
+    instagram: "", facebook: "",
+    foto: "",
+    icono: "🏠"
+  },
+  {
+    nombre: "Casa Rural Los Albares",
+    sector: "Alojamientos",
+    descripcion: "Casa rural en el paraje de Los Albares, en pleno campo de Aledo.",
+    horario: "Con reserva previa.",
+    horarioConfirmado: false,
+    telefono: "",
+    direccion: "Paraje Los Albares, s/n, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/CASA+RURAL+LOS+ALBARES/@37.7792455,-1.5858533,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "🏠"
+  },
+  {
+    nombre: "Espuña Walks Casa Los Arcos",
+    sector: "Alojamientos",
+    descripcion: "Apartamento vacacional en la sierra, camino de Sierra Espuña. Buen punto de partida para rutas a pie.",
+    horario: "Con reserva previa.",
+    horarioConfirmado: false,
+    telefono: "+34642683265",
+    direccion: "Lugar Sierra, 65, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Espu%C3%B1a+Walks+Casa+Los+Arcos/@37.8151695,-1.5672715,17z",
+    web: "", // su "web" redirige a una página de reservas ajena (hotelmania)
+    instagram: "", facebook: "",
+    foto: "",
+    icono: "🥾"
+  },
+  {
+    nombre: "Allianz Seguros – Asesores Garvic",
+    sector: "Servicios",
+    descripcion: "Agencia de seguros en la calle Marqueses de Aledo. Seguros de coche, casa, campo y negocio sin salir del pueblo.",
+    horario: "Lunes a viernes: 9:00–19:00. Sábado y domingo: cerrado.",
+    horarioConfirmado: false,
+    telefono: "+34968484446",
+    direccion: "Calle Marqueses de Aledo, 16, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Allianz+Seguros+-+Agencia+Asesores+Garvic+S.L./@37.7942403,-1.572484,17z",
+    web: "https://www.allianz.es/agencia/asesores-garvic.html",
+    instagram: "", facebook: "",
+    foto: "",
+    icono: "🛡️"
+  },
+  {
+    nombre: "Agroset",
+    sector: "Campo y empresas",
+    descripcion: "Empresa agrícola con oficinas en la carretera de Lorca.",
+    horario: "Consulta el horario antes de ir.",
+    horarioConfirmado: false,
+    telefono: "",
+    direccion: "Carretera a Lorca, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Agroset/@37.7973669,-1.5762827,17z",
+    web: "", instagram: "", facebook: "",
+    foto: "",
+    icono: "🚜"
+  },
+  {
+    nombre: "Agrícola Zúñiga",
+    sector: "Campo y empresas",
+    descripcion: "Empresa de frutas y hortalizas en Noniay, pedanía de Aledo.",
+    horario: "Consulta el horario antes de ir.",
+    horarioConfirmado: false,
+    telefono: "+34679474953",
+    direccion: "Paraje Noniay, 5 bis, 30859 Aledo, Murcia",
+    resenas: "https://www.google.com/maps/place/Agr%C3%ADcola+Z%C3%BA%C3%B1iga/@37.7844812,-1.5983742,17z",
+    web: "https://agricolazuniga.com/",
+    instagram: "", facebook: "",
+    foto: "fotos/zuniga.jpg", // de su web
+
+    icono: "🥬"
+  },
+  {
+    nombre: "Finca Caruana",
+    sector: "Bares y restaurantes",
+    descripcion: "Restaurante, centro de actividades y campamentos en la sierra, a un paso de Aledo. Para comer en el campo o pasar el día con críos.",
+    horario: "Consulta el horario por teléfono.",
+    horarioConfirmado: false,
+    telefono: "+34968484621",
+    direccion: "Santa Leocadia - La Sierra, 30850 Totana, Murcia",
+    resenas: "https://www.google.com/maps/place/Restaurante,+Centro+de+Actividades+y+Campamentos+Finca+Caruana/@37.8244899,-1.5996724,17z",
+    web: "https://www.fincacaruana.es/",
+    instagram: "", facebook: "",
+    foto: "fotos/caruana.jpg", // de su web
+
+    icono: "🌳"
+  },
+  {
+    nombre: "Restaurante Los Donceles",
+    sector: "Bares y restaurantes",
+    descripcion: "Restaurante de cocina de siempre en Las Alquerías, dentro del Parque Regional de Sierra Espuña. Parada clásica después de una ruta.",
+    horario: "Miércoles a viernes: 10:00–17:00. Sábado y domingo: 9:00–18:00. Lunes y martes: cerrado.",
+    horarioConfirmado: false,
+    telefono: "+34692140375",
+    direccion: "Las Alquerías, Parque Regional de Sierra Espuña, 30859 Totana, Murcia",
+    resenas: "https://www.google.com/maps/place/Restaurante+Los+Donceles/@37.8342763,-1.5794903,17z",
+    web: "https://restaurantelosdonceles.com/",
+    instagram: "", facebook: "",
+    foto: "fotos/donceles.jpg", // de su web
+
+    icono: "🍲"
   }
 ];
