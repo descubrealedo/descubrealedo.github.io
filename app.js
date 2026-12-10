@@ -52,13 +52,16 @@
     if (d) d.classList.toggle("abierta");
   });
 
+  // Dirección propia de cada ficha: descubrealedo.es/#arrabal-taberna (la usan los QR y NFC)
+  const slug = (t) => normalizar(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
   function ficha(n) {
     const mapa = n.direccion ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n.nombre + ", " + n.direccion) : "";
     const imagen = n.foto
       ? `<img src="${escapar(n.foto)}" alt="${escapar(n.nombre)}" loading="lazy">`
       : `<span aria-hidden="true">${escapar(n.icono || "🏪")}</span>`;
     return `
-      <li class="ficha">
+      <li class="ficha" id="${slug(n.nombre)}">
         <div class="ficha__imagen${n.fotoEsLogo ? " ficha__imagen--logo" : ""}">${imagen}</div>
         <div class="ficha__cuerpo">
           <span class="ficha__sector">${escapar(n.sector)}</span>
@@ -89,4 +92,16 @@
 
   busqueda.addEventListener("input", pintar);
   pintar();
+
+  // Si se llega con #nombre-del-negocio, ir a esa ficha y resaltarla
+  function irAFicha() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    document.querySelectorAll(".ficha.destacada").forEach((f) => f.classList.remove("destacada"));
+    el.classList.add("destacada");
+    el.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  window.addEventListener("hashchange", irAFicha);
+  setTimeout(irAFicha, 300);
 })();

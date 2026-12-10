@@ -86,6 +86,9 @@ h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.1; margin: 0;
   background: var(--papel); border: 1px solid var(--borde); border-radius: var(--radio);
   box-shadow: var(--sombra); overflow: hidden; display: flex; flex-direction: column;
 }
+/* Ficha a la que se llega desde un QR (descubrealedo.es/#nombre) */
+.ficha { scroll-margin-top: 140px; }
+.ficha.destacada { outline: 3px solid var(--tierra); outline-offset: 2px; }
 .ficha__imagen {
   aspect-ratio: 16 / 9; background: linear-gradient(135deg, #efe3cf, #e2cfae);
   display: grid; place-items: center; font-size: 3.2rem;

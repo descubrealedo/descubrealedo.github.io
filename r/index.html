@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Descubre Aledo</title>
+<style>body{font-family:system-ui,sans-serif;background:#f7f1e6;color:#2b2420;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#9c4a2b}</style>
+</head>
+<body>
+<!-- Redirección de las tablillas QR/NFC: descubrealedo.es/r/#nombre-del-negocio → sus reseñas de Google.
+     Si el enlace de reseñas cambia, se cambia en negocios.js y la tablilla sigue valiendo. -->
+<p>Abriendo… <br><a href="/">Ir a Descubre Aledo</a></p>
+<script src="../negocios.js"></script>
+<script>
+  const normalizar = (t) => (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const slug = (t) => normalizar(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const id = decodeURIComponent(location.hash.slice(1));
+  const n = (window.NEGOCIOS || []).find((x) => slug(x.nombre) === id);
+  location.replace(n && n.resenas ? n.resenas : "/" + (n ? "#" + id : ""));
+</script>
+</body>
+</html>

@@ -1,2 +1,4 @@
 # Solo para previsualizar en local
 servir.ps1
+# Hojas para imprimir (pegatinas, hojas de visita): no se publican
+imprimir/
