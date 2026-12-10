@@ -17,7 +17,11 @@
   const slug = (t) => normalizar(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const id = decodeURIComponent(location.hash.slice(1));
   const n = (window.NEGOCIOS || []).find((x) => slug(x.nombre) === id);
-  location.replace(n && n.resenas ? n.resenas : "/" + (n ? "#" + id : ""));
+  // Los enlaces "maps/place/Nombre/@coordenadas" abren el mapa vacío: se busca por nombre + dirección.
+  const destino = !n ? "/"
+    : n.resenas && n.resenas.includes("writereview") ? n.resenas
+    : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n.nombre + ", " + (n.direccion || "Aledo"));
+  location.replace(destino);
 </script>
 </body>
 </html>

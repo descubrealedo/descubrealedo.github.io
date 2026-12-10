@@ -73,7 +73,7 @@
           <div class="ficha__acciones">
             ${accion("📞 Llamar", n.telefono ? "tel:" + n.telefono : "")}
             ${accion("📍 Cómo llegar", mapa, true)}
-            ${accion("⭐ Reseñas", n.resenas, true)}
+            ${accion("⭐ Reseñas", n.resenas && n.resenas.includes("writereview") ? n.resenas : (n.resenas ? mapa : ""), true)}
           </div>
         </div>
       </li>`;
