@@ -23,8 +23,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..600&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
-<link rel="stylesheet" href="assets/system.css?v=5">
-<link rel="stylesheet" href="assets/motion/motion.css?v=5">
+<link rel="stylesheet" href="assets/system.css?v=6">
+<link rel="stylesheet" href="assets/motion/motion.css?v=6">
 <style>
 :root {
   --p-bg: #ecebe7; --p-surface: #e1dfd9; --p-ink: #38450f; --p-muted: #5a6537;
@@ -94,34 +94,48 @@ footer.closing { height: auto !important; }
 .chip__count { margin-left: -3px; font-weight: 400; opacity: .8; font-variant-numeric: tabular-nums; }
 
 .grid-biz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; margin: 0; padding: 0; list-style: none; }
-@media (max-width: 1023px) { .grid-biz { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 639px) { .grid-biz { grid-template-columns: 1fr; } }
-.biz { --c: var(--ink); display: grid; align-content: start; border-radius: 18px; background: #fff; overflow: hidden;
-  box-shadow: 0 1px 2px rgba(56,69,15,.06), 0 8px 24px -16px rgba(56,69,15,.25);
-  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+@media (max-width: 1099px) { .grid-biz { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .grid-biz { grid-template-columns: 1fr; gap: 12px; } }
+.biz { --c: var(--ink); position: relative; isolation: isolate; container: business / inline-size;
+  display: grid; grid-template-rows: auto 1fr; border-radius: 26px; background: #fff; padding: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  transition: translate 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
   animation: card-in 320ms var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 9) * 35ms); }
 @keyframes card-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
-.biz:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(56,69,15,.06), 0 22px 40px -20px rgba(56,69,15,.4); }
+.biz:hover { translate: 0 -3px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.2); }
 .biz.is-flash { box-shadow: 0 0 0 3px var(--c), 0 22px 40px -20px rgba(56,69,15,.4); }
-.biz__pic { position: relative; aspect-ratio: 16 / 11; margin: 0; overflow: hidden; background: var(--c); }
-.biz__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
-.biz:hover .biz__pic img { transform: scale(1.04); }
+.biz__pic { position: relative; display: grid; align-self: start; aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border-radius: 20px; background: var(--c); }
+.biz__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.biz:hover .biz__pic img { transform: scale(1.05); }
 .biz__tile { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.95);
   background: radial-gradient(120% 90% at 85% 10%, rgba(255,255,255,.16), transparent 55%), var(--c); }
 .biz__tile .ini { position: absolute; right: -0.06em; bottom: -0.28em; font: 400 220px/1 var(--font-display); color: rgba(255,255,255,.12); letter-spacing: -0.05em; pointer-events: none; }
 .biz__tile svg { width: 64px; height: 64px; transition: transform 400ms var(--ease-out); }
 .biz:hover .biz__tile svg { transform: translateY(-4px) rotate(-4deg); }
-.tag { position: absolute; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
+.tag { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
   background: rgba(255,255,255,.94); color: var(--ink); font: 600 12px/1 var(--font-text); letter-spacing: .02em; }
-.biz__body { display: grid; gap: 10px; padding: 20px 20px 22px; }
-.biz h3 { margin: 0; font: 400 25px/1.1 var(--font-display); letter-spacing: -0.02em; }
-.biz__place { display: flex; align-items: flex-start; gap: 6px; margin: -4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.biz__body { display: grid; grid-template-rows: auto auto auto 1fr auto; min-width: 0; gap: 7px; padding: 12px 8px 8px; }
+.biz__body .tag { justify-self: start; background: var(--bg); }
+.biz h3 { margin: 0; font: 400 24px/1.16 var(--font-display); letter-spacing: -0.02em; text-wrap: initial; }
+.biz h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 26px; }
+.biz h3 a:focus-visible { outline: none; }
+.biz h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
+.biz__place { display: flex; align-items: flex-start; gap: 5px; color: var(--muted); font-size: 14px; line-height: 1.35; }
 .biz__place svg { flex: none; margin-top: 2px; }
-.biz__desc { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.biz__hours { display: flex; gap: 8px; margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
-.biz__hours svg { flex: none; margin-top: 2px; color: var(--c); }
-.biz__hours small { display: block; color: var(--clay); font-size: 12px; font-weight: 600; }
-.biz__actions { display: flex; gap: 8px; margin-top: 6px; }
+.biz__hours { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 3px 6px; margin: 0; }
+.biz__today { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 7px;
+  background: color-mix(in oklab, var(--ink) 10%, white); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.25; }
+.biz__today svg { flex: none; width: 14px; height: 14px; }
+.biz__today--muted { color: var(--muted); background: var(--bg); }
+.biz__hours small { color: var(--muted); font-size: 11px; }
+.biz__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 4px; }
+.biz__actions .act { position: relative; z-index: 2; padding: 0 3px; border: 0; font-size: 13px; }
+.biz__actions .act svg { flex: none; }
+.biz__actions .act:disabled { background: var(--bg); color: var(--muted); opacity: .65; }
+.biz__actions .act:focus-visible { border-radius: 12px; }
+@container business (width < 324px) {
+  .biz__actions .act:not(.act--main) .act__label { display: none; }
+}
 .act { flex: 1 1 auto; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 8px; border-radius: 12px;
   font: 600 14px/1 var(--font-text); text-decoration: none; color: var(--ink); background: var(--surface);
   transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
@@ -212,12 +226,32 @@ footer.closing { height: auto !important; }
   box-shadow: 0 6px 14px -4px rgba(0,0,0,.45); display: grid; place-items: center; transition: transform 200ms var(--ease-out); }
 .pin__num { transform: rotate(45deg); color: #fff; font: 600 16px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .leaflet-marker-icon:hover .pin, .pin.is-on { transform: rotate(-45deg) scale(1.18); }
-.biz__pin { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center;
-  padding: 0; border: 0; background: transparent; cursor: pointer; transition: transform 200ms var(--ease-out); }
+.biz__pin { position: relative; z-index: 2; align-self: start; justify-self: end; margin: 8px; width: 44px; height: 44px; display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transition: transform 200ms var(--ease-out); }
 .biz__pin .pin { width: 36px; height: 36px; }
+.biz__pin:disabled { pointer-events: none; }
 .biz__pin:enabled:is(:hover, :focus-visible) { transform: scale(1.08); }
 .biz__pin:enabled:active { transform: scale(.95); }
-.biz__pin:focus-visible { box-shadow: 0 0 0 2px #fff; }
+.biz__pin:focus-visible { outline-color: #fff; box-shadow: 0 0 0 2px var(--ink); border-radius: 50%; }
+@media (max-width: 639px) {
+  .biz { grid-template: auto / 112px minmax(0, 1fr); gap: 12px; }
+  .biz__pic { width: 112px; height: 112px; aspect-ratio: 1; border-radius: 16px; }
+  .biz__pic .biz__tile svg { width: 36px; height: 36px; }
+  .biz__pic .biz__tile .ini { font-size: 120px; }
+  .biz__pin { justify-self: start; margin: 1px; }
+  .biz__pin .pin { width: 26px; height: 26px; }
+  .biz__pin .pin__num { font-size: 12px; }
+  .biz__body { grid-template-rows: auto; align-content: start; gap: 4px; padding: 4px 0 0; }
+  .biz__body .tag { padding: 0; border-radius: 0; background: none; color: color-mix(in oklab, var(--c) 72%, var(--ink)); line-height: 1.2; }
+  .biz__body .dot { display: none; }
+  .biz h3 { font-size: 20px; }
+  .biz__place { font-size: 13px; }
+  .biz__place svg { width: 13px; height: 13px; }
+  .biz__actions { grid-template-columns: repeat(3, 44px); justify-content: space-between; max-width: 148px; gap: 0; }
+  .biz__actions .act, .biz__actions .act:focus-visible { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+  .biz__actions .act svg { width: 18px; height: 18px; }
+  .biz__actions .act__label { display: none; }
+}
 .leaflet-popup-content-wrapper { border-radius: 18px; padding: 0; overflow: hidden; box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); }
 .leaflet-popup-content { margin: 0; width: 240px !important; font-family: var(--font-text); }
 .pop__pic { height: 120px; background: var(--c); position: relative; }
@@ -232,13 +266,6 @@ footer.closing { height: auto !important; }
   color: var(--bg) !important; text-decoration: none; font: 600 14px/1 var(--font-text); }
 .leaflet-container a.leaflet-popup-close-button { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6); top: 6px; right: 6px; }
 .map-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
-/* ---------- tarjeta: foto y nombre llevan a la ficha ---------- */
-.biz__open { position: absolute; inset: 0; color: inherit; text-decoration: none; }
-.biz h3 a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 300ms var(--ease-out); }
-.biz:hover h3 a { background-size: 100% 1.5px; }
-.biz__more { display: inline-flex; align-items: center; gap: 6px; font: 600 14px/1 var(--font-text); color: var(--c); text-decoration: none; margin-top: 2px; }
-.biz__more svg { transition: transform 200ms var(--ease-out); }
-.biz__more:hover svg { transform: translateX(3px); }
 
 /* ---------- FICHA POR DENTRO (se abre con descubrealedo.es/#nombre, como los QR) ---------- */
 .det { position: fixed; inset: 0; z-index: 100; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); --c: var(--ink);
@@ -394,6 +421,7 @@ body.det-open { overflow: hidden; }
   width: 9px; height: 9px; border-radius: 50%; background: var(--clay); transform: translateX(-50%); }
 .history__timeline strong { font: 400 clamp(28px, 3.2vw, 44px)/1 var(--font-display); letter-spacing: -.02em; }
 .history__timeline p { margin: 0; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.5; color: var(--muted); }
+.history__actions { margin-top: var(--s-4); }
 .history__link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600;
   text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 767px) {
@@ -401,7 +429,9 @@ body.det-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .biz:hover, .biz:hover .biz__pic img, .biz:hover .biz__tile svg { translate: none; transform: none; }
 }
 </style>
 </head>
@@ -413,7 +443,7 @@ body.det-open { overflow: hidden; }
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#directorio">Negocios</a></div>
       <div class="nav__item"><a class="nav__link" href="#directorio" data-to-map>Mapa</a></div>
-      <div class="nav__item"><a class="nav__link" href="#historia">Historia</a></div>
+      <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
       <div class="nav__item"><a class="nav__link" href="#quienes">Quiénes somos</a></div>
       <div class="nav__item"><a class="nav__link" href="#rincones">Qué ver</a></div>
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="#ficha">Tu negocio</a></div>
@@ -461,7 +491,7 @@ body.det-open { overflow: hidden; }
               <strong>El mapa</strong>
               <span>Todos en el mismo mapa</span>
             </a>
-            <a class="hx__tile" href="#historia">
+            <a class="hx__tile" href="historia.html">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10L3 8V4h4v3h3V4h4v3h3V4h4v4l-2 2v11H5Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg>
               <strong>Un poco de historia</strong>
               <span>Del castillo a hoy</span>
@@ -516,7 +546,10 @@ body.det-open { overflow: hidden; }
           <li><strong>1988</strong><p>El casco antiguo se declara Conjunto Histórico, Bien de Interés Cultural.</p></li>
           <li><strong>Hoy</strong><p>Unos mil vecinos, la torre, la muralla, el mirador y la sierra al lado. Y sus bares, tiendas y casas rurales, que están más abajo.</p></li>
         </ol>
-        <a class="history__link" href="#directorio">Ver los negocios ↓</a>
+        <div class="btn-row history__actions">
+          <a class="btn btn--primary" href="historia.html">Conoce toda la historia</a>
+          <a class="history__link" href="#directorio">o ver los negocios ↓</a>
+        </div>
       </div>
     </div>
   </section>
@@ -600,7 +633,7 @@ body.det-open { overflow: hidden; }
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="negocios.js?v=5"></script>
+<script src="negocios.js?v=6"></script>
 <script>
 (function () {
   var N = (window.NEGOCIOS || []).slice();
@@ -681,12 +714,19 @@ body.det-open { overflow: hidden; }
       : '<div class="biz__tile"><span class="ini" aria-hidden="true">' + esc(inicial(n)) + '</span>' + S(n).i + '</div>';
   }
   function mapUrl(n) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(n.nombre + ', ' + n.direccion); }
-  function acciones(n) {
-    var a = [];
-    if (n.telefono) a.push('<a class="act act--main" href="tel:' + esc(n.telefono) + '">' + IPHONE + 'Llamar</a>');
-    if (n.direccion) a.push('<a class="act" target="_blank" rel="noopener" href="' + mapUrl(n) + '">' + IPIN + 'Cómo llegar</a>');
-    if (n.resenas) a.push('<a class="act" target="_blank" rel="noopener" href="' + esc(n.resenas) + '">' + ISTAR + 'Reseñas</a>');
-    return a;
+  function acciones(n, enLista) {
+    function accion(label, icon, href, principal) {
+      var clase = principal ? 'act act--main' : 'act';
+      var attrs = ' class="' + clase + '" aria-label="' + label + '"';
+      var contenido = icon + '<span class="act__label">' + label + '</span>';
+      if (!href) return enLista ? '<button' + attrs + ' type="button" disabled>' + contenido + '</button>' : '';
+      return '<a' + attrs + (principal ? '' : ' target="_blank" rel="noopener"') + ' href="' + esc(href) + '">' + contenido + '</a>';
+    }
+    return [
+      accion('Llamar', IPHONE, n.telefono && 'tel:' + n.telefono, true),
+      accion('Cómo llegar', IPIN, n.direccion && mapUrl(n)),
+      accion('Reseñas', ISTAR, n.resenas)
+    ].join('');
   }
   var CENTRO = [37.7945, -1.5730];
   function tienePunto(n) { return Number.isFinite(n.lat) && Number.isFinite(n.lng); }
@@ -704,16 +744,19 @@ body.det-open { overflow: hidden; }
   function ficha(n, i) {
     var s = S(n), k = '#' + key(n.nombre);
     var sitio = lugar(n);
-    var a = acciones(n);
-    var h = n.horario ? '<p class="biz__hours">' + ICLOCK + '<span>' + esc(n.horario) + (n.horarioConfirmado ? '' : '<small>Horario por confirmar</small>') + '</span></p>' : '';
+    var segmento = lineasHorario(n).find(hoyEn) || '';
+    var cerrado = /cerrado/i.test(segmento);
+    var separador = segmento.indexOf(':');
+    var horas = separador === -1 ? '' : segmento.slice(separador + 1).trim();
+    var textoHoy = cerrado ? 'Hoy cerrado' : horas ? 'Hoy · ' + horas : 'Ver horario';
     return '<li class="biz" id="' + slug(n.nombre) + '" style="--c:' + s.c + ';--i:' + i + '">' +
-      '<figure class="biz__pic"><a class="biz__open" href="' + k + '" tabindex="-1" aria-hidden="true">' + picOf(n) + '<span class="tag"><span class="dot"></span>' + esc(n.sector) + '</span></a>' +
+      '<figure class="biz__pic">' + picOf(n) +
       '<button class="biz__pin" type="button" data-pin="' + n._num + '" aria-label="Ver Nº ' + n._num + ' en el mapa"' + (tienePunto(n) ? '' : ' disabled') + '><span class="pin" aria-hidden="true">' + pinNumero(n) + '</span></button></figure>' +
-      '<div class="biz__body"><h3><a href="' + k + '">' + esc(n.nombre) + '</a></h3>' +
+      '<div class="biz__body"><span class="tag"><span class="dot"></span>' + esc(n.sector) + '</span><h3><a href="' + k + '">' + esc(n.nombre) + '</a></h3>' +
       (sitio ? '<p class="biz__place">' + IPIN + '<span>' + esc(sitio) + '</span></p>' : '') +
-      '<p class="biz__desc">' + esc(n.descripcion) + '</p>' + h +
-      '<a class="biz__more" href="' + k + '">Ver ficha ' + IARROW + '</a>' +
-      '<div class="biz__actions">' + a.join('') + '</div></div></li>';
+      '<p class="biz__hours"><span class="biz__today' + (cerrado || !horas ? ' biz__today--muted' : '') + '">' + ICLOCK + '<span>' + esc(textoHoy) + '</span></span>' +
+      (n.horarioConfirmado ? '' : '<small>(sin confirmar)</small>') + '</p>' +
+      '<div class="biz__actions">' + acciones(n, true) + '</div></div></li>';
   }
   function pinta() {
     var lista = N.filter(function (n) {
@@ -745,6 +788,9 @@ body.det-open { overflow: hidden; }
   var det = document.getElementById('det'), toast = document.getElementById('toast');
   var DIAS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
   var ORDEN = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+  function lineasHorario(n) {
+    return String(n.horario || '').split(/\.\s+/).map(function (x) { return x.replace(/\.$/, '').trim(); }).filter(Boolean);
+  }
   function hoyEn(linea) {
     // marca la línea del horario que incluye hoy: "lunes", "lunes a viernes", "todos los días"
     var t = norm(linea), hoy = DIAS[new Date().getDay()];
@@ -762,7 +808,7 @@ body.det-open { overflow: hidden; }
   var lastFocus = null;
   function abre(n) {
     var s = S(n), url = location.origin + location.pathname + '#' + key(n.nombre);
-    var lineas = String(n.horario || '').split(/\.\s+/).map(function (x) { return x.replace(/\.$/, '').trim(); }).filter(Boolean);
+    var lineas = lineasHorario(n);
     var horas = lineas.length
       ? '<ul class="hrs">' + lineas.map(function (l) { return '<li' + (hoyEn(l) ? ' class="is-today"' : '') + '>' + esc(l) + '</li>'; }).join('') + '</ul>' +
         (n.horarioConfirmado ? '' : '<p class="hours__warn">' + ICLOCK + 'Horario pendiente de confirmar con el negocio</p>')
@@ -783,7 +829,7 @@ body.det-open { overflow: hidden; }
             '<span class="tag"><span class="dot"></span>' + esc(n.sector) + ' ' + etiquetaNumero(n) + '</span>' +
             '<h1 id="det-h">' + esc(n.nombre) + '</h1>' +
             (n.direccion ? '<p class="det__addr">' + IPIN + esc(n.direccion) + '</p>' : '') +
-            '<div class="det__acts">' + acciones(n).join('') + '</div>' +
+            '<div class="det__acts">' + acciones(n) + '</div>' +
             (redes ? '<ul class="det__links">' + redes + '</ul>' : '') +
           '</div>' +
         '</div>' +
@@ -824,12 +870,18 @@ body.det-open { overflow: hidden; }
   function avisa(t) { toast.textContent = t; toast.classList.add('is-on'); setTimeout(function () { toast.classList.remove('is-on'); }, 1800); }
   function ruta() {
     var h = decodeURIComponent(location.hash.slice(1));
+    if (h === 'mapa') {
+      cierra(false);
+      muestraMapa();
+      requestAnimationFrame(function () {
+        if (location.hash === '#mapa') document.getElementById('directorio').scrollIntoView({ behavior: 'instant' });
+      });
+      return;
+    }
     var n = h && N.find(function (x) { return key(x.nombre) === h; });
     if (n) abre(n); else cierra(false);
   }
-  window.addEventListener('hashchange', ruta);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !det.hidden) cierra(true); });
-  ruta();
 
   // ---------- MAPA: todos los negocios de Aledo en uno (OpenStreetMap, sin claves) ----------
   var vista = 'lista', mapa = null, capa = null, zona = 'pueblo', ultimos = [];
@@ -898,13 +950,16 @@ body.det-open { overflow: hidden; }
   document.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () { ponVista(b.dataset.view); }); });
   document.querySelectorAll('[data-zone]').forEach(function (b) { b.addEventListener('click', function () {
     zona = b.dataset.zone; document.querySelectorAll('[data-zone]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); encuadra(); }); });
+  function muestraMapa() {
+    setSector('Todos');
+    ponVista('mapa');
+  }
   document.querySelectorAll('[data-to-map]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      setSector('Todos');
-      ponVista('mapa');
-    });
+    a.addEventListener('click', muestraMapa);
   });
-  pinta();
+  if (location.hash !== '#mapa') pinta();
+  window.addEventListener('hashchange', ruta);
+  ruta();
 
   // Las secciones aparecen una vez al llegar.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1079,7 +1134,7 @@ body.det-open { overflow: hidden; }
   addEventListener('resize', function () { if (estilo) { map.resize(); pintar(true); } });
 })();
 </script>
-<script type="module" src="assets/system.js?v=5"></script>
-<script type="module" src="assets/motion/motion.js?v=5"></script>
+<script type="module" src="assets/system.js?v=6"></script>
+<script type="module" src="assets/motion/motion.js?v=6"></script>
 </body>
 </html>

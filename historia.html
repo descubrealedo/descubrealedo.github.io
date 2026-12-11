@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La historia de Aledo · Descubre Aledo</title>
+<meta name="description" content="Mil años encima de una peña. Primero castillo andalusí, luego frontera entre dos mundos, después villa de la Orden de Santiago. Y siempre mirando el valle desde arriba.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La historia de Aledo · Descubre Aledo">
+<meta property="og:description" content="Mil años encima de una peña. Primero castillo andalusí, luego frontera entre dos mundos, después villa de la Orden de Santiago. Y siempre mirando el valle desde arriba.">
+<meta property="og:image" content="https://descubrealedo.es/fotos/aledorural.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ecebe7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..600&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css?v=6">
+<link rel="stylesheet" href="assets/motion/motion.css?v=6">
+<style>
+:root {
+  --p-bg: #ecebe7; --p-surface: #e1dfd9; --p-ink: #38450f; --p-muted: #5a6537;
+  --p-accent: #38450f; --p-accent-ink: #ecebe7; --p-action: #38450f; --p-action-ink: #ecebe7;
+  --p-inv-bg: #38450f; --p-inv-surface: #435020; --p-inv-ink: #ecebe7; --p-inv-muted: #bbbfaf;
+  --p-inv-accent: #ecebe7; --p-inv-accent-ink: #38450f; --p-inv-action: #ecebe7; --p-inv-action-ink: #38450f;
+  --font-display: "Literata", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  /* barro de los tejados de Aledo: el segundo color, solo para la ficha gratis y el sector de bares */
+  --clay: #b4532a; --clay-ink: #fff7f0;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* un color por sector */
+  --s-bares: #b4532a; --s-aloja: #4f6238; --s-tiendas: #a8741f; --s-serv: #3f6578; --s-campo: #6b7d2a;
+}
+.btn { transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out); }
+.btn:active { transform: scale(0.97); }
+@media (min-width: 1024px) { .nav__bar { gap: var(--s-6); } }
+@media (min-width: 1024px) and (max-width: 1179px) { .nav__item--ficha { display: none; } }
+.foot { padding-block: 40px 56px; border-top: 1px solid var(--line); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; font-size: 14px; color: var(--muted); }
+.foot a { color: inherit; }
+html { scroll-behavior: smooth; }
+::selection { background: var(--clay); color: var(--clay-ink); }
+
+.story { --story-offset: calc(var(--nav) + 32px); }
+main.story > .story__hero {
+  height: auto;
+  min-height: 0;
+  padding-block: calc(var(--nav) + clamp(48px, 9vw, 122px)) clamp(40px, 7vw, 92px);
+}
+.story__hero h1 {
+  font: 400 clamp(54px, 8.3vw, 124px)/1.07 var(--font-display);
+  letter-spacing: -.05em;
+  max-width: 14ch;
+}
+.story__hero h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-block: clamp(24px, 4vw, 44px) 20px;
+  background: var(--clay);
+}
+.story__hero p { max-width: 51ch; font-size: clamp(19px, 2.2vw, 28px); line-height: 1.48; color: var(--muted); }
+
+.story__layout { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr); gap: clamp(28px, 4.5vw, 72px); }
+.story__toc {
+  position: sticky;
+  top: var(--story-offset);
+  align-self: start;
+  z-index: 3;
+  max-height: calc(100dvh - var(--story-offset) - 16px);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+}
+.story__toc a {
+  display: block;
+  border-radius: 9px;
+  padding: 9px 10px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.story__toc a:hover { background: var(--surface); color: var(--ink); }
+.story__toc a[aria-current="location"] { color: var(--bg); background: var(--ink); }
+
+.story__chapter {
+  position: relative;
+  padding-block: clamp(36px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--story-offset);
+  font-size: clamp(18px, 1.55vw, 19px);
+  line-height: 1.65;
+}
+.story__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 24px;
+  row-gap: 10px;
+  margin-bottom: 24px;
+}
+.story__heading h2 { font: 400 clamp(34px, 4vw, 58px)/1.12 var(--font-display); letter-spacing: -.035em; }
+.story__figure {
+  color: var(--clay);
+  font: 400 clamp(39px, 5vw, 74px)/1.12 var(--font-display);
+  letter-spacing: -.045em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.story__figure span { font: 600 15px/1.35 var(--font-text); letter-spacing: 0; }
+.story__chapter > p, .story__list, .story__sources { max-width: 65ch; }
+.story__chapter > p + p { margin-top: 16px; }
+.story__chapter--dark { isolation: isolate; color: var(--bg); border: 0; }
+.story__chapter--dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+}
+.story__chapter--dark .story__figure { color: #f3c9a8; }
+.story__list { margin: 0; }
+.story__list div { padding-block: 14px; border-bottom: 1px solid var(--line); }
+.story__list div:first-child { border-top: 1px solid var(--line); }
+.story__list dt, .story__list dd { display: inline; margin: 0; }
+.story__chapter .story__cta { margin-top: 28px; }
+.story__sources { list-style: disc; padding-left: 1.2em; font-size: 15px; color: var(--muted); }
+.story__sources li + li { margin-top: 8px; }
+.story__sources a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.story__chapter .story__note { margin-top: 24px; color: var(--muted); font-size: 15px; }
+.story__heading.is-in { animation: story-in 480ms var(--ease-out) both; }
+@keyframes story-in { from { opacity: .7; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1023px) {
+  .story { --story-offset: calc(var(--nav) + 72px); }
+  .story__layout { display: block; }
+  .story__toc {
+    top: var(--nav);
+    margin-inline: calc(-1 * var(--gut));
+    padding: 8px var(--gut);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    max-height: none;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scroll-padding-inline: var(--gut);
+  }
+  .story__toc ul { display: flex; gap: 8px; width: max-content; }
+  .story__toc a { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; min-height: 44px; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .story__heading.is-in { animation: none; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<!-- [PENDIENTE: Jesús revisa todo el texto antes de publicar] -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="index.html#directorio">Ir al directorio</a>
+    <a class="nav__logo" href="index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="index.html#directorio">Negocios</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#mapa" data-to-map>Mapa</a></div>
+      <div class="nav__item"><a class="nav__link" href="historia.html" aria-current="page">Historia</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#quienes">Quiénes somos</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#rincones">Qué ver</a></div>
+      <div class="nav__item nav__item--ficha"><a class="nav__link" href="index.html#ficha">Tu negocio</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#ficha">Pide tu ficha gratis</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="story">
+  <section class="story__hero wrap" aria-labelledby="story-h">
+    <h1 id="story-h">La historia de Aledo</h1>
+    <p>Mil años encima de una peña. Primero castillo andalusí, luego frontera entre dos mundos, después villa de la Orden de Santiago. Y siempre mirando el valle desde arriba.</p>
+  </section>
+  <div class="story__layout wrap">
+    <nav class="story__toc" aria-label="Índice">
+      <ul>
+        <li><a href="#pena" aria-current="location">La peña</a></li>
+        <li><a href="#andalusi">El castillo andalusí</a></li>
+        <li><a href="#frontera">Ocho años en la frontera</a></li>
+        <li><a href="#santiago">La villa de Santiago</a></li>
+        <li><a href="#totana">Aledo y Totana</a></li>
+        <li><a href="#patrimonio">Lo que queda en pie</a></li>
+        <li><a href="#tradiciones">Tradiciones que siguen vivas</a></li>
+        <li><a href="#hoy">Aledo hoy</a></li>
+        <li><a href="#fuentes">Fuentes</a></li>
+      </ul>
+    </nav>
+    <article aria-labelledby="story-h">
+      <section class="story__chapter" id="pena" aria-labelledby="pena-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="pena-h">La peña</h2>
+          <p class="story__figure">615 <span>m sobre el valle</span></p>
+        </div>
+        <p>Aledo está donde está por una razón: la peña. Un espolón de roca a 615 metros, al pie de la cara sur de Sierra Espuña, con barrancos a los lados y el valle del Guadalentín a los pies.</p>
+        <p>Desde el mirador de la torre se ve El Morrón de Espuña, la Sierra de María, ya en Almería, y en días claros el mar por Mazarrón. Quien tenía este sitio veía venir a cualquiera.</p>
+      </section>
+
+      <section class="story__chapter" id="andalusi" aria-labelledby="andalusi-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="andalusi-h">El castillo andalusí</h2>
+          <p class="story__figure">IX–XI <span>siglos</span></p>
+        </div>
+        <p>Las primeras noticias de Aledo son de época andalusí. Los textos lo citan como <em>hisn</em>, que es como se llamaba entonces a un castillo con su territorio. Según la fuente, la primera mención es del siglo IX o del X.</p>
+        <p>En el siglo XI se levanta una fortaleza nueva para mejorar las defensas antiguas. Es el castillo que, pocos años después, iba a estar en boca de todos.</p>
+      </section>
+
+      <section class="story__chapter story__chapter--dark" id="frontera" aria-labelledby="frontera-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="frontera-h">Ocho años en la frontera (1086–1092)</h2>
+          <p class="story__figure">1088 <span>el asedio</span></p>
+        </div>
+        <p>En 1085 Alfonso VI conquista Toledo. Poco después, un noble castellano, García Jiménez, se hace con el castillo de Aledo. Las fuentes no se ponen de acuerdo en el año exacto: 1086 o principios de 1087.</p>
+        <p>Aledo se queda como una isla cristiana en mitad de tierra andalusí. Desde aquí se hacían incursiones por toda la zona, y eso no gustó nada a los reyes de taifas.</p>
+        <p>Pidieron ayuda a Yusuf ibn Tasufin, el emir almorávide, y hacia 1088 cercaron la fortaleza entre almorávides y taifas. El asedio duró unos cuatro meses. No pudieron con ella: los reyes de taifas acabaron peleados entre sí y, ante la llegada de Alfonso VI, se levantó el cerco.</p>
+        <p>Aun así, aguantar allí no era vida. Tras varios cercos más, los castellanos abandonaron la plaza en 1092 y Aledo volvió a manos andalusíes.</p>
+      </section>
+
+      <section class="story__chapter" id="santiago" aria-labelledby="santiago-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="santiago-h">La villa de la Orden de Santiago</h2>
+          <p class="story__figure">1257 <span>llega la Orden</span></p>
+        </div>
+        <p>En 1243, con el Pacto de Alcaraz, el reino de Murcia pasa a la Corona de Castilla y Aledo con él.</p>
+        <p>En 1257 Alfonso X el Sabio entrega Aledo y su arrabal, Totana, a la Orden de Santiago. Aledo se convierte en encomienda: una villa-fortaleza gobernada por la Orden durante siglos.</p>
+        <p>De esa época es la Torre del Homenaje, también llamada la Calahorra: tres plantas de finales del siglo XIII, levantada por la Orden sobre el castillo anterior. Hoy es el símbolo del pueblo y Centro de Interpretación. Se cuenta que Alfonso X escribió en ella parte de sus Siete Partidas. Es una tradición bonita; no hay prueba de ello.</p>
+        <p>Aledo tiene los títulos de Muy Noble y Muy Leal. Leal por su papel con Carlos I en la revuelta de los Comuneros, y Noble por Felipe V en la Guerra de Sucesión.</p>
+      </section>
+
+      <section class="story__chapter" id="totana" aria-labelledby="totana-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="totana-h">Aledo y Totana</h2>
+          <p class="story__figure">1793 <span>dos municipios</span></p>
+        </div>
+        <p>Durante siglos, Totana fue el arrabal de Aledo, el pueblo de abajo. Pero a finales del siglo XV y en el XVI la gente empezó a bajar al llano, donde había más agua y tierra para trabajar. Totana creció y Aledo se quedó arriba, más pequeño.</p>
+        <p>En 1793 se separan en dos municipios. Desde entonces cada uno va por su lado, aunque la historia la comparten.</p>
+      </section>
+
+      <section class="story__chapter" id="patrimonio" aria-labelledby="patrimonio-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="patrimonio-h">Lo que queda en pie</h2>
+        </div>
+        <dl class="story__list">
+          <div><dt><strong>Torre del Homenaje (la Calahorra).</strong></dt><dd> Finales del siglo XIII. Monumento Nacional desde 1931. Centro de Interpretación y mirador a Sierra Espuña.</dd></div>
+          <div><dt><strong>La muralla.</strong></dt><dd> Tramos medievales que todavía abrazan el casco antiguo.</dd></div>
+          <div><dt><strong>Iglesia de Santa María la Real.</strong></dt><dd> Construida entre 1761 y principios del XIX, donde antes hubo una mezquita. Barroco final con toques neoclásicos y dos torres. Dentro, la Virgen de la Aurora de Francisco Salzillo (1775).</dd></div>
+          <div><dt><strong>La Picota.</strong></dt><dd> Columna de piedra de finales del siglo XVI donde se exponía a los condenados. Es la única que se conserva en la Región de Murcia.</dd></div>
+          <div><dt><strong>El casco antiguo.</strong></dt><dd> Declarado Conjunto Histórico, Bien de Interés Cultural, en 1988.</dd></div>
+          <div><dt><strong>Estrecho de la Arboleja.</strong></dt><dd> Un cañón de unos 500 metros, con una ruta geológica que sale de la Torre del Homenaje.</dd></div>
+          <div><dt><strong>Molino Nuevo de Patalache</strong></dt><dd>, en la Rambla de los Molinos, y la Torre del Agua, restaurada en 2023.</dd></div>
+        </dl>
+      </section>
+
+      <section class="story__chapter" id="tradiciones" aria-labelledby="tradiciones-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="tradiciones-h">Tradiciones que siguen vivas</h2>
+        </div>
+        <dl class="story__list">
+          <div><dt><strong>La Cuadrilla de Aledo.</strong></dt><dd> Fundada en 1672, la más antigua de la Región. El Encuentro de Cuadrillas se hace el segundo domingo de enero.</dd></div>
+          <div><dt><strong>El Auto de los Reyes Magos.</strong></dt><dd> El 6 de enero por la mañana. Lleva más de doscientos años representándose.</dd></div>
+          <div><dt><strong>La Agonía del Viernes Santo.</strong></dt><dd> Dentro de Santa María la Real: dos voces del pueblo dicen las últimas palabras de Jesús.</dd></div>
+          <div><dt><strong>Las fiestas patronales.</strong></dt><dd> A finales de agosto, con la Octava del Corpus, Santa María la Real y San Agustín (28 de agosto).</dd></div>
+          <div><dt><strong>San Marcos.</strong></dt><dd> El 25 de abril.</dd></div>
+          <div><dt><strong>Noche en Vela.</strong></dt><dd> A principios de agosto.</dd></div>
+          <div><dt><strong>Festivales de verano.</strong></dt><dd> Early Music Aledo, Aledo es Leyenda (principios de julio) y Picota Festival.</dd></div>
+        </dl>
+      </section>
+
+      <section class="story__chapter" id="hoy" aria-labelledby="hoy-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="hoy-h">Aledo hoy</h2>
+        </div>
+        <p>Hoy viven en Aledo unas 1.100 personas. El campo sigue mandando: la uva de mesa en parral, el clavel y, de siempre, la alfarería.</p>
+        <p>El pueblo es pequeño y se recorre andando. Sube a la torre, asómate al mirador, pasea la muralla y luego quédate a comer. Para eso está el resto de esta web.</p>
+        <p class="story__cta"><a class="btn btn--primary" href="index.html#directorio">Ver los negocios del pueblo</a></p>
+      </section>
+
+      <section class="story__chapter" id="fuentes" aria-labelledby="fuentes-h">
+        <div class="story__heading" data-reveal>
+          <h2 id="fuentes-h">Fuentes</h2>
+        </div>
+        <ul class="story__sources">
+          <li><a href="https://www.turismoregiondemurcia.es/es/aledo" target="_blank" rel="noopener">Turismo Región de Murcia, «Aledo»</a></li>
+          <li><a href="https://www.aledo.es/acerca_Aledo.php" target="_blank" rel="noopener">Ayuntamiento de Aledo, «Acerca de Aledo»</a></li>
+          <li><a href="https://es.wikipedia.org/wiki/Aledo" target="_blank" rel="noopener">Wikipedia, «Aledo»</a></li>
+          <li><a href="https://es.wikipedia.org/wiki/Sitio_de_Aledo" target="_blank" rel="noopener">Wikipedia, «Sitio de Aledo»</a></li>
+          <li><a href="https://itrem.carm.es/en/monument/torre-del-homenaje-176/" target="_blank" rel="noopener">ITREM, «Torre del Homenaje»</a></li>
+          <li><a href="https://digitum.um.es/digitum/bitstream/10201/21793/1/02%20Los%20castillos%20santiaguistas%20del%20reino%20de%20Murcia%20en%20el%20siglo%20XV.pdf" target="_blank" rel="noopener">«Los castillos santiaguistas del reino de Murcia en el siglo XV», Universidad de Murcia</a></li>
+          <li><a href="https://transparencia.carm.es/wres/transparencia/doc/Consejo_Gobierno/2023-12-21/punto_37_proteccion_aledo.pdf" target="_blank" rel="noopener">Comunidad Autónoma de la Región de Murcia, protección del Conjunto Histórico de Aledo (2023)</a></li>
+          <li>Para saber más: J. Cánovas Mulero y P. Martínez Cavero, <em>La Encomienda santiaguista de Aledo y Totana (s. XIII-XIX)</em>, 2003; J. A. Sánchez Pravia, <em>Estudio histórico-arqueológico de Aledo y Totana en los siglos XV y XVI</em> (tesis, Universidad de Murcia).</li>
+        </ul>
+        <p class="story__note">¿Sabes algo de la historia de Aledo que no esté aquí? Cuéntanoslo. <!-- [PENDIENTE: forma de contacto] --></p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="nav__logo" href="index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
+    <span>El directorio de los negocios de Aledo, Murcia · Fotos cedidas por cada negocio</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const toc = document.querySelector('.story__toc');
+  const links = Array.from(toc.querySelectorAll('a'));
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const footer = document.querySelector('.foot');
+  let current = null;
+  let observer;
+
+  function mark(section) {
+    const link = links[sections.indexOf(section)];
+    if (link === current) return;
+    if (current) current.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'location');
+    current = link;
+    if (matchMedia('(max-width: 1023px)').matches) {
+      const chip = link.getBoundingClientRect();
+      const bar = toc.getBoundingClientRect();
+      if (chip.left < bar.left || chip.right > bar.right) {
+        toc.scrollLeft += (chip.left + chip.right - bar.left - bar.right) / 2;
+      }
+    }
+  }
+
+  function offset() {
+    return Math.min(innerHeight - 2, Math.ceil(parseFloat(getComputedStyle(sections[0]).scrollMarginTop)) + 2);
+  }
+
+  function update() {
+    const line = offset();
+    if (footer.getBoundingClientRect().bottom <= innerHeight + 1) {
+      mark(sections[sections.length - 1]);
+      return;
+    }
+    let section = sections[0];
+    for (const candidate of sections) {
+      if (candidate.getBoundingClientRect().top > line) break;
+      section = candidate;
+    }
+    mark(section);
+  }
+
+  function watch() {
+    if (observer) observer.disconnect();
+    const line = offset();
+    observer = new IntersectionObserver(update, {
+      rootMargin: '-' + line + 'px 0px -' + (innerHeight - line - 2) + 'px 0px'
+    });
+    sections.forEach(section => observer.observe(section));
+    update();
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    function markHash() {
+      mark(sections.find(section => '#' + section.id === location.hash) || sections[0]);
+    }
+    markHash();
+    addEventListener('hashchange', markHash);
+    return;
+  }
+  watch();
+  addEventListener('resize', watch);
+  new IntersectionObserver(update, { threshold: 1 }).observe(footer);
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reveal = new IntersectionObserver((entries, self) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        self.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(heading => {
+      if (heading.getBoundingClientRect().top > innerHeight) reveal.observe(heading);
+    });
+  }
+})();
+</script>
+<script type="module" src="assets/system.js?v=6"></script>
+<script type="module" src="assets/motion/motion.js?v=6"></script>
+</body>
+</html>
