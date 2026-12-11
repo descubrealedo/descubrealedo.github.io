@@ -19,6 +19,7 @@ window.FORMULARIO_FICHA = "https://docs.google.com/forms/d/e/1FAIpQLScXcVT_PA-L4
 window.NEGOCIOS = [
   {
     nombre: "Arrabal Taberna",
+    lat: 37.7918161, lng: -1.5731272, // ubicación para el mapa
     sector: "Bares y restaurantes",
     descripcion: "En pleno casco histórico de Aledo, Arrabal Taberna ofrece una cocina que combina las recetas tradicionales de nuestra tierra con nuevas técnicas culinarias. De la mano del chef Gabino Martínez, su propuesta apuesta por los productos de proximidad y los sabores de la gastronomía murciana.",
     horario: "Lunes, martes, jueves y domingo: 10:00–17:00. Viernes y sábado: 10:00–16:30. Miércoles: cerrado.",
@@ -34,6 +35,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "La Muralla de Aledo",
+    lat: 37.7960563, lng: -1.5737117, // ubicación para el mapa
     sector: "Bares y restaurantes",
     descripcion: "La Muralla es uno de esos lugares donde puedes empezar el día con un buen café, disfrutar de unas tapas o comprar el pan. Situada en la Plaza de la Diputación, ofrece desayunos, bollería, pizzas artesanales, bocadillos y productos de alimentación. Entre sus especialidades destaca la tradicional torta de pimentón. También dispone de administración oficial de loterías.",
     horario: "Todos los días: 07:00–15:00.",
@@ -49,6 +51,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Restaurante Mandola",
+    lat: 37.8083479, lng: -1.5708986, // ubicación para el mapa
     sector: "Bares y restaurantes",
     descripcion: "A las afueras de Aledo, en dirección a Bullas, el Restaurante Hermanos Mandola ofrece cocina tradicional murciana. Sus especialidades son las carnes a la brasa, el conejo al ajillo, los arroces, los asados y las migas. Un lugar para disfrutar de la gastronomía de nuestra tierra en familia o con amigos, rodeado del entorno natural de Sierra Espuña.",
     horario: "Miércoles a domingo: 09:30–18:30. Lunes y martes: cerrado.",
@@ -64,6 +67,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Bar Las Mamis",
+    lat: 37.7959861, lng: -1.5738379, // ubicación para el mapa
     sector: "Bares y restaurantes",
     descripcion: "Bar Las Mamis es un rincón de Aledo donde disfrutar de un buen desayuno, compartir un aperitivo o hacer una parada para tomar café. Un establecimiento de nuestro pueblo en el que disfrutar de los pequeños momentos del día junto a familiares y amigos.",
     horario: "Todos los días: 6:30–21:00.",
@@ -80,6 +84,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Hotel Mirador de Aledo",
+    lat: 37.7751543, lng: -1.6183726, // ubicación para el mapa
     sector: "Alojamientos",
     descripcion: "El Hotel Mirador de Aledo es un alojamiento boutique rural ubicado en una antigua casa señorial del siglo XIX, rodeado de naturaleza y con unas espectaculares vistas a Sierra Espuña. Dispone de nueve habitaciones, piscina infinity, jardines, terrazas y el restaurante El Juncarejo, especializado en gastronomía de proximidad. Un lugar ideal para desconectar, disfrutar de una escapada romántica o celebrar ocasiones especiales en un entorno privilegiado.",
     horario: "Recepción: 24 horas. Entrada desde las 14:00. Salida hasta las 12:00.",
@@ -95,6 +100,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Autoservicio Miguel",
+    lat: 37.7948278, lng: -1.5725936, // ubicación para el mapa
     sector: "Tiendas",
     descripcion: "Autoservicio Miguel es una tienda de alimentación de Aledo donde encontrarás productos para tu compra diaria, alimentos y artículos básicos para el hogar. Un comercio de proximidad que destaca por su trato cercano y familiar, manteniendo viva la esencia del pequeño comercio de nuestro pueblo.",
     horario: "Lunes a sábado: 08:00–14:00 y 17:00–20:00.",
@@ -116,6 +122,7 @@ window.NEGOCIOS = [
   // ---------------------------------------------------------------
   {
     nombre: "Origen Taberna",
+    lat: 37.795696, lng: -1.5732605, // ubicación para el mapa
     sector: "Bares y restaurantes",
     descripcion: "Taberna en plena Plaza de la Diputación, en el casco antiguo. De las mejor valoradas del pueblo por la gente que pasa por allí.",
     horario: "Consulta el horario por teléfono.",
@@ -129,6 +136,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "D'Tapeo Bar",
+    lat: 37.7953432, lng: -1.572655, // ubicación para el mapa
     sector: "Bares y restaurantes",
     descripcion: "Bar de tapeo en la calle Lorca. Abre temprano para el café y los fines de semana alarga hasta la madrugada.",
     horario: "Domingo a jueves: 7:00–21:00. Viernes y sábado: 7:00–1:00.",
@@ -142,6 +150,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Panadería Isabel Cánovas",
+    lat: 37.7931807, lng: -1.572485, // ubicación para el mapa
     sector: "Tiendas",
     descripcion: "El pan de cada día en Aledo. Panadería de toda la vida en la calle Colón, abierta desde primera hora.",
     horario: "Lunes a sábado: 6:00–14:00. Domingo: cerrado.",
@@ -155,6 +164,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Frutería Plaza de la Fuente",
+    lat: 37.7939487, lng: -1.5726855, // ubicación para el mapa
     sector: "Tiendas",
     descripcion: "Fruta y verdura en la Plaza de la Fuente. Para la compra fresca sin salir del pueblo.",
     horario: "Lunes a sábado: 9:00–14:00. Domingo: cerrado.",
@@ -168,6 +178,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Farmacia Martín Rodríguez",
+    lat: 37.7944457, lng: -1.5733809, // ubicación para el mapa
     sector: "Servicios",
     descripcion: "La farmacia del pueblo, en la calle Quintana. También parafarmacia.",
     horario: "Lunes a viernes: 9:30–14:00 y 17:00–20:00. Sábado: 9:30–14:00. Domingo: cerrado.",
@@ -181,6 +192,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Gasolinera de Aledo",
+    lat: 37.7976229, lng: -1.5758404, // ubicación para el mapa
     sector: "Servicios",
     descripcion: "Estación de servicio a la entrada del pueblo, en la carretera C-21. Combustible y tienda con lo básico.",
     horario: "Lunes a viernes: 7:00–22:00. Sábado: 7:00–21:00. Domingo: 8:00–20:00.",
@@ -194,6 +206,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Cerámica de Aledo",
+    lat: 37.7957813, lng: -1.5810026, // ubicación para el mapa
     sector: "Tiendas",
     descripcion: "Cooperativa de cerámica en Las Canales. Piezas hechas aquí, para casa o para regalar.",
     horario: "Consulta el horario antes de ir.",
@@ -207,6 +220,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Aledorural",
+    lat: 37.794158, lng: -1.5791405, // ubicación para el mapa
     sector: "Alojamientos",
     descripcion: "Cabañas de madera con piscina en la calle Escuelas, dentro del pueblo. Para visitar Aledo andando, sin tener que coger el coche.",
     horario: "Con reserva previa. Salida hasta las 11:00.",
@@ -222,6 +236,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Casa Rural Los Faroles",
+    lat: 37.7933977, lng: -1.559698, // ubicación para el mapa
     sector: "Alojamientos",
     descripcion: "Casa rural entera para alquilar, con nueve plazas, en la calle Librilla (Montisol). Para venir en familia o con amigos.",
     horario: "Con reserva previa.",
@@ -236,6 +251,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Casa Rural Los Albares",
+    lat: 37.7792455, lng: -1.5858533, // ubicación para el mapa
     sector: "Alojamientos",
     descripcion: "Casa rural en el paraje de Los Albares, en pleno campo de Aledo.",
     horario: "Con reserva previa.",
@@ -249,6 +265,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Espuña Walks Casa Los Arcos",
+    lat: 37.8151695, lng: -1.5672715, // ubicación para el mapa
     sector: "Alojamientos",
     descripcion: "Apartamento vacacional en la sierra, camino de Sierra Espuña. Buen punto de partida para rutas a pie.",
     horario: "Con reserva previa.",
@@ -263,6 +280,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Allianz Seguros – Asesores Garvic",
+    lat: 37.7942403, lng: -1.572484, // ubicación para el mapa
     sector: "Servicios",
     descripcion: "Agencia de seguros en la calle Marqueses de Aledo. Seguros de coche, casa, campo y negocio sin salir del pueblo.",
     horario: "Lunes a viernes: 9:00–19:00. Sábado y domingo: cerrado.",
@@ -277,6 +295,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Agroset",
+    lat: 37.7973669, lng: -1.5762827, // ubicación para el mapa
     sector: "Campo y empresas",
     descripcion: "Empresa agrícola con oficinas en la carretera de Lorca.",
     horario: "Consulta el horario antes de ir.",
@@ -290,6 +309,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Agrícola Zúñiga",
+    lat: 37.7844812, lng: -1.5983742, // ubicación para el mapa
     sector: "Campo y empresas",
     descripcion: "Empresa de frutas y hortalizas en Noniay, pedanía de Aledo.",
     horario: "Consulta el horario antes de ir.",
@@ -305,6 +325,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Finca Caruana",
+    lat: 37.8244899, lng: -1.5996724, // ubicación para el mapa
     sector: "Bares y restaurantes",
     descripcion: "Restaurante, centro de actividades y campamentos en la sierra, a un paso de Aledo. Para comer en el campo o pasar el día con críos.",
     horario: "Consulta el horario por teléfono.",
@@ -320,6 +341,7 @@ window.NEGOCIOS = [
   },
   {
     nombre: "Restaurante Los Donceles",
+    lat: 37.8342763, lng: -1.5794903, // ubicación para el mapa
     sector: "Bares y restaurantes",
     descripcion: "Restaurante de cocina de siempre en Las Alquerías, dentro del Parque Regional de Sierra Espuña. Parada clásica después de una ruta.",
     horario: "Miércoles a viernes: 10:00–17:00. Sábado y domingo: 9:00–18:00. Lunes y martes: cerrado.",
