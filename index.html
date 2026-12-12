@@ -62,6 +62,7 @@ footer.closing { height: auto !important; }
 
 @media (min-width: 1024px) { .nav__bar { gap: var(--s-6); } }
 @media (min-width: 1024px) and (max-width: 1179px) { .nav__item--ficha { display: none; } }
+@media (min-width: 1024px) and (max-width: 1359px) { .nav__item--extra { display: none; } }
 
 /* ---------- PORTADA ---------- */
 .hx { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; overflow: hidden; isolation: isolate; }
@@ -581,6 +582,65 @@ body.det-open { overflow: hidden; }
   .cinta__rail { animation: none; }
   .hx__h1 .l { animation: none; }
 }
+/* ---------- AGENDA DEL PUEBLO ---------- */
+.agenda { padding-block: clamp(72px, 11vh, 136px) !important; background: var(--bg); overflow: hidden; }
+main > section.agenda > .agenda__in { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: "head head" "next list" "nota list"; gap: 28px clamp(32px, 5vw, 72px); align-items: start; }
+.agenda__head { grid-area: head; max-width: 60ch; }
+.agenda__kicker { margin: 0 0 10px; font: 600 13px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); }
+.agenda h2 { margin: 0; font: 400 clamp(44px, 6vw, 88px)/.95 var(--font-display); letter-spacing: -.035em; }
+.agenda h2 em { font-style: italic; color: var(--clay); }
+.agenda__sub { margin: 18px 0 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--muted); }
+.agenda__nota { grid-area: nota; margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 42ch; }
+
+/* La próxima: una entrada de fiesta, con muescas a los lados */
+.ticket { grid-area: next; position: sticky; top: calc(var(--nav, 72px) + 24px); display: grid; gap: 14px;
+  padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: var(--clay); color: #fff7f0; rotate: -1.6deg;
+  box-shadow: 0 30px 60px -30px rgba(120,40,10,.6); transition: rotate 500ms var(--ease-out), translate 500ms var(--ease-out);
+  -webkit-mask: radial-gradient(circle 15px at 0 62%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% 62%, #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 15px at 0 62%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% 62%, #0000 98%, #000) right / 51% 100% no-repeat; }
+.ticket:hover { rotate: 0deg; translate: 0 -4px; }
+.ticket__label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0;
+  font: 600 12px/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: #f3c9a8; }
+.ticket__cuenta { padding: 6px 10px; border-radius: 999px; background: rgba(255,247,240,.16); letter-spacing: .02em; text-transform: none; font-size: 13px; color: #fff7f0; white-space: nowrap; }
+.ticket__fecha { display: flex; align-items: baseline; gap: 14px; margin: 4px 0 0; }
+.ticket__dia { font: 400 clamp(88px, 11vw, 150px)/.8 var(--font-display); letter-spacing: -.05em; }
+.ticket__mes { font: 400 italic clamp(26px, 2.6vw, 36px)/1 var(--font-display); color: #f3c9a8; }
+.ticket h3 { margin: 6px 0 0; font: 400 clamp(26px, 2.6vw, 36px)/1.05 var(--font-display); letter-spacing: -.02em; color: inherit; }
+.ticket__desc { margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,247,240,.9); }
+.ticket__corte { height: 0; border-top: 2px dashed rgba(255,247,240,.4); margin: 6px -4px; }
+.ticket__meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 14px; color: rgba(255,247,240,.85); }
+.ticket__cal { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  background: #fff7f0; color: var(--clay); font: 600 15px/1 var(--font-text); text-decoration: none; transition: transform 160ms var(--ease-out); }
+.ticket__cal:active { transform: scale(.97); }
+
+/* El resto del año */
+.agenda__list { grid-area: list; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.ag { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 22px; padding: 22px 4px; border-bottom: 1px solid var(--line);
+  transition: background-color 300ms var(--ease-out); }
+.ag:hover { background: color-mix(in oklab, var(--clay) 5%, transparent); }
+.ag__fecha { display: grid; align-content: start; justify-items: start; gap: 4px; }
+.ag__dia { font: 400 clamp(34px, 3.4vw, 46px)/.9 var(--font-display); letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
+.ag__dia--sin { color: color-mix(in oklab, var(--ink) 35%, transparent); }
+.ag__mes { font: 600 12px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); }
+.ag h3 { margin: 0; font: 400 clamp(21px, 1.9vw, 26px)/1.15 var(--font-display); letter-spacing: -.015em; }
+.ag__desc { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; max-width: 62ch; }
+.ag__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.ag__tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: var(--surface); font-weight: 600; font-size: 12px; color: var(--ink); }
+.ag__tag--vivo { background: #e3f1e4; color: #1f6b34; }
+.ag__tag--aprox { background: transparent; border: 1px dashed var(--line-strong); color: var(--muted); }
+.ag--top h3::after { content: "★"; margin-left: 8px; font-size: .7em; color: #B99A65; vertical-align: .25em; }
+.ag a { color: var(--clay); font-weight: 600; text-decoration: none; }
+.ag a:hover { text-decoration: underline; }
+.js-agenda .ag { opacity: 0; translate: 0 18px; transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out), background-color 300ms; transition-delay: calc(var(--k, 0) * 60ms); }
+.js-agenda .agenda.is-in .ag { opacity: 1; translate: 0 0; }
+@media (max-width: 899px) {
+  main > section.agenda > .agenda__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "next" "list" "nota"; }
+  .ticket { position: relative; top: 0; rotate: -1deg; }
+  .ag { grid-template-columns: 70px minmax(0, 1fr); gap: 4px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ticket { rotate: 0deg; } .js-agenda .ag { opacity: 1; translate: none; } }
+
 /* ---------- CINTA DE LUGARES ---------- */
 .cinta { position: relative; overflow: hidden; background: #194631; color: #F8F5EC; padding-block: 18px;
   border-block: 1px solid rgba(185,154,101,.45); }
@@ -677,11 +737,11 @@ body.det-open { overflow: hidden; }
     <a class="nav__logo" href="#top"><img class="nav__icono" src="marca/icono.png" alt="" width="28" height="34">Descubre Aledo</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#directorio">Negocios</a></div>
-      <div class="nav__item"><a class="nav__link" href="#directorio" data-to-map>Mapa</a></div>
+      <div class="nav__item nav__item--extra"><a class="nav__link" href="#directorio" data-to-map>Mapa</a></div>
       <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
-      <div class="nav__item"><a class="nav__link" href="#quienes">Quiénes somos</a></div>
+      <div class="nav__item nav__item--extra"><a class="nav__link" href="#quienes">Quiénes somos</a></div>
       <div class="nav__item"><a class="nav__link" href="#monumentos">Monumentos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#rincones">Dónde parar</a></div>
+      <div class="nav__item"><a class="nav__link" href="#agenda">Agenda</a></div>
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="#ficha">Tu negocio</a></div>
     </nav>
     <div class="nav__actions">
@@ -869,6 +929,20 @@ body.det-open { overflow: hidden; }
     </svg>
   </section>
 
+  <!-- AGENDA DEL PUEBLO (datos en agenda.js) -->
+  <section class="agenda" id="agenda" aria-labelledby="agenda-h">
+    <div class="wrap agenda__in">
+      <header class="agenda__head">
+        <p class="agenda__kicker">Qué pasa en Aledo</p>
+        <h2 id="agenda-h">Agenda <em>del pueblo</em></h2>
+        <p class="agenda__sub">Las fiestas y tradiciones de todo el año: de los Reyes Magos de 1788 a la noche en que el castillo se alumbra solo con velas.</p>
+      </header>
+      <article class="ticket" id="agenda-next" aria-live="polite"></article>
+      <ol class="agenda__list" id="agenda-list"></ol>
+      <p class="agenda__nota">Fechas según el Ayuntamiento de Aledo. Las que cambian cada año salen como aproximadas: confírmalas antes de venir.</p>
+    </div>
+  </section>
+
   <!-- RINCONES: mosaico de fotos reales -->
   <section class="mos" id="rincones" aria-labelledby="mos-h">
     <div class="wrap">
@@ -947,6 +1021,7 @@ body.det-open { overflow: hidden; }
 })();
 </script>
 <script src="monumentos.js?v=7"></script>
+<script src="agenda.js?v=2"></script>
 <script>
 (function () {
   var N = (window.NEGOCIOS || []).slice();
@@ -1505,6 +1580,87 @@ body.det-open { overflow: hidden; }
     new MutationObserver(vigila).observe(grid, { childList: true });
     vigila();
   }
+})();
+</script>
+<script>
+/* ===== Agenda del pueblo ===== */
+(function () {
+  var A = window.AGENDA || [], lista = document.getElementById('agenda-list'), next = document.getElementById('agenda-next');
+  if (!A.length || !lista || !window.proximaFecha) return;
+  var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var MESL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function e(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // "hoy" en hora de España
+  var hoy = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+  hoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  var dia = 864e5;
+  var items = A.map(function (ev) { return { ev: ev, f: window.proximaFecha(ev, hoy) }; }).filter(function (x) { return x.f; })
+    .sort(function (a, b) { return a.f.desde - b.f.desde; });
+  function soloMes(x) { return !!x.ev.cuando.mes; }
+  function diaTxt(x) {
+    var a = x.f.desde, b = x.f.hasta;
+    if (soloMes(x)) return '';
+    if (+a === +b) return String(a.getDate());
+    return a.getDate() + '–' + b.getDate();
+  }
+  function mesTxt(x) {
+    var a = x.f.desde, b = x.f.hasta;
+    return a.getMonth() === b.getMonth() ? MES[a.getMonth()] : MES[a.getMonth()] + '–' + MES[b.getMonth()];
+  }
+  function enMarcha(x) { return x.f.desde <= hoy && hoy <= x.f.hasta; }
+  function faltan(x) {
+    if (enMarcha(x)) return +x.f.desde === +hoy && +x.f.hasta === +hoy ? '¡Es hoy!' : 'En marcha';
+    var d = Math.round((x.f.desde - hoy) / dia);
+    if (soloMes(x)) return 'En ' + MESL[x.f.desde.getMonth()];
+    return d === 1 ? 'Mañana' : 'Faltan ' + d + ' días';
+  }
+  function cal(x) {
+    if (soloMes(x) || x.ev.cuando.rango) return '';
+    var f = function (d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
+    var fin = new Date(x.f.hasta); fin.setDate(fin.getDate() + 1);
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.ev.nombre + ' · Aledo') +
+      '&dates=' + f(x.f.desde) + '/' + f(fin) + '&location=' + encodeURIComponent((x.ev.lugar ? x.ev.lugar + ', ' : '') + 'Aledo, Murcia') +
+      '&details=' + encodeURIComponent(x.ev.descripcion + (x.ev.hora ? ' Hora: ' + x.ev.hora + '.' : '') + (x.ev.aprox ? ' Fecha aproximada: confírmala antes de ir.' : '') + ' — descubrealedo.es');
+  }
+  // La entrada: la próxima fiesta con día conocido (la campaña de Navidad va en la lista)
+  var top = items.find(function (x) { return !soloMes(x) && !x.ev.cuando.rango; }) || items[0];
+  var c = cal(top);
+  next.innerHTML =
+    '<p class="ticket__label"><span>Lo próximo</span><span class="ticket__cuenta">' + e(faltan(top)) + '</span></p>' +
+    '<p class="ticket__fecha"><span class="ticket__dia">' + e(diaTxt(top) || '—') + '</span><span class="ticket__mes">' + e(MESL[top.f.desde.getMonth()]) + (top.ev.aprox ? ' <small>(aprox.)</small>' : '') + '</span></p>' +
+    '<h3>' + e(top.ev.nombre) + '</h3>' +
+    '<p class="ticket__desc">' + e(top.ev.descripcion) + '</p>' +
+    '<div class="ticket__corte" aria-hidden="true"></div>' +
+    '<p class="ticket__meta">' + (top.ev.hora ? '<span>🕓 ' + e(top.ev.hora) + '</span>' : '') + (top.ev.lugar ? '<span>📍 ' + e(top.ev.lugar) + '</span>' : '') + '</p>' +
+    (c ? '<a class="ticket__cal" href="' + e(c) + '" target="_blank" rel="noopener">＋ Añadir a mi calendario</a>' : '');
+  lista.innerHTML = items.filter(function (x) { return x !== top; }).map(function (x, i) {
+    var c = cal(x), d = diaTxt(x);
+    var tag = enMarcha(x) ? '<span class="ag__tag ag__tag--vivo">● En marcha</span>'
+      : soloMes(x) ? '<span class="ag__tag ag__tag--aprox">Fecha por confirmar</span>'
+      : x.ev.aprox ? '<span class="ag__tag ag__tag--aprox">Fecha aproximada</span>' : '';
+    return '<li class="ag' + (x.ev.destacado ? ' ag--top' : '') + '" style="--k:' + i + '">' +
+      '<div class="ag__fecha"><span class="ag__dia' + (d ? '' : ' ag__dia--sin') + '">' + e(d || '·') + '</span><span class="ag__mes">' + e(x.ev.fechaTexto ? 'dic' : mesTxt(x)) + '</span></div>' +
+      '<div><h3>' + e(x.ev.nombre) + '</h3><p class="ag__desc">' + e(x.ev.descripcion) + '</p>' +
+      '<p class="ag__meta">' + tag + (x.ev.hora ? '<span>' + e(x.ev.hora) + '</span>' : '') + (x.ev.lugar ? '<span>' + e(x.ev.lugar) + '</span>' : '') +
+      (c ? '<a href="' + e(c) + '" target="_blank" rel="noopener">＋ Calendario</a>' : '') + '</p></div></li>';
+  }).join('');
+  // Aparece al llegar
+  var sec = document.getElementById('agenda');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-agenda');
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
+    io.observe(sec);
+  }
+  // Datos para buscadores: las fiestas con fecha fija como Event
+  var ev = items.filter(function (x) { return !soloMes(x) && !x.ev.aprox && !x.ev.cuando.rango; }).map(function (x) {
+    var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    return { '@context': 'https://schema.org', '@type': 'Event', name: x.ev.nombre + ' de Aledo', description: x.ev.descripcion,
+      startDate: iso(x.f.desde) + (x.ev.hora && +x.f.desde === +x.f.hasta ? 'T' + x.ev.hora.padStart(5, '0') + ':00+01:00' : ''), endDate: iso(x.f.hasta),
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+      location: { '@type': 'Place', name: x.ev.lugar || 'Aledo', address: { '@type': 'PostalAddress', addressLocality: 'Aledo', addressRegion: 'Murcia', addressCountry: 'ES' } },
+      organizer: { '@type': 'Organization', name: 'Ayuntamiento de Aledo', url: 'https://www.aledo.es/' } };
+  });
+  if (ev.length) { var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ev); document.head.appendChild(s); }
 })();
 </script>
 <script src="assets/vendor/maplibre-gl.js"></script>
