@@ -94,13 +94,44 @@ footer.closing { height: auto !important; }
   .biz__pic .proximamente b { padding: 5px 8px; font-size: 10px; }
 }
 .pop__pic .credito { font-size: 10px; right: 6px; bottom: 4px; }
+/* ---------- ACABADOS (revisión) ---------- */
+main > section[id] { scroll-margin-top: calc(var(--nav, 72px) + 8px); }
+:is(.about, .history, .dir, .mos) h2 em { font-style: italic; color: var(--clay); }
+.about__side { display: grid; gap: var(--s-5); }
+.about__arch { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 50% 50% 24px 24px / 34% 34% 24px 24px;
+  box-shadow: 0 24px 48px -28px rgba(30,40,10,.55); }
+.about__arch img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1200ms var(--ease-out); }
+.about__arch:hover img { transform: scale(1.04); }
+.about__arch::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.55); border-radius: inherit; pointer-events: none; }
+.mos__sub { margin: -16px 0 28px; max-width: 52ch; font-size: 18px; line-height: 1.5; color: var(--muted); }
+.map-off { margin: 0; padding: 48px 24px; text-align: center; color: var(--muted); }
+.map-off a { color: var(--clay); font-weight: 600; }
+.det__links a { min-height: 44px; }
+.det__own a { display: inline-flex; align-items: center; min-height: 44px; }
+.hx__credit, .hx__hint { text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+.history__timeline li::before { top: calc(var(--s-3) + clamp(14px, 1.6vw, 22px) - 4px); }
+.history__timeline li:last-child strong { color: var(--clay); font-style: italic; }
+/* Sello giratorio en la llamada final, de la familia del de Monumentos */
+.cta__box { position: relative; }
+.cta__sello { position: absolute; top: clamp(16px, 2.4vw, 32px); right: clamp(16px, 2.4vw, 32px); width: 112px; height: 112px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+.cta__sello .gira { transform-origin: 60px 60px; animation: monu-gira 26s linear infinite; }
+@media (max-width: 767px) { .cta__sello { width: 72px; height: 72px; top: 14px; right: 14px; } }
+@media (prefers-reduced-motion: reduce) { .cta__sello .gira { animation: none; } }
+/* Contador del carrusel de monumentos en el móvil */
+.monu__count { display: none; }
+@media (max-width: 899px) {
+  .monu__count { display: flex; justify-content: center; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+  .monu__count li { width: 7px; height: 7px; border-radius: 50%; background: rgba(248,245,236,.35); transition: background 300ms, transform 300ms; }
+  .monu__count li.is-on { background: #B99A65; transform: scale(1.35); }
+}
+
 /* ---------- MONUMENTOS DE ALEDO (verde #194631, crema #F8F5EC, dorado #B99A65) ---------- */
 .monu { --verde: #194631; --crema: #F8F5EC; --oro: #B99A65; position: relative; overflow: hidden; isolation: isolate;
   padding-block: clamp(72px, 10vh, 128px) 0 !important; background: var(--verde); color: var(--crema); }
 .monu::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(55% 45% at 12% 18%, rgba(185,154,101,.2), transparent 70%), radial-gradient(40% 40% at 92% 70%, rgba(248,245,236,.06), transparent 70%); }
 /* el sistema pone display:flex a main > section > .wrap: aquí hace falta rejilla */
-main > section.monu > .monu__in { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "head head" "stage list"; gap: clamp(36px, 5vw, 64px) clamp(32px, 6vw, 96px); align-items: start; }
+main > section.monu > .monu__in { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "head head" "stage list" "stage count"; gap: clamp(36px, 5vw, 64px) clamp(32px, 6vw, 96px); align-items: start; }
 .monu__head { grid-area: head; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34ch); gap: 24px 48px; align-items: end; }
 .monu__head h2 { margin: 0; color: var(--crema); font: 400 clamp(46px, 7vw, 104px)/.95 var(--font-display); letter-spacing: -0.04em; }
 .monu__head h2 span { display: block; font-size: .42em; letter-spacing: -0.01em; font-style: italic; color: rgba(248,245,236,.7); margin: .2em 0 .1em .1em; }
@@ -129,9 +160,9 @@ main > section.monu > .monu__in { display: grid !important; grid-template-column
 .monu__item { position: relative; display: grid; gap: 8px; width: 100%; padding: 24px 0; border: 0; border-bottom: 1px solid rgba(248,245,236,.18);
   background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .monu__item:focus-visible { outline: 2px solid var(--oro); outline-offset: 4px; border-radius: 8px; }
-.monu__name { font: 400 clamp(30px, 3.3vw, 46px)/1.02 var(--font-display); letter-spacing: -0.025em; color: rgba(248,245,236,.5);
+.monu__name { font: 400 clamp(30px, 3.3vw, 46px)/1.02 var(--font-display); letter-spacing: -0.025em; color: rgba(248,245,236,.66);
   transition: color 300ms var(--ease-out), padding 500ms var(--ease-out), letter-spacing 500ms var(--ease-out); }
-.monu__desc { max-width: 50ch; font: 400 16px/1.55 var(--font-text); color: rgba(248,245,236,.6); transition: color 300ms var(--ease-out), padding 500ms var(--ease-out); }
+.monu__desc { max-width: 50ch; font: 400 16px/1.55 var(--font-text); color: rgba(248,245,236,.74); transition: color 300ms var(--ease-out), padding 500ms var(--ease-out); }
 .monu__item:hover .monu__name { color: var(--crema); padding-left: 8px; }
 .monu__item[aria-pressed="true"] .monu__name { color: var(--oro); font-style: italic; letter-spacing: -0.035em; padding-left: 22px; }
 .monu__item[aria-pressed="true"] .monu__desc { color: var(--crema); padding-left: 22px; }
@@ -153,7 +184,8 @@ main > section.monu > .monu__in { display: grid !important; grid-template-column
 .monu.is-drawn .monu__sky path { stroke-dashoffset: 0; }
 
 @media (max-width: 899px) {
-  main > section.monu > .monu__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "list"; }
+  main > section.monu > .monu__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "list" "count"; row-gap: 24px; }
+  .monu__count { grid-area: count; }
   .monu__head { grid-template-columns: minmax(0, 1fr); }
   .monu__stage { display: none; }
   .monu__list { display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 330px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -465,7 +497,7 @@ body.det-open { overflow: hidden; }
 .hx__end::after { content: ""; z-index: -1;
   background: linear-gradient(180deg, rgba(20,26,6,.22), rgba(20,26,6,.65) 55%, rgba(20,26,6,.92)); }
 /* Con 3D: sin foto; el menú va sobre la vista aérea oscurecida y difuminada (así no se notan los edificios planos).
-   Sin 3D: la foto de la portada de fondo. [PENDIENTE: cambiarla por una foto del pueblo cuando la haya] */
+   Sin 3D: la foto de la portada de fondo. */
 .hx.is-3d ~ .hx__end { background: transparent; -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); }
 .hx.is-3d ~ .hx__end img { display: none; }
 .hx__menu { padding-block: clamp(48px, 9vh, 112px) clamp(32px, 8vh, 88px); }
@@ -547,7 +579,7 @@ body.det-open { overflow: hidden; }
       <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
       <div class="nav__item"><a class="nav__link" href="#quienes">Quiénes somos</a></div>
       <div class="nav__item"><a class="nav__link" href="#monumentos">Monumentos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#rincones">Qué ver</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rincones">Dónde parar</a></div>
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="#ficha">Tu negocio</a></div>
     </nav>
     <div class="nav__actions">
@@ -569,7 +601,7 @@ body.det-open { overflow: hidden; }
         <p class="credito" data-credito="fotos/pueblo-este.jpg"></p>
         <div class="wrap hx__intro">
           <h1 id="hero-h" data-in style="--i:1">Descubre <em>Aledo</em></h1>
-          <p class="hx__lead" data-in style="--i:2">Un pueblo en lo alto de una peña, con su torre, su muralla y Sierra Espuña al lado. Esta web la hacemos aquí para que encuentres lo que tiene: dónde comer, dónde dormir y a quién llamar.</p>
+          <p class="hx__lead" data-in style="--i:2">Un pueblo en lo alto de una peña, con su torre, su muralla y Sierra Espuña al lado. Aquí encuentras lo que tiene: dónde comer, dónde dormir y a quién llamar.</p>
           <div class="hx__actions" data-in style="--i:3">
             <a class="btn btn--primary" href="#directorio">Ver los negocios</a>
             <a class="btn btn--secondary" href="#quienes">Qué es Descubre Aledo</a>
@@ -615,40 +647,44 @@ body.det-open { overflow: hidden; }
     <div class="wrap">
       <div class="about__layout">
         <div class="about__copy" data-reveal>
-          <h2 id="about-h">Qué es Descubre Aledo</h2>
+          <h2 id="about-h">Qué es Descubre <em>Aledo</em></h2>
           <p>Descubre Aledo es el directorio de los negocios del pueblo. Lo hace un vecino de Aledo, sin empresas detrás, y para los negocios es gratis.</p>
           <p>La idea es sencilla: que quien viene de visita, y también quien vive aquí, sepa qué hay, a quién llamar y cómo llegar. Sin buscar en diez sitios.</p>
         </div>
-        <!-- [PENDIENTE: foto real del pueblo (torre o muralla) hecha por Jesús; ahora no hay ninguna y va sin foto] -->
-        <ul class="about__points" data-reveal>
+        <div class="about__side" data-reveal>
+        <figure class="about__arch">
+          <img src="fotos/pueblo-aereo.jpg" alt="Aledo desde el aire: la Torre del Homenaje, la iglesia y el pueblo sobre la peña, con Sierra Espuña detrás" loading="lazy" decoding="async">
+          <figcaption class="credito" data-credito="fotos/pueblo-aereo.jpg"></figcaption>
+        </figure>
+        <ul class="about__points">
             <li>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h4m-9 7 2 2 4-4"/></svg>
               <div><h3>Gratis para los negocios</h3><p>Rellenan un formulario corto y sale su ficha.</p></div>
             </li>
             <li>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <div><h3>Hecho en Aledo</h3><p>Por gente del pueblo, para el pueblo y para quien venga.</p></div>
+              <div><h3>Hecho en Aledo</h3><p>Por un vecino, para el pueblo y para quien venga.</p></div>
             </li>
             <li>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg>
               <div><h3>Fácil desde el móvil</h3><p>Llamar, cómo llegar y reseñas, a un toque.</p></div>
             </li>
         </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- [PENDIENTE: Jesús revisa los textos de historia] -->
   <section class="history" id="historia" aria-labelledby="history-h">
     <div class="wrap">
       <div class="history__body" data-reveal>
-        <h2 id="history-h">Un poco de historia</h2>
+        <h2 id="history-h">Un poco de <em>historia</em></h2>
         <p class="history__intro">Aledo lleva más de mil años mirando el valle desde su peña.</p>
         <ol class="history__timeline">
-          <li><strong>Siglo IX</strong><p>Primera vez que aparece Aledo en los textos: un castillo andalusí sobre la peña.</p></li>
+          <li><strong>Siglos IX–X</strong><p>Primera vez que aparece Aledo en los textos: un castillo andalusí sobre la peña.</p></li>
           <li><strong>1257</strong><p>La Orden de Santiago recibe Aledo y su arrabal, Totana. Con ella se levanta la Torre del Homenaje, que sigue siendo el símbolo del pueblo.</p></li>
           <li><strong>1988</strong><p>El casco antiguo se declara Conjunto Histórico, Bien de Interés Cultural.</p></li>
-          <li><strong>Hoy</strong><p>Unos mil vecinos, la torre, la muralla, el mirador y la sierra al lado. Y sus bares, tiendas y casas rurales, que están más abajo.</p></li>
+          <li><strong>Hoy</strong><p>Unos 1.100 vecinos, la torre, la muralla, el mirador y la sierra al lado. Y sus bares, tiendas y casas rurales, que están más abajo.</p></li>
         </ol>
         <div class="btn-row history__actions">
           <a class="btn btn--primary" href="historia.html">Conoce toda la historia</a>
@@ -662,7 +698,7 @@ body.det-open { overflow: hidden; }
   <section class="dir" id="directorio" aria-labelledby="dir-h">
     <div class="wrap">
       <div class="dir__head">
-        <h2 id="dir-h">Los negocios del pueblo</h2>
+        <h2 id="dir-h">Los negocios del <em>pueblo</em></h2>
         <p class="dir__count" id="count" role="status"></p>
       </div>
       <div class="dir__bar">
@@ -713,6 +749,7 @@ body.det-open { overflow: hidden; }
         </svg>
       </div>
       <ol class="monu__list" id="monu-grid"></ol>
+      <ul class="monu__count" id="monu-count" aria-hidden="true"></ul>
     </div>
     <svg class="monu__sky" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <g class="tierra"><path pathLength="1" d="M0 150V118C110 116 170 104 240 98 280 74 320 66 372 64L846 64C904 66 944 82 984 94 1064 102 1124 112 1200 116V150Z"/></g>
@@ -729,7 +766,8 @@ body.det-open { overflow: hidden; }
   <!-- RINCONES: mosaico de fotos reales -->
   <section class="mos" id="rincones" aria-labelledby="mos-h">
     <div class="wrap">
-      <h2 id="mos-h">Qué ver en Aledo</h2>
+      <h2 id="mos-h">Y después, <em>a la mesa</em></h2>
+      <p class="mos__sub">Tras subir a la torre, sitios del pueblo y del término para comer, tomar algo o quedarse a dormir.</p>
       <div class="mos__grid" id="mosaic"></div>
     </div>
   </section>
@@ -758,6 +796,13 @@ body.det-open { overflow: hidden; }
           </ul>
         </div>
         <a class="btn" data-form href="#ficha">Pide tu ficha gratis</a>
+        <svg class="cta__sello" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="58" fill="#F8F5EC"/>
+          <circle cx="60" cy="60" r="40" fill="none" stroke="#B99A65" stroke-width="1"/>
+          <defs><path id="cta-circ" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs>
+          <g class="gira"><text fill="#b4532a" font-family="Figtree, sans-serif" font-size="9" font-weight="600"><textPath href="#cta-circ" textLength="300" lengthAdjust="spacing">GRATIS · HECHO EN ALEDO · PARA SUS NEGOCIOS ·</textPath></text></g>
+          <path d="M50 76V50h3v-4h3v4h2v-4h4v4h2v-4h3v4h3v26z" fill="#b4532a"/>
+        </svg>
       </div>
     </div>
   </section>
@@ -766,7 +811,7 @@ body.det-open { overflow: hidden; }
 <footer class="foot">
   <div class="wrap">
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
-    <span>El directorio de los negocios de Aledo, Murcia · Fotos de cada negocio y de sus autores</span>
+    <span>El directorio de los negocios de Aledo, Murcia · Las fotos son de cada negocio y de sus autores</span>
   </div>
 </footer>
 
@@ -936,7 +981,7 @@ body.det-open { overflow: hidden; }
   }
 
   // mosaico con los negocios que tienen foto buena
-  var MOS = ['La Muralla', 'Arrabal', 'Donceles', 'Caruana', 'Zúñiga'];
+  var MOS = ['Mirador', 'Arrabal', 'La Muralla', 'Donceles', 'Caruana'];
   var mos = document.getElementById('mosaic');
   MOS.forEach(function (k) {
     var n = N.find(function (x) { return x.nombre.indexOf(k) > -1 && x.foto; });
@@ -965,6 +1010,13 @@ body.det-open { overflow: hidden; }
         '<i class="monu__bar" aria-hidden="true"></i></button></li>';
     }).join('');
     var botones = list.querySelectorAll('.monu__item');
+    var puntos = document.getElementById('monu-count');
+    puntos.innerHTML = M.map(function (m, i) { return '<li' + (i ? '' : ' class="is-on"') + '></li>'; }).join('');
+    list.addEventListener('scroll', function () {
+      var li = list.firstElementChild; if (!li) return;
+      var n = Math.round(list.scrollLeft / (li.offsetWidth + 16));
+      puntos.querySelectorAll('li').forEach(function (p, j) { p.classList.toggle('is-on', j === n); });
+    }, { passive: true });
     list.querySelectorAll('.monu__mini img').forEach(function (im) {
       function pon() { if (im.naturalWidth) im.parentNode.style.setProperty('--ratio', ratio(im.naturalWidth, im.naturalHeight)); }
       if (im.complete) pon(); else im.addEventListener('load', pon);
@@ -1153,7 +1205,11 @@ body.det-open { overflow: hidden; }
     encuadra();
   };
   function creaMapa() {
-    if (mapa || !window.L) return;
+    if (!mapa && !window.L) {
+      document.getElementById('map').innerHTML = '<p class="map-off">El mapa no ha podido cargar. <a href="https://www.google.com/maps/search/?api=1&query=Aledo%2C+Murcia" target="_blank" rel="noopener">Abrir Aledo en Google Maps</a> o vuelve a la lista.</p>';
+      return;
+    }
+    if (mapa) return;
     mapa = L.map('map', { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
     mapa.zoomControl.setPosition('bottomright');
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {

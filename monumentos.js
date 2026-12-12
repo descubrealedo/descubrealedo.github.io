@@ -31,7 +31,7 @@ window.MONUMENTOS = [
     foto: "fotos/mon-santa-maria.jpg",
     encuadre: "55% 50%",
     credito: "",
-    descripcion: "Junto a la torre, donde estuvo la mezquita del castillo. El templo de hoy, con sus dos campanarios, es de principios del siglo XIX y guarda imágenes atribuidas a Salzillo, como la Dolorosa."
+    descripcion: "Junto a la torre, donde estuvo la mezquita del castillo. El templo de hoy, con sus dos campanarios, se terminó a principios del siglo XIX y guarda la Virgen de la Aurora de Salzillo (1775)."
   },
   {
     nombre: "Plaza del Castillo",
@@ -45,7 +45,7 @@ window.MONUMENTOS = [
     foto: "fotos/mon-picota.jpg",
     encuadre: "62% 50%",
     credito: "",
-    descripcion: "Columna de ladrillo del siglo XVI, la única picota que se conserva en la Región de Murcia. Era el símbolo de la justicia de la villa: aquí se exponía a los condenados a la vergüenza pública."
+    descripcion: "Columna de finales del siglo XVI, la única picota que se conserva en la Región de Murcia. Era el símbolo de la justicia de la villa: aquí se exponía a los condenados a la vergüenza pública."
   },
   {
     nombre: "La Muralla",
@@ -66,7 +66,7 @@ window.MONUMENTOS = [
     foto: "fotos/mon-estrecho-arboleja.jpg",
     encuadre: "50% 50%",
     credito: "",
-    descripcion: "Un cañón de roca rojiza en la rambla de Lébor, de unos 240 metros de largo y hasta 15 de hondo. Paseo fácil, pero no vayas si llueve: la rambla se llena en minutos."
+    descripcion: "Un cañón de roca rojiza en la rambla de Lébor, con paredes de hasta 15 metros. Paseo fácil, pero no vayas si llueve: la rambla se llena en minutos."
   }
 ];
 
@@ -74,7 +74,8 @@ window.MONUMENTOS = [
 window.CREDITOS_PUEBLO = {
   "fotos/pueblo-este.jpg": "",
   "fotos/pueblo-panoramica.jpg": "",
-  "fotos/pueblo-tejados.jpg": ""
+  "fotos/pueblo-tejados.jpg": "",
+  "fotos/pueblo-aereo.jpg": ""
 };
 
 // Texto del crédito; vacío si no se sabe el autor (entonces no se pinta)
