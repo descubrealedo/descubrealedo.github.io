@@ -278,6 +278,18 @@ main > section.monu > .monu__in { display: grid !important; grid-template-column
 .biz__today svg { flex: none; width: 14px; height: 14px; }
 .biz__today--muted { color: var(--muted); background: var(--bg); }
 .biz__hours small { color: var(--muted); font-size: 11px; }
+/* Abierto ahora */
+.det__estado { margin: 0 0 12px; }
+.det__estado .biz__today { font-size: 14px; padding: 6px 12px; }
+.luz { flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; position: relative; }
+.biz__today--abierto { background: #e3f1e4; color: #1f6b34; }
+.biz__today--pronto { background: #fbeed6; color: #8a5a06; }
+.biz__today--cerrado { background: var(--bg); color: var(--muted); }
+.biz__today--abierto .luz::after, .chip--ahora .luz::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: latido 2s var(--ease-out) infinite; }
+@keyframes latido { from { transform: scale(1); opacity: .6; } to { transform: scale(2.6); opacity: 0; } }
+.chip--ahora { color: #1f6b34; }
+.chip--ahora[aria-pressed="true"] { background: #1f6b34; border-color: #1f6b34; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .luz::after { animation: none !important; } }
 .biz__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 4px; }
 .biz__actions .act { position: relative; z-index: 2; padding: 0 3px; border: 0; font-size: 13px; }
 .biz__actions .act svg { flex: none; }
@@ -913,7 +925,7 @@ body.det-open { overflow: hidden; }
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/vendor/leaflet.js"></script>
-<script src="negocios.js?v=11"></script>
+<script src="negocios.js?v=12"></script>
 <script>
 /* Datos para buscadores: cada negocio como LocalBusiness, sacado de negocios.js */
 (function () {
@@ -982,9 +994,29 @@ body.det-open { overflow: hidden; }
     li.firstChild.addEventListener('click', function () { setSector(s); });
     chips.appendChild(li);
   });
+  // «Abierto ahora»: botón aparte de los sectores; se refresca solo cada minuto
+  var soloAbiertos = false;
+  function estaAbierto(n) { var e = window.estadoHorario(n.horario, window.ahoraEnAledo()); return !!(e && e.abierto); }
+  var liAb = document.createElement('li');
+  liAb.innerHTML = '<button class="chip chip--ahora" type="button" aria-pressed="false"><i class="luz" aria-hidden="true"></i>Abierto ahora <span class="chip__count"></span></button>';
+  var botonAb = liAb.firstChild;
+  chips.insertBefore(liAb, chips.children[1] || null);
+  function cuentaAbiertos() { botonAb.querySelector('.chip__count').textContent = N.filter(estaAbierto).length; }
+  cuentaAbiertos();
+  botonAb.addEventListener('click', function () { soloAbiertos = !soloAbiertos; botonAb.setAttribute('aria-pressed', soloAbiertos); pinta(); });
+  setInterval(function () {
+    cuentaAbiertos();
+    if (soloAbiertos) { pinta(); return; }
+    grid.querySelectorAll('[data-estado]').forEach(function (el) {
+      var t = window.textoEstado(window.estadoHorario(N[+el.dataset.estado - 1].horario, window.ahoraEnAledo()));
+      if (!t) return;
+      el.className = 'biz__today biz__today--' + t.clase;
+      el.lastChild.textContent = t.texto;
+    });
+  }, 60000);
   function setSector(s) {
     actual = s;
-    chips.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === s); });
+    chips.querySelectorAll('.chip[data-s]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === s); });
     pinta();
   }
   var qi = document.getElementById('q');
@@ -1072,25 +1104,31 @@ body.det-open { overflow: hidden; }
     var separador = segmento.indexOf(':');
     var horas = separador === -1 ? '' : segmento.slice(separador + 1).trim();
     var textoHoy = cerrado ? 'Hoy cerrado' : horas ? 'Hoy · ' + horas : 'Ver horario';
+    var est = window.textoEstado(window.estadoHorario(n.horario, window.ahoraEnAledo()));
     return '<li class="biz" id="' + slug(n.nombre) + '" style="--c:' + s.c + ';--i:' + i + '">' +
       '<figure class="biz__pic">' + picOf(n) +
       '<button class="biz__pin" type="button" data-pin="' + n._num + '" aria-label="Ver Nº ' + n._num + ' en el mapa"' + (tienePunto(n) ? '' : ' disabled') + '><span class="pin" aria-hidden="true">' + pinNumero(n) + '</span></button></figure>' +
       '<div class="biz__body"><span class="tag"><span class="dot"></span>' + esc(n.sector) + '</span><h3><a href="' + k + '">' + esc(n.nombre) + '</a></h3>' +
       (sitio ? '<p class="biz__place">' + IPIN + '<span>' + esc(sitio) + '</span></p>' : '') +
-      '<p class="biz__hours"><span class="biz__today' + (cerrado || !horas ? ' biz__today--muted' : '') + '">' + ICLOCK + '<span>' + esc(textoHoy) + '</span></span>' +
+      '<p class="biz__hours">' + (est
+        ? '<span class="biz__today biz__today--' + est.clase + '" data-estado="' + n._num + '"><i class="luz" aria-hidden="true"></i><span>' + esc(est.texto) + '</span></span>'
+        : '<span class="biz__today' + (cerrado || !horas ? ' biz__today--muted' : '') + '">' + ICLOCK + '<span>' + esc(textoHoy) + '</span></span>') +
       (n.horarioConfirmado ? '' : '<small>(sin confirmar)</small>') + '</p>' +
       '<div class="biz__actions">' + acciones(n, true) + '</div></div></li>';
   }
   function pinta() {
     var lista = N.filter(function (n) {
-      return (actual === 'Todos' || n.sector === actual) && (!q || norm(n.nombre + ' ' + n.sector + ' ' + n.descripcion).indexOf(q) > -1);
+      return (actual === 'Todos' || n.sector === actual) && (!q || norm(n.nombre + ' ' + n.sector + ' ' + n.descripcion).indexOf(q) > -1) &&
+        (!soloAbiertos || estaAbierto(n));
     });
     grid.innerHTML = lista.length ? lista.map(ficha).join('') :
       '<li class="empty">Nada con «' + esc(qi.value) + '». Prueba con <span class="nw">«<button type="button" data-search="café">café</button>»</span>, <span class="nw">«<button type="button" data-search="casa rural">casa rural</button>»</span> o <span class="nw">«<button type="button" data-search="farmacia">farmacia</button>»</span>.' +
       '<button class="empty__reset" type="button" data-search="">Ver todos</button></li>';
-    count.textContent = q || actual !== 'Todos'
+    count.textContent = soloAbiertos
+      ? (lista.length ? lista.length + (lista.length === 1 ? ' sitio abierto' : ' sitios abiertos') + ' ahora' + (actual !== 'Todos' ? ' · ' + actual : '') + (q ? ' · búsqueda: «' + qi.value + '»' : '') + '.' : 'Ahora mismo no hay nada abierto con ese filtro.')
+      : q || actual !== 'Todos'
       ? lista.length + ' de ' + N.length + ' · ' + (q ? 'búsqueda: «' + qi.value + '»' : actual)
-      : resumen;
+      : resumen + ' Ahora hay ' + N.filter(estaAbierto).length + ' abiertos.';
     window.pintaMapa(lista);
   }
 
@@ -1206,8 +1244,10 @@ body.det-open { overflow: hidden; }
   function abre(n) {
     var s = S(n), url = location.origin + location.pathname + '#' + key(n.nombre);
     var lineas = lineasHorario(n);
+    var estD = window.textoEstado(window.estadoHorario(n.horario, window.ahoraEnAledo()));
     var horas = lineas.length
-      ? '<ul class="hrs">' + lineas.map(function (l) { return '<li' + (hoyEn(l) ? ' class="is-today"' : '') + '>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+      ? (estD ? '<p class="det__estado"><span class="biz__today biz__today--' + estD.clase + '"><i class="luz" aria-hidden="true"></i><span>' + esc(estD.texto) + '</span></span></p>' : '') +
+        '<ul class="hrs">' + lineas.map(function (l) { return '<li' + (hoyEn(l) ? ' class="is-today"' : '') + '>' + esc(l) + '</li>'; }).join('') + '</ul>' +
         (n.horarioConfirmado ? '' : '<p class="hours__warn">' + ICLOCK + 'Horario pendiente de confirmar con el negocio</p>')
       : '<p>Pregunta el horario por teléfono.</p>';
     var redes = ['web', 'instagram', 'facebook'].filter(function (k) { return n[k]; }).map(function (k) {

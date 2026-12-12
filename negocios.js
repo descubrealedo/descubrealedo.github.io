@@ -426,3 +426,60 @@ window.enlaceResena = function (n, ordenador) {
   var q = n.nombre + ", " + (n.direccion || "Aledo");
   return "https://www.google.com/search?q=" + encodeURIComponent(q) + "&ludocid=" + b.toString() + "#lrd=" + fid + ",3,,,,";
 };
+
+// ¿Abierto ahora? Lee el texto del horario ("Lunes a viernes: 9:30–14:00 y 17:00–20:00. Domingo: cerrado.")
+// ahora = { dia: 0 domingo … 6 sábado, min: minutos desde las 00:00 } en hora de España.
+// Devuelve null si el horario no se puede leer (con reserva, consulta por teléfono…).
+window.ahoraEnAledo = function (fecha) {
+  var f = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+    .formatToParts(fecha || new Date());
+  var v = {}; f.forEach(function (p) { v[p.type] = p.value; });
+  return { dia: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(v.weekday), min: (Number(v.hour) % 24) * 60 + Number(v.minute) };
+};
+window.estadoHorario = function (horario, ahora) {
+  var DIAS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+  var ORDEN = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
+  var norm = function (t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+  var lineas = String(horario || "").split(/\.\s+/).map(function (x) { return x.replace(/\.$/, "").trim(); }).filter(Boolean);
+  if (lineas.some(function (l) { return /24\s*h/i.test(l); })) return { abierto: true, siempre: true };
+  var tramos = lineas.map(function (l) {
+    var m = l.match(/^([^:]+):\s*(.+)$/);
+    if (!m) return null;
+    var dias = norm(m[1]), r = [], x, re = /(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g;
+    if (!/cerrado/i.test(m[2])) while ((x = re.exec(m[2]))) {
+      var s = +x[1] * 60 + +x[2], e = +x[3] * 60 + +x[4];
+      r.push([s, e <= s ? e + 1440 : e]);
+    }
+    return { dias: dias, r: r };
+  }).filter(Boolean);
+  function diaEn(d, i) {
+    if (/todos los dias|cada dia|diario/.test(d)) return true;
+    var hoy = DIAS[i];
+    var m = d.match(/(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s+a\s+(lunes|martes|miercoles|jueves|viernes|sabado|domingo)/);
+    if (m) { var a = ORDEN.indexOf(m[1]), b = ORDEN.indexOf(m[2]), h = ORDEN.indexOf(hoy); if (a <= b ? (h >= a && h <= b) : (h >= a || h <= b)) return true; }
+    return new RegExp("\\b" + hoy + "\\b").test(d);
+  }
+  function del(i) { var out = []; tramos.forEach(function (t) { if (diaEn(t.dias, i)) out = out.concat(t.r); }); return out.sort(function (a, b) { return a[0] - b[0]; }); }
+  var semana = [0, 1, 2, 3, 4, 5, 6, 7].map(function (o) { return del((ahora.dia + o) % 7); });
+  if (!semana.some(function (d) { return d.length; })) return null;
+  var ayer = del((ahora.dia + 6) % 7);
+  var hora = function (m) { m = ((m % 1440) + 1440) % 1440; return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
+  var abierto = semana[0].find(function (t) { return t[0] <= ahora.min && ahora.min < t[1]; });
+  var fin = abierto ? abierto[1] : null;
+  if (!abierto) { var t = ayer.find(function (t) { return t[1] > 1440 && ahora.min < t[1] - 1440; }); if (t) { abierto = t; fin = t[1] - 1440; } }
+  if (abierto) return { abierto: true, hasta: hora(fin), pronto: fin - ahora.min <= 45 };
+  for (var o = 0; o < 8; o++) {
+    var sig = semana[o].find(function (t) { return o > 0 || t[0] > ahora.min; });
+    if (sig) return { abierto: false, abre: hora(sig[0]), cuando: o === 0 ? "hoy" : o === 1 ? "mañana" : "el " + ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][(ahora.dia + o) % 7] };
+  }
+  return { abierto: false };
+};
+// Texto corto para la ficha: "Abierto · hasta las 15:00", "Cerrado · abre mañana a las 7:00"…
+window.textoEstado = function (e) {
+  if (!e) return null;
+  var las = function (h) { return (/^1:/.test(h) ? "la " : "las ") + h; };
+  if (e.siempre) return { clase: "abierto", texto: "Abierto 24 h" };
+  if (e.abierto) return e.pronto ? { clase: "pronto", texto: "Cierra pronto · a " + las(e.hasta) } : { clase: "abierto", texto: "Abierto · hasta " + las(e.hasta) };
+  if (!e.abre) return { clase: "cerrado", texto: "Cerrado ahora" };
+  return { clase: "cerrado", texto: "Cerrado · abre " + (e.cuando === "hoy" ? "" : e.cuando + " ") + "a " + las(e.abre) };
+};
