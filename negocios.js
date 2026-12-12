@@ -395,7 +395,12 @@ window.NEGOCIOS = [
 // Enlace de reseñas: directo a «Escribir una reseña» si se conoce el sitio exacto en Google.
 // Google ya no abre la ventana con «writereview?placeid=…» (lleva a una búsqueda normal), así que se
 // monta la búsqueda del negocio con «#lrd=<id>,3», que es lo que abre «Escribir una reseña».
-window.enlaceResena = function (n) {
+// En el móvil (y en las tablillas QR/NFC) el enlace «writereview» sí abre la reseña; en el ordenador
+// lleva a una búsqueda, así que ahí se usa la búsqueda con «#lrd=…,3».
+window.esOrdenador = function () {
+  return !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !!(window.matchMedia && matchMedia("(pointer: fine)").matches);
+};
+window.enlaceResena = function (n, ordenador) {
   var r = String((n && n.resenas) || "").trim();
   var buscar = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n.nombre + ", " + (n.direccion || "Aledo"));
   if (typeof BigInt !== "function") return /writereview/.test(r) ? r : buscar;
@@ -409,6 +414,14 @@ window.enlaceResena = function (n) {
   } else if ((m = r.match(/(?:!1s|ftid=)(0x[0-9a-f]+):(0x[0-9a-f]+)/i))) {
     a = BigInt(m[1]); b = BigInt(m[2]);
   } else return buscar;
+  if (!ordenador) {
+    if (!pid) {
+      var bytes = [10, 18, 9], pon = function (v) { for (var i = 0; i < 8; i++) { bytes.push(Number(v & 255n)); v >>= 8n; } };
+      pon(a); bytes.push(17); pon(b);
+      pid = btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    return "https://search.google.com/local/writereview?placeid=" + pid;
+  }
   var fid = "0x" + a.toString(16) + ":0x" + b.toString(16);
   var q = n.nombre + ", " + (n.direccion || "Aledo");
   return "https://www.google.com/search?q=" + encodeURIComponent(q) + "&ludocid=" + b.toString() + "#lrd=" + fid + ",3,,,,";
