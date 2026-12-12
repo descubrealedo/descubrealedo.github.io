@@ -55,7 +55,7 @@ window.NEGOCIOS = [
     horarioConfirmado: true,
     telefono: "+34621252201",
     direccion: "Plaza de la Diputación, 1, Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/La+Muralla+de+Aledo+%22Dulce,+Salado+y+Rico%22/@37.7960563,-1.5737117,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJozFjhIntZA0RuAnqbq4v-ZE",
     web: "", // lamurallaaledo.com ya no es del bar (2026-12-10)
     instagram: "https://www.instagram.com/lamurallaaledo/",
     facebook: "https://www.facebook.com/LaMurallaAledo/",
@@ -118,7 +118,7 @@ window.NEGOCIOS = [
     horarioConfirmado: true,
     telefono: "+34868681403",
     direccion: "Finca El Juncarejo, Camino del Caserío de los Allozos, Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Hotel+%26+Restaurante+Mirador+de+Aledo/@37.7751543,-1.6183726,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJAQAAU2zuZA0RFrOWjnqKXCE",
     web: "https://www.miradordealedo.com",
     instagram: "https://www.instagram.com/hotelmiradordealedo/",
     facebook: "https://www.facebook.com/miradordealedo/",
@@ -142,7 +142,7 @@ window.NEGOCIOS = [
     horarioConfirmado: true,
     telefono: "+34968484573",
     direccion: "Avenida José Antonio, 8, Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Autoservicio+Miguel/@37.7948278,-1.5725936,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJ6ZuuF4ntZA0Ro6CZmLFncew",
     web: "",
     instagram: "",
     facebook: "",
@@ -164,7 +164,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34621257930",
     direccion: "Plaza de la Diputación, 6, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/ORIGEN+TABERNA/@37.795696,-1.5732605,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJDS-KvEztZA0Re0X2-xsxWyc",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "🍽️"
@@ -178,7 +178,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "",
     direccion: "Calle Lorca, 1, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/D'TAPEO+BAR/@37.7953432,-1.572655,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJA1-ZfgDtZA0RVA1bLtam62Q",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "🍺"
@@ -192,7 +192,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34968484424",
     direccion: "Calle Colón, 12, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Isabel+C%C3%A1novas+S%C3%A1nchez/@37.7931807,-1.572485,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJl1GoM4ntZA0RAFZjpBFYcpM",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "🥖"
@@ -206,7 +206,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "",
     direccion: "Calle Fuente, 1, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/FRUTER%C3%8DA+PLAZA+DE+LA+FUENTE/@37.7939487,-1.5726855,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJgfiBbi3tZA0RvxBklkgaA6o",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "🍊"
@@ -220,7 +220,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34968142878",
     direccion: "Calle Quintana, 9, bajo, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Farmacia+Mart%C3%ADn+Rodr%C3%ADguez/@37.7944457,-1.5733809,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJecW2aYntZA0RL7gGsmnmUXE",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "💊"
@@ -234,7 +234,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "",
     direccion: "Carretera C-21, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/E.S.+Aledo/@37.7976229,-1.5758404,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJC3AabortZA0R5zNUmaNAgCI",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "⛽"
@@ -248,7 +248,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "",
     direccion: "Las Canales, 20, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Cer%C3%A1mica+de+Aledo+S.Coop.Ltda./@37.7957813,-1.5810026,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJoa4mtortZA0RTnzolaPcn4Y",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "🏺"
@@ -262,7 +262,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34609808532",
     direccion: "Calle Escuelas, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Aledorural/@37.794158,-1.5791405,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJi9JHTv7rZA0RPM4tFdoip_4",
     web: "https://aledorural.com/",
     instagram: "", facebook: "",
     foto: "fotos/aledorural.jpg", // de su web
@@ -278,7 +278,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34622104454", // teléfono de reservas de su web (Google pone 606 09 94 13)
     direccion: "Calle Librilla, 3, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Casa+Rural+Los+Faroles/@37.7933977,-1.559698,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJQwoNKGjtZA0R1rbEvBRaJJc",
     web: "https://sites.google.com/view/casa-rural-los-faroles/p%C3%A1gina-principal",
     instagram: "", facebook: "",
     foto: "",
@@ -293,7 +293,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "",
     direccion: "Paraje Los Albares, s/n, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/CASA+RURAL+LOS+ALBARES/@37.7792455,-1.5858533,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJRXYbkd3tZA0RycH9SpH8GK0",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "🏠"
@@ -307,7 +307,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34642683265",
     direccion: "Lugar Sierra, 65, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Espu%C3%B1a+Walks+Casa+Los+Arcos/@37.8151695,-1.5672715,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJjaqLZGbyZA0RcwkmLBN3dv0",
     web: "", // su "web" redirige a una página de reservas ajena (hotelmania)
     instagram: "", facebook: "",
     foto: "",
@@ -322,7 +322,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34968484446",
     direccion: "Calle Marqueses de Aledo, 16, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Allianz+Seguros+-+Agencia+Asesores+Garvic+S.L./@37.7942403,-1.572484,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJ43w9PYntZA0RboJB3fzgRZk",
     web: "https://www.allianz.es/agencia/asesores-garvic.html",
     instagram: "", facebook: "",
     foto: "",
@@ -337,7 +337,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "",
     direccion: "Carretera a Lorca, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Agroset/@37.7973669,-1.5762827,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJu62LY4rtZA0R9NXvB2ZZp7k",
     web: "", instagram: "", facebook: "",
     foto: "",
     icono: "🚜"
@@ -351,7 +351,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34679474953",
     direccion: "Paraje Noniay, 5 bis, 30859 Aledo, Murcia",
-    resenas: "https://www.google.com/maps/place/Agr%C3%ADcola+Z%C3%BA%C3%B1iga/@37.7844812,-1.5983742,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJD-pck7PtZA0RR3KUofV5138",
     web: "https://agricolazuniga.com/",
     instagram: "", facebook: "",
     foto: "fotos/zuniga.jpg", // de su web
@@ -367,7 +367,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34968484621",
     direccion: "Santa Leocadia - La Sierra, 30850 Totana, Murcia",
-    resenas: "https://www.google.com/maps/place/Restaurante,+Centro+de+Actividades+y+Campamentos+Finca+Caruana/@37.8244899,-1.5996724,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJk0GAionxZA0Re-rXrVhfCpo",
     web: "https://www.fincacaruana.es/",
     instagram: "", facebook: "",
     foto: "fotos/caruana.jpg", // de su web
@@ -383,7 +383,7 @@ window.NEGOCIOS = [
     horarioConfirmado: false,
     telefono: "+34692140375",
     direccion: "Las Alquerías, Parque Regional de Sierra Espuña, 30859 Totana, Murcia",
-    resenas: "https://www.google.com/maps/place/Restaurante+Los+Donceles/@37.8342763,-1.5794903,17z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJ10u3DzbyZA0RJq6z8YKBDpM",
     web: "https://restaurantelosdonceles.com/",
     instagram: "", facebook: "",
     foto: "fotos/donceles.jpg", // de su web
