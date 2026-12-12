@@ -97,7 +97,7 @@ window.NEGOCIOS = [
     telefono: "+34643773752",
     direccion: "Calle Emilio Rubio, 2, Aledo, Murcia",
     // OJO: en Softr este enlace apunta a "Bar Mojaos" en Google Maps. Revisar.
-    resenas: "https://www.google.com/maps/place/Bar+Mojaos/@37.7959861,-1.5738379,20z",
+    resenas: "https://search.google.com/local/writereview?placeid=ChIJy2psg4ntZA0RsQlsm4MQDpw",
     web: "",
     instagram: "",
     facebook: "",
