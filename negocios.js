@@ -392,20 +392,24 @@ window.NEGOCIOS = [
   }
 ];
 
-// Enlace de reseñas: directo a «Escribir una reseña» si se conoce el sitio exacto en Google
+// Enlace de reseñas: directo a «Escribir una reseña» si se conoce el sitio exacto en Google.
+// Google ya no abre la ventana con «writereview?placeid=…» (lleva a una búsqueda normal), así que se
+// monta la búsqueda del negocio con «#lrd=<id>,3», que es lo que abre «Escribir una reseña».
 window.enlaceResena = function (n) {
   var r = String((n && n.resenas) || "").trim();
-  var base = "https://search.google.com/local/writereview?placeid=";
-  if (/writereview\?placeid=/.test(r)) return r;
-  if (/^ChIJ[\w-]+$/.test(r)) return base + r;
-  var m = r.match(/(?:!1s|ftid=)(0x[0-9a-f]+):(0x[0-9a-f]+)/i);
-  if (m && typeof BigInt === "function") {
-    // El Place ID "ChIJ…" es el par de números del sitio en Maps, escrito en base64
-    var bytes = [10, 18, 9];
-    var pon = function (hex) { var v = BigInt(hex); for (var i = 0; i < 8; i++) { bytes.push(Number(v & 255n)); v >>= 8n; } };
-    pon(m[1]); bytes.push(17); pon(m[2]);
-    var b64 = btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    return base + b64;
-  }
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n.nombre + ", " + (n.direccion || "Aledo"));
+  var buscar = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n.nombre + ", " + (n.direccion || "Aledo"));
+  if (typeof BigInt !== "function") return /writereview/.test(r) ? r : buscar;
+  var a, b, m;
+  var pid = (r.match(/placeid=(ChIJ[\w-]+)/) || r.match(/^(ChIJ[\w-]+)$/) || [])[1];
+  if (pid) {
+    // El Place ID "ChIJ…" son los dos números del sitio en Maps escritos en base64
+    var bin = atob(pid.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((pid.length + 3) % 4));
+    var lee = function (desde) { var v = 0n; for (var i = 7; i >= 0; i--) v = (v << 8n) | BigInt(bin.charCodeAt(desde + i)); return v; };
+    a = lee(3); b = lee(12);
+  } else if ((m = r.match(/(?:!1s|ftid=)(0x[0-9a-f]+):(0x[0-9a-f]+)/i))) {
+    a = BigInt(m[1]); b = BigInt(m[2]);
+  } else return buscar;
+  var fid = "0x" + a.toString(16) + ":0x" + b.toString(16);
+  var q = n.nombre + ", " + (n.direccion || "Aledo");
+  return "https://www.google.com/search?q=" + encodeURIComponent(q) + "&ludocid=" + b.toString() + "#lrd=" + fid + ",3,,,,";
 };
