@@ -3,12 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La historia de Aledo · Descubre Aledo</title>
+<title>Historia de Aledo: castillo, Torre del Homenaje y Orden de Santiago · Descubre Aledo</title>
 <meta name="description" content="Mil años encima de una peña. Primero castillo andalusí, luego frontera entre dos mundos, después villa de la Orden de Santiago. Y siempre mirando el valle desde arriba.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="La historia de Aledo · Descubre Aledo">
 <meta property="og:description" content="Mil años encima de una peña. Primero castillo andalusí, luego frontera entre dos mundos, después villa de la Orden de Santiago. Y siempre mirando el valle desde arriba.">
-<meta property="og:image" content="https://descubrealedo.es/fotos/aledorural.jpg">
+<meta property="og:image" content="https://descubrealedo.es/marca/compartir.jpg">
+<meta property="og:url" content="https://descubrealedo.es/historia.html">
+<link rel="canonical" href="https://descubrealedo.es/historia.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/marca/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Descubre Aledo">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Descubre Aledo sobre una vista del pueblo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ecebe7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,13 +179,19 @@ main.story > .story__hero {
   .story__heading.is-in { animation: none; }
   .btn { transition: none; }
 }
+/* Marca: icono del castillo en la barra y logo completo en el pie */
+.nav__logo img.nav__icono { height: 34px; width: auto; margin-right: 2px; }
+@media (max-width: 639px) { .nav__logo img.nav__icono { height: 30px; } }
+.foot__logo { display: block; flex: none; }
+.foot__logo img { display: block; height: 64px; width: auto; }
+@media (max-width: 639px) { .foot__logo img { height: 52px; } }
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="index.html#directorio">Ir al directorio</a>
-    <a class="nav__logo" href="index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
+    <a class="nav__logo" href="index.html#top"><img class="nav__icono" src="marca/icono.png" alt="" width="28" height="34">Descubre Aledo</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="index.html#directorio">Negocios</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#mapa" data-to-map>Mapa</a></div>
@@ -326,7 +344,7 @@ main.story > .story__hero {
 
 <footer class="foot">
   <div class="wrap">
-    <a class="nav__logo" href="index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
+    <a class="foot__logo" href="index.html#top"><img src="marca/logo-horizontal.png" alt="Descubre Aledo. De aquí, de toda la vida." width="900" height="251" loading="lazy" decoding="async"></a>
     <span>El directorio de los negocios de Aledo, Murcia · Las fotos son de cada negocio y de sus autores</span>
   </div>
 </footer>

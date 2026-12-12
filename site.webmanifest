@@ -1,0 +1,15 @@
+{
+  "name": "Descubre Aledo",
+  "short_name": "Descubre Aledo",
+  "description": "Los negocios y monumentos de Aledo (Murcia).",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5EC",
+  "theme_color": "#ecebe7",
+  "icons": [
+    { "src": "/marca/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/marca/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/marca/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

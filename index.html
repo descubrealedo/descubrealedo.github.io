@@ -3,12 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Descubre Aledo: bares, tiendas y casas rurales del pueblo</title>
-<meta name="description" content="Los 22 negocios de Aledo en un sitio: horario, teléfono, cómo llegar y reseñas. La ficha es gratis para cualquier negocio del pueblo.">
+<title>Descubre Aledo · Negocios, monumentos y qué ver en Aledo (Murcia)</title>
+<meta name="description" content="Descubre Aledo: los negocios de Aledo (Murcia) en un sitio, con horario, teléfono, cómo llegar y reseñas. Y sus monumentos: la Torre del Homenaje, la Picota, la muralla y el casco histórico.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Descubre Aledo: bares, tiendas y casas rurales del pueblo">
+<meta property="og:title" content="Descubre Aledo · Negocios, monumentos y qué ver en Aledo (Murcia)">
 <meta property="og:description" content="Horario, teléfono y cómo llegar a cada negocio de Aledo.">
-<meta property="og:image" content="https://descubrealedo.es/fotos/aledorural.jpg">
+<meta property="og:image" content="https://descubrealedo.es/marca/compartir.jpg">
+<meta property="og:url" content="https://descubrealedo.es/">
+<link rel="canonical" href="https://descubrealedo.es/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/marca/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Descubre Aledo">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Descubre Aledo sobre una vista del pueblo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ecebe7">
 <meta name="site-kind" content="other">
@@ -566,13 +578,44 @@ body.det-open { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .biz:hover, .biz:hover .biz__pic img, .biz:hover .biz__tile svg { translate: none; transform: none; }
 }
+/* Marca: icono del castillo en la barra y logo completo en el pie */
+.nav__logo img.nav__icono { height: 34px; width: auto; margin-right: 2px; }
+@media (max-width: 639px) { .nav__logo img.nav__icono { height: 30px; } }
+.foot__logo { display: block; flex: none; }
+.foot__logo img { display: block; height: 64px; width: auto; }
+@media (max-width: 639px) { .foot__logo img { height: 52px; } }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://descubrealedo.es/#web",
+      "name": "Descubre Aledo",
+      "alternateName": ["descubrealedo", "descubrealedo.es"],
+      "url": "https://descubrealedo.es/",
+      "inLanguage": "es",
+      "publisher": { "@id": "https://descubrealedo.es/#marca" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://descubrealedo.es/#marca",
+      "name": "Descubre Aledo",
+      "url": "https://descubrealedo.es/",
+      "slogan": "De aquí, de toda la vida.",
+      "logo": { "@type": "ImageObject", "url": "https://descubrealedo.es/marca/icono-512.png", "width": 512, "height": 512 },
+      "areaServed": { "@type": "City", "name": "Aledo", "containedInPlace": { "@type": "AdministrativeArea", "name": "Región de Murcia" } }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#directorio">Ir al directorio</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
+    <a class="nav__logo" href="#top"><img class="nav__icono" src="marca/icono.png" alt="" width="28" height="34">Descubre Aledo</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#directorio">Negocios</a></div>
       <div class="nav__item"><a class="nav__link" href="#directorio" data-to-map>Mapa</a></div>
@@ -810,7 +853,7 @@ body.det-open { overflow: hidden; }
 
 <footer class="foot">
   <div class="wrap">
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
+    <a class="foot__logo" href="#top"><img src="marca/logo-horizontal.png" alt="Descubre Aledo. De aquí, de toda la vida." width="900" height="251" loading="lazy" decoding="async"></a>
     <span>El directorio de los negocios de Aledo, Murcia · Las fotos son de cada negocio y de sus autores</span>
   </div>
 </footer>
@@ -820,6 +863,26 @@ body.det-open { overflow: hidden; }
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="negocios.js?v=7"></script>
+<script>
+/* Datos para buscadores: cada negocio como LocalBusiness, sacado de negocios.js */
+(function () {
+  var N = window.NEGOCIOS || []; if (!N.length) return;
+  var base = 'https://descubrealedo.es/';
+  var tipo = function (s) { return /restaur|bar/i.test(s) ? 'Restaurant' : /aloja|rural|hotel/i.test(s) ? 'LodgingBusiness' : /tienda|alimenta|super/i.test(s) ? 'Store' : 'LocalBusiness'; };
+  var lista = N.map(function (n, i) {
+    var o = { '@type': tipo(n.sector || ''), name: n.nombre, description: n.descripcion || undefined,
+      address: n.direccion ? { '@type': 'PostalAddress', streetAddress: n.direccion, addressLocality: 'Aledo', addressRegion: 'Murcia', addressCountry: 'ES' } : undefined,
+      telephone: n.telefono || undefined, image: n.foto ? base + n.foto : undefined,
+      geo: n.lat ? { '@type': 'GeoCoordinates', latitude: n.lat, longitude: n.lng } : undefined,
+      sameAs: [n.web, n.instagram, n.facebook].filter(Boolean) };
+    if (!o.sameAs.length) delete o.sameAs;
+    return { '@type': 'ListItem', position: i + 1, item: o };
+  });
+  var s = document.createElement('script'); s.type = 'application/ld+json';
+  s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Negocios de Aledo', itemListElement: lista });
+  document.head.appendChild(s);
+})();
+</script>
 <script src="monumentos.js?v=7"></script>
 <script>
 (function () {
