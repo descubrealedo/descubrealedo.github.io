@@ -76,8 +76,10 @@ window.NEGOCIOS = [
     web: "", // restaurantemandola.com no existe (2026-12-10)
     instagram: "",
     facebook: "https://www.facebook.com/rsthnosmandola/",
-    foto: "", // sin foto del negocio: sale una vista del pueblo con «Foto próximamente»
-    fotoProximamente: true,
+    foto: "fotos/mandola-comedor.jpg",
+    fotos: [
+      { src: "fotos/mandola-comedor.jpg", credito: "Restaurante Mandola" }
+    ],
     icono: "🔥"
   },
   {
