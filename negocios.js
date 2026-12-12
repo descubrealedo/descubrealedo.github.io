@@ -10,6 +10,11 @@
 //   telefono: "+34600000000" (sin espacios) o ""
 //   direccion: texto para "Cómo llegar"
 //   resenas, web, instagram, facebook: enlaces o ""
+//   resenas: para que «Reseñas» (y la tablilla QR/NFC) abra directamente «Escribir una reseña» vale cualquiera de:
+//     - el enlace "https://search.google.com/local/writereview?placeid=ChIJ…"
+//     - el Place ID suelto ("ChIJ…")
+//     - el enlace largo de Google Maps en el ordenador, el que lleva "!1s0x…:0x…" dentro
+//   Si no, se abre la ficha del negocio en Google Maps (ahí hay que pulsar «Escribir una reseña»).
 //   foto: ruta de la imagen principal (ej. "fotos/arrabal-barra.jpg") o "" para usar el icono
 //   fotos: lista { src, credito } que sale en la galería de la ficha (opcional)
 //   fotoProximamente: true = vista del pueblo con el rótulo «Foto próximamente»
@@ -386,3 +391,21 @@ window.NEGOCIOS = [
     icono: "🍲"
   }
 ];
+
+// Enlace de reseñas: directo a «Escribir una reseña» si se conoce el sitio exacto en Google
+window.enlaceResena = function (n) {
+  var r = String((n && n.resenas) || "").trim();
+  var base = "https://search.google.com/local/writereview?placeid=";
+  if (/writereview\?placeid=/.test(r)) return r;
+  if (/^ChIJ[\w-]+$/.test(r)) return base + r;
+  var m = r.match(/(?:!1s|ftid=)(0x[0-9a-f]+):(0x[0-9a-f]+)/i);
+  if (m && typeof BigInt === "function") {
+    // El Place ID "ChIJ…" es el par de números del sitio en Maps, escrito en base64
+    var bytes = [10, 18, 9];
+    var pon = function (hex) { var v = BigInt(hex); for (var i = 0; i < 8; i++) { bytes.push(Number(v & 255n)); v >>= 8n; } };
+    pon(m[1]); bytes.push(17); pon(m[2]);
+    var b64 = btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return base + b64;
+  }
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n.nombre + ", " + (n.direccion || "Aledo"));
+};

@@ -11,16 +11,14 @@
 <!-- Redirección de las tablillas QR/NFC: descubrealedo.es/r/#nombre-del-negocio → sus reseñas de Google.
      Si el enlace de reseñas cambia, se cambia en negocios.js y la tablilla sigue valiendo. -->
 <p>Abriendo… <br><a href="/">Ir a Descubre Aledo</a></p>
-<script src="../negocios.js"></script>
+<script src="../negocios.js?v=8"></script>
 <script>
   const normalizar = (t) => (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const slug = (t) => normalizar(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const id = decodeURIComponent(location.hash.slice(1));
   const n = (window.NEGOCIOS || []).find((x) => slug(x.nombre) === id);
   // Los enlaces "maps/place/Nombre/@coordenadas" abren el mapa vacío: se busca por nombre + dirección.
-  const destino = !n ? "/"
-    : n.resenas && n.resenas.includes("writereview") ? n.resenas
-    : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(n.nombre + ", " + (n.direccion || "Aledo"));
+  const destino = !n ? "/" : window.enlaceResena(n);
   location.replace(destino);
 </script>
 </body>

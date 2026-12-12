@@ -913,7 +913,7 @@ body.det-open { overflow: hidden; }
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/vendor/leaflet.js"></script>
-<script src="negocios.js?v=7"></script>
+<script src="negocios.js?v=8"></script>
 <script>
 /* Datos para buscadores: cada negocio como LocalBusiness, sacado de negocios.js */
 (function () {
@@ -1048,7 +1048,7 @@ body.det-open { overflow: hidden; }
     return [
       accion('Llamar', IPHONE, n.telefono && 'tel:' + n.telefono, true),
       accion('Cómo llegar', IPIN, n.direccion && mapUrl(n)),
-      accion('Reseñas', ISTAR, n.resenas)
+      accion('Reseñas', ISTAR, n.resenas && window.enlaceResena(n))
     ].join('');
   }
   var CENTRO = [37.7945, -1.5730];
