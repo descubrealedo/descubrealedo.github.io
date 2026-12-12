@@ -71,6 +71,47 @@ footer.closing { height: auto !important; }
 .hx [data-in] { animation: rise 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
+/* ---------- CRÉDITOS DE FOTOS ---------- */
+.credito { position: absolute; z-index: 1; right: 10px; bottom: 8px; margin: 0; max-width: calc(100% - 20px);
+  font: 500 11px/1.3 var(--font-text); letter-spacing: .01em; color: rgba(255,255,255,.92);
+  text-shadow: 0 1px 2px rgba(0,0,0,.7); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.credito--pendiente { color: #ffd8a8; }
+.hx .credito, .hx__end .credito, .lema .credito { right: 16px; bottom: 10px; }
+/* Ficha sin foto: vista del pueblo con «Foto próximamente» */
+.proximamente { position: absolute; inset: 0; display: grid; place-items: center; }
+.proximamente img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); }
+.proximamente::after { content: ""; position: absolute; inset: 0; background: rgba(25,70,49,.45); }
+.proximamente b { position: relative; z-index: 1; padding: 8px 16px; border-radius: 999px; background: #F8F5EC; color: #194631;
+  border: 1px solid #B99A65; font: 600 14px/1 var(--font-text); letter-spacing: .02em; }
+/* Galería de fotos dentro de la ficha */
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.gal figure { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--surface); }
+.gal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 639px) {
+  .biz__pic .credito { display: none; } /* la miniatura es muy pequeña: el crédito sale al abrir la ficha */
+  .biz__pic .proximamente b { padding: 5px 8px; font-size: 10px; }
+}
+.pop__pic .credito { font-size: 10px; right: 6px; bottom: 4px; }
+/* ---------- MONUMENTOS DE ALEDO (verde #194631, crema #F8F5EC, dorado #B99A65) ---------- */
+.monu { padding-block: clamp(72px, 10vh, 128px) !important; background: #194631; color: #F8F5EC; }
+.monu__head { max-width: 46ch; margin-bottom: 36px; }
+.monu__head h2 { margin: 0; color: #F8F5EC; font: 400 clamp(40px, 5vw, 72px)/1 var(--font-display); letter-spacing: -0.03em; }
+.monu__head h2 em { font-style: italic; color: #B99A65; }
+.monu__head p { margin: 14px 0 0; font: 400 18px/1.5 var(--font-text); color: rgba(248,245,236,.82); }
+.monu__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 1023px) { .monu__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .monu__grid { grid-template-columns: 1fr; gap: 16px; } }
+.monu__card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 22px; background: #F8F5EC; color: #194631;
+  border: 1px solid #B99A65; box-shadow: 0 10px 28px -18px rgba(0,0,0,.5); }
+.monu__card figure { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #2a5a43; }
+.monu__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.monu__card:hover img { transform: scale(1.04); }
+.monu__body { padding: 18px 20px 22px; display: grid; gap: 8px; align-content: start; }
+.monu__body h3 { margin: 0; font: 400 26px/1.1 var(--font-display); letter-spacing: -0.02em; color: #194631; }
+.monu__body h3::after { content: ""; display: block; width: 36px; height: 2px; margin-top: 10px; background: #B99A65; }
+.monu__body p { margin: 0; font: 400 16px/1.5 var(--font-text); color: #3c5a4b; }
+
 /* ---------- DIRECTORIO ---------- */
 .dir { padding-block: clamp(72px, 10vh, 128px) clamp(64px, 9vh, 112px) !important; }
 .dir__head { margin-bottom: 32px; }
@@ -445,6 +486,7 @@ body.det-open { overflow: hidden; }
       <div class="nav__item"><a class="nav__link" href="#directorio" data-to-map>Mapa</a></div>
       <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
       <div class="nav__item"><a class="nav__link" href="#quienes">Quiénes somos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#monumentos">Monumentos</a></div>
       <div class="nav__item"><a class="nav__link" href="#rincones">Qué ver</a></div>
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="#ficha">Tu negocio</a></div>
     </nav>
@@ -463,7 +505,8 @@ body.det-open { overflow: hidden; }
     <div class="hx-stage">
       <section class="hx" aria-labelledby="hero-h">
         <div class="hx__aerial" id="aerial" aria-hidden="true"></div>
-        <img class="hx__img" src="fotos/aledorural.jpg" alt="Casas rurales de madera verde con piscina y la sierra al fondo, en el campo de Aledo" fetchpriority="high">
+        <img class="hx__img" src="fotos/pueblo-este.jpg" alt="Aledo en lo alto de su peña, con la Torre del Homenaje y Sierra Espuña detrás" fetchpriority="high">
+        <p class="credito" data-credito="fotos/pueblo-este.jpg"></p>
         <div class="wrap hx__intro">
           <h1 id="hero-h" data-in style="--i:1">Descubre <em>Aledo</em></h1>
           <p class="hx__lead" data-in style="--i:2">Un pueblo en lo alto de una peña, con su torre, su muralla y Sierra Espuña al lado. Esta web la hacemos aquí para que encuentres lo que tiene: dónde comer, dónde dormir y a quién llamar.</p>
@@ -476,7 +519,8 @@ body.det-open { overflow: hidden; }
         <p class="hx__credit">Ortofoto <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">PNOA © IGN</a> · Relieve © Mapzen, AWS</p>
       </section>
       <section class="hx__end" id="hx-end" aria-labelledby="hx-end-h">
-        <img src="fotos/aledorural.jpg" alt="" loading="lazy" decoding="async">
+        <img src="fotos/pueblo-panoramica.jpg" alt="" loading="lazy" decoding="async">
+        <p class="credito" data-credito="fotos/pueblo-panoramica.jpg"></p>
         <div class="wrap hx__menu">
           <h2 id="hx-end-h">Aledo</h2>
           <p>615 metros sobre el valle. ¿Por dónde empiezas?</p>
@@ -586,6 +630,17 @@ body.det-open { overflow: hidden; }
     </div>
   </section>
 
+  <!-- MONUMENTOS: una tarjeta por monumento (datos en monumentos.js) -->
+  <section class="monu" id="monumentos" aria-labelledby="monu-h">
+    <div class="wrap">
+      <div class="monu__head">
+        <h2 id="monu-h">Monumentos de <em>Aledo</em></h2>
+        <p>Lo que hay que ver cuando subes al pueblo: la torre, la iglesia, la muralla y, un poco más abajo, el Estrecho de la Arboleja.</p>
+      </div>
+      <ul class="monu__grid" id="monu-grid"></ul>
+    </div>
+  </section>
+
   <!-- RINCONES: mosaico de fotos reales -->
   <section class="mos" id="rincones" aria-labelledby="mos-h">
     <div class="wrap">
@@ -596,7 +651,8 @@ body.det-open { overflow: hidden; }
 
   <!-- LEMA -->
   <section class="lema" id="lema" aria-label="El lema">
-    <img src="fotos/donceles.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="fotos/pueblo-tejados.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <p class="credito" data-credito="fotos/pueblo-tejados.jpg"></p>
     <div class="wrap">
       <p data-reveal>De aquí, <em>de toda la vida.</em></p>
       <p class="sub" data-reveal>El bar donde desayunas, la tienda de siempre y la casa rural donde duerme tu visita. Todo lo de Aledo, en un sitio.</p>
@@ -625,7 +681,7 @@ body.det-open { overflow: hidden; }
 <footer class="foot">
   <div class="wrap">
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
-    <span>El directorio de los negocios de Aledo, Murcia · Fotos cedidas por cada negocio</span>
+    <span>El directorio de los negocios de Aledo, Murcia · Fotos de los negocios cedidas por cada uno; el resto, con su autor al pie</span>
   </div>
 </footer>
 
@@ -633,7 +689,8 @@ body.det-open { overflow: hidden; }
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="negocios.js?v=6"></script>
+<script src="negocios.js?v=7"></script>
+<script src="monumentos.js?v=7"></script>
 <script>
 (function () {
   var N = (window.NEGOCIOS || []).slice();
@@ -655,7 +712,8 @@ body.det-open { overflow: hidden; }
   function key(s) { return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function slug(s) { return 'n-' + key(s); }
   // primero los que tienen foto: la página entra por los ojos
-  N.sort(function (a, b) { return (b.foto ? 1 : 0) - (a.foto ? 1 : 0); });
+  function peso(n) { return n.foto ? 2 : n.fotoProximamente ? 1 : 0; }
+  N.sort(function (a, b) { return peso(b) - peso(a); });
   var totales = new Map();
   N.forEach(function (n, i) {
     n._num = i + 1;
@@ -708,10 +766,29 @@ body.det-open { overflow: hidden; }
 
   var IARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
   function inicial(n) { return n.nombre.replace(/^(Restaurante|Bar|Casa Rural|Casa|La|El|Los|Las)\s+/i, '').charAt(0); }
+  var PUEBLO_FOTO = 'fotos/pueblo-panoramica.jpg';
+  function credito(texto) {
+    return '<p class="credito' + (texto ? '' : ' credito--pendiente') + '">' + esc(window.creditoFoto ? window.creditoFoto(texto) : 'Foto: ' + texto) + '</p>';
+  }
+  function creditoDe(n, src) {
+    var f = (n.fotos || []).find(function (x) { return x.src === src; });
+    return f ? f.credito : n.nombre;
+  }
   function picOf(n) {
+    if (!n.foto && n.fotoProximamente) {
+      return '<div class="proximamente"><img src="' + PUEBLO_FOTO + '" alt="Vista de Aledo" loading="lazy" decoding="async"><b>Foto próximamente</b></div>' +
+        credito((window.CREDITOS_PUEBLO || {})[PUEBLO_FOTO]);
+    }
     return n.foto
-      ? '<img src="' + esc(n.foto) + '" alt="' + esc(n.nombre) + '" loading="lazy" decoding="async">'
+      ? '<img src="' + esc(n.foto) + '" alt="' + esc(n.nombre) + '" loading="lazy" decoding="async">' + credito(creditoDe(n, n.foto))
       : '<div class="biz__tile"><span class="ini" aria-hidden="true">' + esc(inicial(n)) + '</span>' + S(n).i + '</div>';
+  }
+  function galeria(n) {
+    var extra = (n.fotos || []).filter(function (f) { return f.src !== n.foto; });
+    if (!extra.length) return '';
+    return '<section><h2>Fotos</h2><ul class="gal">' + extra.map(function (f) {
+      return '<li><figure><img src="' + esc(f.src) + '" alt="' + esc(n.nombre) + '" loading="lazy" decoding="async">' + credito(f.credito) + '</figure></li>';
+    }).join('') + '</ul></section>';
   }
   function mapUrl(n) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(n.nombre + ', ' + n.direccion); }
   function acciones(n, enLista) {
@@ -784,6 +861,21 @@ body.det-open { overflow: hidden; }
   });
 
 
+  // ---------- MONUMENTOS ----------
+  var monu = document.getElementById('monu-grid');
+  (window.MONUMENTOS || []).forEach(function (m) {
+    var li = document.createElement('li');
+    li.className = 'monu__card';
+    li.innerHTML = '<figure><img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy" decoding="async">' + credito(m.credito) + '</figure>' +
+      '<div class="monu__body"><h3>' + esc(m.nombre) + '</h3><p>' + esc(m.descripcion) + '</p></div>';
+    monu.appendChild(li);
+  });
+  document.querySelectorAll('[data-credito]').forEach(function (p) {
+    var t = (window.CREDITOS_PUEBLO || {})[p.dataset.credito];
+    p.textContent = window.creditoFoto ? window.creditoFoto(t) : 'Foto: ' + t;
+    if (!t) p.classList.add('credito--pendiente');
+  });
+
   // ---------- FICHA POR DENTRO: descubrealedo.es/#nombre (la misma dirección de los QR y NFC) ----------
   var det = document.getElementById('det'), toast = document.getElementById('toast');
   var DIAS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
@@ -837,6 +929,7 @@ body.det-open { overflow: hidden; }
           '<section><h2>Sobre ' + esc(n.nombre) + '</h2><p class="det__desc">' + esc(n.descripcion) + '</p></section>' +
           '<section><h2>Horario</h2>' + horas + '</section>' +
         '</div>' +
+        '<div class="det__body">' + galeria(n) + '</div>' +
         mapa +
         (otros.length ? '<section class="det__more"><h2>' + (otros[0].sector === n.sector ? 'Más ' + esc(n.sector.toLowerCase()) + ' en Aledo' : 'Más negocios de Aledo') + '</h2><div class="rail">' +
           otros.map(function (o) { return '<a href="#' + key(o.nombre) + '" style="--c:' + S(o).c + '"><figure>' + picOf(o) + '</figure><span>' + esc(o.nombre) + '</span></a>'; }).join('') + '</div></section>' : '') +

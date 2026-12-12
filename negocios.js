@@ -10,7 +10,9 @@
 //   telefono: "+34600000000" (sin espacios) o ""
 //   direccion: texto para "Cómo llegar"
 //   resenas, web, instagram, facebook: enlaces o ""
-//   foto: ruta de la imagen (ej. "fotos/arrabal.jpg") o "" para usar el icono
+//   foto: ruta de la imagen principal (ej. "fotos/arrabal-barra.jpg") o "" para usar el icono
+//   fotos: lista { src, credito } que sale en la galería de la ficha (opcional)
+//   fotoProximamente: true = vista del pueblo con el rótulo «Foto próximamente»
 //   icono: un emoji que represente al negocio
 // ===============================================================
 
@@ -30,7 +32,13 @@ window.NEGOCIOS = [
     web: "https://arrabaltaberna.com/",
     instagram: "https://www.instagram.com/arrabaltaberna/",
     facebook: "",
-    foto: "fotos/arrabal.jpg",
+    foto: "fotos/arrabal-barra.jpg",
+    fotos: [
+      { src: "fotos/arrabal-barra.jpg", credito: "Arrabal Taberna" },
+      { src: "fotos/arrabal-pulpo.jpg", credito: "Arrabal Taberna" },
+      { src: "fotos/arrabal-carne.jpg", credito: "Arrabal Taberna" },
+      { src: "fotos/arrabal-gambas.jpg", credito: "Arrabal Taberna" }
+    ],
     icono: "🍷"
   },
   {
@@ -46,7 +54,13 @@ window.NEGOCIOS = [
     web: "", // lamurallaaledo.com ya no es del bar (2026-12-10)
     instagram: "https://www.instagram.com/lamurallaaledo/",
     facebook: "https://www.facebook.com/LaMurallaAledo/",
-    foto: "fotos/muralla.jpg",
+    foto: "fotos/muralla-fachada.jpg",
+    fotos: [
+      { src: "fotos/muralla-fachada.jpg", credito: "La Muralla de Aledo" },
+      { src: "fotos/muralla-pan.jpg", credito: "La Muralla de Aledo" },
+      { src: "fotos/muralla-vitrina.jpg", credito: "La Muralla de Aledo" },
+      { src: "fotos/muralla-empanadas.jpg", credito: "La Muralla de Aledo" }
+    ],
     icono: "🥐"
   },
   {
@@ -62,7 +76,8 @@ window.NEGOCIOS = [
     web: "", // restaurantemandola.com no existe (2026-12-10)
     instagram: "",
     facebook: "https://www.facebook.com/rsthnosmandola/",
-    foto: "fotos/mandola-comedor.jpg",
+    foto: "", // sin foto del negocio: sale una vista del pueblo con «Foto próximamente»
+    fotoProximamente: true,
     icono: "🔥"
   },
   {
@@ -79,7 +94,12 @@ window.NEGOCIOS = [
     web: "",
     instagram: "",
     facebook: "",
-    foto: "fotos/mamis.jpg",
+    foto: "fotos/mamis-cafe.jpg",
+    fotos: [
+      { src: "fotos/mamis-cafe.jpg", credito: "Bar Las Mamis" },
+      { src: "fotos/mamis-tapa.jpg", credito: "Bar Las Mamis" },
+      { src: "fotos/mamis-almuerzo.jpg", credito: "Bar Las Mamis" }
+    ],
     icono: "☕"
   },
   {
@@ -95,7 +115,15 @@ window.NEGOCIOS = [
     web: "https://www.miradordealedo.com",
     instagram: "https://www.instagram.com/hotelmiradordealedo/",
     facebook: "https://www.facebook.com/miradordealedo/",
-    foto: "fotos/mirador-fachada.jpg",
+    foto: "fotos/mirador-comedor.jpg",
+    fotos: [
+      { src: "fotos/mirador-comedor.jpg", credito: "Hotel Mirador de Aledo" },
+      { src: "fotos/mirador-atardecer.jpg", credito: "Hotel Mirador de Aledo" },
+      { src: "fotos/mirador-terraza.jpg", credito: "Hotel Mirador de Aledo" },
+      { src: "fotos/mirador-salon.jpg", credito: "Hotel Mirador de Aledo" },
+      { src: "fotos/mirador-plato.jpg", credito: "Hotel Mirador de Aledo" },
+      { src: "fotos/mirador-jardin.jpg", credito: "Hotel Mirador de Aledo" }
+    ],
     icono: "🏡"
   },
   {

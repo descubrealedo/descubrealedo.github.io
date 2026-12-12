@@ -63,6 +63,12 @@ main.story > .story__hero {
 }
 .story__hero p { max-width: 51ch; font-size: clamp(19px, 2.2vw, 28px); line-height: 1.48; color: var(--muted); }
 
+.story__banner { position: relative; margin: 0 auto clamp(40px, 6vw, 80px); padding: 0; }
+.story__banner img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 24px; }
+.story__banner figcaption { position: absolute; right: 16px; bottom: 10px; font: 500 11px/1.3 var(--font-text); color: rgba(255,255,255,.92); text-shadow: 0 1px 2px rgba(0,0,0,.7); }
+.story__banner figcaption.credito--pendiente { color: #ffd8a8; }
+@media (max-width: 639px) { .story__banner img { aspect-ratio: 4 / 3; border-radius: 16px; } }
+
 .story__layout { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr); gap: clamp(28px, 4.5vw, 72px); }
 .story__toc {
   position: sticky;
@@ -174,6 +180,7 @@ main.story > .story__hero {
       <div class="nav__item"><a class="nav__link" href="index.html#mapa" data-to-map>Mapa</a></div>
       <div class="nav__item"><a class="nav__link" href="historia.html" aria-current="page">Historia</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#quienes">Quiénes somos</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#monumentos">Monumentos</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#rincones">Qué ver</a></div>
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="index.html#ficha">Tu negocio</a></div>
     </nav>
@@ -191,6 +198,10 @@ main.story > .story__hero {
     <h1 id="story-h">La historia de Aledo</h1>
     <p>Mil años encima de una peña. Primero castillo andalusí, luego frontera entre dos mundos, después villa de la Orden de Santiago. Y siempre mirando el valle desde arriba.</p>
   </section>
+  <figure class="story__banner wrap">
+    <img src="fotos/pueblo-panoramica.jpg" alt="Aledo sobre su peña, con la Torre del Homenaje, la iglesia y Sierra Espuña al fondo" fetchpriority="high">
+    <figcaption data-credito="fotos/pueblo-panoramica.jpg"></figcaption>
+  </figure>
   <div class="story__layout wrap">
     <nav class="story__toc" aria-label="Índice">
       <ul>
@@ -321,7 +332,13 @@ main.story > .story__hero {
   </div>
 </footer>
 
+<script src="monumentos.js?v=7"></script>
 <script>
+document.querySelectorAll('[data-credito]').forEach(function (p) {
+  var t = (window.CREDITOS_PUEBLO || {})[p.dataset.credito];
+  p.textContent = window.creditoFoto ? window.creditoFoto(t) : 'Foto: ' + t;
+  if (!t) p.classList.add('credito--pendiente');
+});
 (function () {
   const toc = document.querySelector('.story__toc');
   const links = Array.from(toc.querySelectorAll('a'));
