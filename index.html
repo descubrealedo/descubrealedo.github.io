@@ -72,10 +72,11 @@ footer.closing { height: auto !important; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* ---------- CRÉDITOS DE FOTOS ---------- */
-.credito { position: absolute; z-index: 1; right: 10px; bottom: 8px; margin: 0; max-width: calc(100% - 20px);
-  font: 500 11px/1.3 var(--font-text); letter-spacing: .01em; color: rgba(255,255,255,.92);
-  text-shadow: 0 1px 2px rgba(0,0,0,.7); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.credito--pendiente { color: #ffd8a8; }
+/* Crédito de la foto: casi invisible, solo para quien lo busque */
+.credito { position: absolute; z-index: 1; right: 8px; bottom: 5px; margin: 0; max-width: calc(100% - 16px);
+  font: 400 9px/1.2 var(--font-text); color: rgba(255,255,255,.5); text-shadow: 0 0 2px rgba(0,0,0,.35);
+  pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.credito:empty { display: none; }
 .hx .credito, .hx__end .credito, .lema .credito { right: 16px; bottom: 10px; }
 /* Ficha sin foto: vista del pueblo con «Foto próximamente» */
 .proximamente { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -108,17 +109,17 @@ main > section.monu > .monu__in { display: grid !important; grid-template-column
 
 /* El escaparate: la foto en forma de arco, con su marco dorado, el sol y el sello */
 .monu__stage { grid-area: stage; position: sticky; top: calc(var(--nav, 72px) + 28px); padding: 0 22px 22px 0; }
-.monu__stage::before { content: ""; position: absolute; inset: 22px 0 0 22px; border: 1.5px solid var(--oro); border-radius: 999px 999px 30px 30px; }
+.monu__stage::before { content: ""; position: absolute; inset: 22px 0 0 22px; border: 1.5px solid var(--oro); border-radius: 50% 50% 30px 30px / 30% 30% 30px 30px; transition: border-radius 500ms var(--ease-out); }
 .monu__sol { position: absolute; z-index: 0; width: 34%; aspect-ratio: 1; right: -4%; top: 6%; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #e2cb9c, var(--oro) 70%); animation: monu-sol 9s ease-in-out infinite alternate; }
 @keyframes monu-sol { to { transform: translate(-14px, 18px) scale(1.06); } }
-.monu__pic { position: relative; z-index: 1; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 30px 30px; background: #24573f; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
-.monu__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 380ms var(--ease-out), transform 1200ms var(--ease-out); }
+.monu__pic { position: relative; z-index: 1; margin: 0; aspect-ratio: var(--ratio, 4 / 5); overflow: hidden; border-radius: 50% 50% 30px 30px / 30% 30% 30px 30px; background: #24573f; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+.monu__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--encuadre, 50% 50%); display: block; transition: opacity 380ms var(--ease-out), transform 1200ms var(--ease-out); }
 .monu__pic.is-out img { opacity: 0; transform: scale(1.06); }
 .monu__pic figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 22px 18px; color: var(--crema);
   background: linear-gradient(180deg, transparent, rgba(12,36,24,.82)); font: 400 clamp(22px, 2.2vw, 30px)/1.1 var(--font-display); letter-spacing: -0.02em; transition: opacity 380ms var(--ease-out); }
 .monu__pic.is-out figcaption { opacity: 0; }
-.monu__pic .credito { position: static; display: block; margin-top: 6px; text-shadow: none; }
+.monu__pic .credito { position: static; display: block; margin-top: 4px; text-shadow: none; }
 .monu__sello { position: absolute; z-index: 2; right: -34px; bottom: 88px; width: 128px; height: 128px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.3)); }
 .monu__sello .gira { transform-origin: 60px 60px; animation: monu-gira 28s linear infinite; }
 @keyframes monu-gira { to { transform: rotate(360deg); } }
@@ -161,8 +162,8 @@ main > section.monu > .monu__in { display: grid !important; grid-template-column
   .monu__list li { scroll-snap-align: start; display: grid; }
   .monu__item { align-content: start; padding: 10px 10px 22px; border: 0; border-radius: 26px; background: var(--crema); color: var(--verde); cursor: default; }
   .monu__item::before, .monu__bar { display: none; }
-  .monu__mini { display: block; position: relative; margin: 0 0 8px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 18px 18px; background: #24573f; }
-  .monu__mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .monu__mini { display: block; position: relative; margin: 0 0 8px; aspect-ratio: var(--ratio, 4 / 5); overflow: hidden; border-radius: 50% 50% 18px 18px / 30% 30% 18px 18px; background: #24573f; }
+  .monu__mini img { width: 100%; height: 100%; object-fit: cover; object-position: var(--encuadre, 50% 50%); display: block; }
   .monu__name, .monu__item:hover .monu__name, .monu__item[aria-pressed="true"] .monu__name { color: var(--verde); font-style: normal; font-size: 28px; padding-inline: 10px; letter-spacing: -0.02em; }
   .monu__desc, .monu__item[aria-pressed="true"] .monu__desc { color: #3c5a4b; padding-inline: 10px; }
 }
@@ -765,7 +766,7 @@ body.det-open { overflow: hidden; }
 <footer class="foot">
   <div class="wrap">
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Descubre Aledo</a>
-    <span>El directorio de los negocios de Aledo, Murcia · Fotos de los negocios cedidas por cada uno; el resto, con su autor al pie</span>
+    <span>El directorio de los negocios de Aledo, Murcia · Fotos de cada negocio y de sus autores</span>
   </div>
 </footer>
 
@@ -851,8 +852,10 @@ body.det-open { overflow: hidden; }
   var IARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
   function inicial(n) { return n.nombre.replace(/^(Restaurante|Bar|Casa Rural|Casa|La|El|Los|Las)\s+/i, '').charAt(0); }
   var PUEBLO_FOTO = 'fotos/pueblo-panoramica.jpg';
+  function textoCredito(t) { return window.creditoFoto ? window.creditoFoto(t) : (t ? 'Foto: ' + t : ''); }
   function credito(texto) {
-    return '<p class="credito' + (texto ? '' : ' credito--pendiente') + '">' + esc(window.creditoFoto ? window.creditoFoto(texto) : 'Foto: ' + texto) + '</p>';
+    var t = textoCredito(texto);
+    return t ? '<p class="credito">' + esc(t) + '</p>' : '';
   }
   function creditoDe(n, src) {
     var f = (n.fotos || []).find(function (x) { return x.src === src; });
@@ -952,15 +955,20 @@ body.det-open { overflow: hidden; }
     var nombre = document.getElementById('monu-nombre'), cred = document.getElementById('monu-cred');
     if (!M.length || !list) return;
     var cur = -1, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function textoCredito(t) { return window.creditoFoto ? window.creditoFoto(t) : 'Foto: ' + t; }
+    // la foto se enseña con su forma real (entre 3:4 y 16:10) para no cortarla
+    function ratio(w, h) { return Math.min(1.6, Math.max(0.75, w / h)).toFixed(3); }
     list.innerHTML = M.map(function (m, i) {
       return '<li><button class="monu__item" type="button" data-i="' + i + '" aria-pressed="false" aria-label="' + esc(m.nombre) + '">' +
-        '<span class="monu__mini"><img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy" decoding="async">' +
-        '<span class="credito' + (m.credito ? '' : ' credito--pendiente') + '">' + esc(textoCredito(m.credito)) + '</span></span>' +
+        '<span class="monu__mini" style="--encuadre:' + esc(m.encuadre || '50% 50%') + '"><img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy" decoding="async">' +
+        (m.credito ? '<span class="credito">' + esc(textoCredito(m.credito)) + '</span>' : '') + '</span>' +
         '<span class="monu__name">' + esc(m.nombre) + '</span><span class="monu__desc">' + esc(m.descripcion) + '</span>' +
         '<i class="monu__bar" aria-hidden="true"></i></button></li>';
     }).join('');
     var botones = list.querySelectorAll('.monu__item');
+    list.querySelectorAll('.monu__mini img').forEach(function (im) {
+      function pon() { if (im.naturalWidth) im.parentNode.style.setProperty('--ratio', ratio(im.naturalWidth, im.naturalHeight)); }
+      if (im.complete) pon(); else im.addEventListener('load', pon);
+    });
     function muestra(i) {
       if (i === cur) return;
       cur = i;
@@ -972,9 +980,10 @@ body.det-open { overflow: hidden; }
       Promise.all([listo, new Promise(function (r) { setTimeout(r, quieto ? 0 : 260); })]).then(function () {
         if (cur !== i) return;
         img.src = m.foto; img.alt = m.nombre;
+        if (nueva.naturalWidth) sec.style.setProperty('--ratio', ratio(nueva.naturalWidth, nueva.naturalHeight));
+        pic.style.setProperty('--encuadre', m.encuadre || '50% 50%');
         nombre.textContent = m.nombre;
         cred.textContent = textoCredito(m.credito);
-        cred.classList.toggle('credito--pendiente', !m.credito);
         pic.classList.remove('is-out');
       });
     }
@@ -1003,8 +1012,7 @@ body.det-open { overflow: hidden; }
 
   document.querySelectorAll('[data-credito]').forEach(function (p) {
     var t = (window.CREDITOS_PUEBLO || {})[p.dataset.credito];
-    p.textContent = window.creditoFoto ? window.creditoFoto(t) : 'Foto: ' + t;
-    if (!t) p.classList.add('credito--pendiente');
+    p.textContent = textoCredito(t);
   });
 
   // ---------- FICHA POR DENTRO: descubrealedo.es/#nombre (la misma dirección de los QR y NFC) ----------
