@@ -30,11 +30,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.ign.es" crossorigin>
 <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="preload" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" as="script" crossorigin>
+<link rel="preload" href="assets/vendor/maplibre-gl.js" as="script">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..600&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
+<link rel="stylesheet" href="assets/vendor/leaflet.css">
+<link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
 <link rel="stylesheet" href="assets/system.css?v=6">
 <link rel="stylesheet" href="assets/motion/motion.css?v=6">
 <style>
@@ -81,7 +80,13 @@ footer.closing { height: auto !important; }
 .hx__actions .btn:focus-visible, .hx__tile:focus-visible { outline: 2px solid #f3c9a8; outline-offset: 3px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
 .hx [data-in] { animation: rise 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+.hx__h1 .w { display: inline-block; white-space: nowrap; }
+.hx__h1 .l { display: inline-block; animation: letra 900ms var(--ease-out) both; animation-delay: calc(var(--k) * 45ms + 120ms); }
+@keyframes letra { from { opacity: 0; transform: translateY(.45em) rotate(6deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.js-fichas .grid-biz > li { opacity: 0; translate: 0 28px; transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out); transition-delay: calc(var(--k, 0) * 70ms); }
+.js-fichas .grid-biz > li.is-in { opacity: 1; translate: 0 0; }
 
 /* ---------- CRÉDITOS DE FOTOS ---------- */
 /* Crédito de la foto: casi invisible, solo para quien lo busque */
@@ -312,10 +317,14 @@ main > section.monu > .monu__in { display: grid !important; grid-template-column
 
 /* ---------- LEMA ---------- */
 .lema { position: relative; isolation: isolate; overflow: hidden; color: #f3efe4; padding-block: clamp(96px, 16vh, 180px) !important; }
-.lema img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.lema img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; z-index: -2; transform: translateY(calc(var(--para, 0) * 9%)); will-change: transform; }
 .lema::after { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, #2a340b 84%, transparent); }
 .lema p { margin: 0; font: 400 clamp(40px, 6.6vw, 104px)/1 var(--font-display); letter-spacing: -0.035em; max-width: 14ch; text-wrap: balance; }
-.lema p em { font-style: italic; color: #f3c9a8; }
+.lema p em { position: relative; font-style: italic; color: #f3c9a8; }
+.lema p em svg { position: absolute; left: 0; bottom: -.16em; width: 100%; height: .3em; overflow: visible; }
+.lema p em path { fill: none; stroke: #B99A65; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1400ms var(--ease-out) 500ms; }
+.lema.is-in p em path { stroke-dashoffset: 0; }
 .lema .sub { margin-top: 28px; font: 400 clamp(17px, 1.5vw, 20px)/1.5 var(--font-text); letter-spacing: 0; max-width: 46ch; color: rgba(243,239,228,.82); }
 .js-reveal :is(.lema, .about, .history) [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out); }
 .js-reveal :is(.lema, .about, .history):is(.is-in, :focus-within) [data-reveal] { opacity: 1; transform: none; }
@@ -489,6 +498,20 @@ body.det-open { overflow: hidden; }
 
 
 /* ---------- PORTADA EN 3D ---------- */
+/* Acercamiento con foto: al bajar, la cámara se mete hacia la torre y aterriza en el menú.
+   Si el vuelo 3D carga, lo sustituye; si no, se queda este. */
+.hx.is-foto .hx__img { animation: none; transform-origin: 30% 46%;
+  transform: scale(var(--acerca, 1)) translateY(calc(var(--sube, 0) * -2%)); will-change: transform; }
+.hx.is-foto::after { opacity: var(--shade, 1); }
+@media (max-width: 767px) {
+  .hx__img { object-position: 28% 45%; }
+  .hx.is-foto .hx__img { transform-origin: 34% 46%; }
+}
+.hx.is-foto ~ .hx__end img { transform: scale(calc(1.18 - .18 * var(--landing, 0))); transform-origin: 30% 50%; }
+.hx-track:not(.is-flat) .hx__tile { opacity: var(--landing, 1); translate: 0 calc((1 - var(--landing, 1)) * 26px); }
+.hx-track:not(.is-flat) .hx__tile:nth-child(2) { translate: 0 calc((1 - var(--landing, 1)) * 40px); }
+.hx-track:not(.is-flat) .hx__tile:nth-child(3) { translate: 0 calc((1 - var(--landing, 1)) * 54px); }
+.hx-track:not(.is-flat) .hx__tile:nth-child(4) { translate: 0 calc((1 - var(--landing, 1)) * 68px); }
 .hx-track { position: relative; height: 260svh; }
 .hx-stage { position: sticky; top: 0; height: 100svh; }
 .hx-stage > .hx { height: 100%; min-height: 0; }
@@ -500,7 +523,7 @@ body.det-open { overflow: hidden; }
 .hx.is-3d .hx__aerial { opacity: 1; }
 .hx.is-3d .hx__img { opacity: 0; transition: opacity 900ms var(--ease-out); }
 .hx.is-3d::after { opacity: var(--shade, 1); }
-.hx.is-3d .hx__intro { opacity: calc(1 - var(--intro-out, 0)); transform: translateY(calc(-60px * var(--intro-out, 0))); }
+.hx:is(.is-3d, .is-foto) .hx__intro { opacity: calc(1 - var(--intro-out, 0)); transform: translateY(calc(-60px * var(--intro-out, 0))); }
 .hx__end { position: absolute; inset: 0; z-index: 2; isolation: isolate; display: grid; align-items: end;
   background: var(--ink); color: #fff; text-align: center; opacity: var(--landing, 0); pointer-events: none; }
 .hx-track.is-flat .hx__end { position: relative; opacity: 1; }
@@ -528,7 +551,8 @@ body.det-open { overflow: hidden; }
 .hx__tile span { font-size: 14px; line-height: 1.3; }
 .hx__hint { position: absolute; left: 50%; bottom: 18px; z-index: 2; transform: translateX(-50%); display: none; align-items: center; gap: 8px;
   font: 500 13px/1 var(--font-text); color: rgba(255,255,255,.85); letter-spacing: .02em; pointer-events: none; white-space: nowrap; }
-.hx.is-3d .hx__hint { display: inline-flex; }
+.hx:is(.is-3d, .is-foto) .hx__hint { display: inline-flex; }
+.hx.is-foto .hx__hint { opacity: var(--hint, 1); }
 .hx__hint i { width: 18px; height: 28px; border: 1.5px solid currentColor; border-radius: 10px; position: relative; }
 .hx__hint i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: currentColor;
   animation: hint 1.6s var(--ease-out) infinite; }
@@ -540,6 +564,21 @@ body.det-open { overflow: hidden; }
   .hx-track { height: 210svh; }
   .hx__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta__rail { animation: none; }
+  .hx__h1 .l { animation: none; }
+}
+/* ---------- CINTA DE LUGARES ---------- */
+.cinta { position: relative; overflow: hidden; background: #194631; color: #F8F5EC; padding-block: 18px;
+  border-block: 1px solid rgba(185,154,101,.45); }
+.cinta__rail { display: flex; width: max-content; animation: cinta 46s linear infinite; }
+.cinta:hover .cinta__rail { animation-play-state: paused; }
+.cinta__grupo { display: flex; align-items: center; flex: none; }
+.cinta__grupo > * { flex: none; white-space: nowrap; font: 400 clamp(22px, 2.6vw, 36px)/1 var(--font-display); letter-spacing: -.02em; }
+.cinta__grupo em { font-style: italic; color: #d9bd8a; }
+.cinta__grupo i { font-style: normal; font-size: .6em; color: #B99A65; margin-inline: clamp(18px, 2.4vw, 34px); }
+@keyframes cinta { to { transform: translateX(-50%); } }
 
 /* ---------- PROYECTO E HISTORIA ---------- */
 :is(.about, .history) { padding-block: clamp(64px, 10vh, 128px) !important; }
@@ -564,6 +603,14 @@ body.det-open { overflow: hidden; }
 .history__timeline li:last-child { padding-bottom: var(--s-3); }
 .history__timeline li::before { content: ""; position: absolute; top: var(--s-5); left: calc(-1 * var(--s-5));
   width: 9px; height: 9px; border-radius: 50%; background: var(--clay); transform: translateX(-50%); }
+.history__timeline { position: relative; }
+.history__timeline::before { content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 100%; border-radius: 3px;
+  background: linear-gradient(#B99A65, var(--clay)); transform-origin: top; transform: scaleY(var(--linea, 1)); }
+.js-linea .history__timeline li::before { transform: translateX(-50%) scale(.4); opacity: .35;
+  transition: transform 500ms cubic-bezier(.34,1.56,.64,1), opacity 300ms, box-shadow 600ms; }
+.js-linea .history__timeline li.is-on::before { transform: translateX(-50%) scale(1.5); opacity: 1; box-shadow: 0 0 0 6px rgba(180,83,42,.15); }
+.js-linea .history__timeline li > * { opacity: .35; transition: opacity 500ms var(--ease-out), translate 500ms var(--ease-out); translate: 12px 0; }
+.js-linea .history__timeline li.is-on > * { opacity: 1; translate: 0 0; }
 .history__timeline strong { font: 400 clamp(28px, 3.2vw, 44px)/1 var(--font-display); letter-spacing: -.02em; }
 .history__timeline p { margin: 0; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.5; color: var(--muted); }
 .history__actions { margin-top: var(--s-4); }
@@ -643,14 +690,14 @@ body.det-open { overflow: hidden; }
         <img class="hx__img" src="fotos/pueblo-este.jpg" alt="Aledo en lo alto de su peña, con la Torre del Homenaje y Sierra Espuña detrás" fetchpriority="high">
         <p class="credito" data-credito="fotos/pueblo-este.jpg"></p>
         <div class="wrap hx__intro">
-          <h1 id="hero-h" data-in style="--i:1">Descubre <em>Aledo</em></h1>
+          <h1 id="hero-h" class="hx__h1" aria-label="Descubre Aledo"><span class="w" aria-hidden="true">Descubre</span> <em class="w" aria-hidden="true">Aledo</em></h1>
           <p class="hx__lead" data-in style="--i:2">Un pueblo en lo alto de una peña, con su torre, su muralla y Sierra Espuña al lado. Aquí encuentras lo que tiene: dónde comer, dónde dormir y a quién llamar.</p>
           <div class="hx__actions" data-in style="--i:3">
             <a class="btn btn--primary" href="#directorio">Ver los negocios</a>
             <a class="btn btn--secondary" href="#quienes">Qué es Descubre Aledo</a>
           </div>
         </div>
-        <span class="hx__hint" aria-hidden="true"><i></i>Baja para ver el pueblo desde arriba</span>
+        <span class="hx__hint" aria-hidden="true"><i></i>Baja y acércate a Aledo</span>
         <p class="hx__credit">Ortofoto <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">PNOA © IGN</a> · Relieve © Mapzen, AWS</p>
       </section>
       <section class="hx__end" id="hx-end" aria-labelledby="hx-end-h">
@@ -684,6 +731,10 @@ body.det-open { overflow: hidden; }
         </div>
       </section>
     </div>
+  </div>
+
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta__rail"><div class="cinta__grupo"><span>Torre del Homenaje</span><i aria-hidden="true">✦</i><em>615 metros sobre el valle</em><i aria-hidden="true">✦</i><span>Orden de Santiago</span><i aria-hidden="true">✦</i><em>Sierra Espuña</em><i aria-hidden="true">✦</i><span>La Picota</span><i aria-hidden="true">✦</i><em>Conjunto Histórico</em><i aria-hidden="true">✦</i><span>Santa María la Real</span><i aria-hidden="true">✦</i><em>Estrecho de la Arboleja</em><i aria-hidden="true">✦</i><span>La muralla</span><i aria-hidden="true">✦</i><em>Valle del Guadalentín</em><i aria-hidden="true">✦</i></div><div class="cinta__grupo"><span>Torre del Homenaje</span><i aria-hidden="true">✦</i><em>615 metros sobre el valle</em><i aria-hidden="true">✦</i><span>Orden de Santiago</span><i aria-hidden="true">✦</i><em>Sierra Espuña</em><i aria-hidden="true">✦</i><span>La Picota</span><i aria-hidden="true">✦</i><em>Conjunto Histórico</em><i aria-hidden="true">✦</i><span>Santa María la Real</span><i aria-hidden="true">✦</i><em>Estrecho de la Arboleja</em><i aria-hidden="true">✦</i><span>La muralla</span><i aria-hidden="true">✦</i><em>Valle del Guadalentín</em><i aria-hidden="true">✦</i></div></div>
   </div>
 
   <section class="about" id="quienes" aria-labelledby="about-h">
@@ -820,7 +871,7 @@ body.det-open { overflow: hidden; }
     <img src="fotos/pueblo-tejados.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <p class="credito" data-credito="fotos/pueblo-tejados.jpg"></p>
     <div class="wrap">
-      <p data-reveal>De aquí, <em>de toda la vida.</em></p>
+      <p data-reveal>De aquí, <em>de toda la vida.<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C 60 2, 120 11, 180 6 S 270 3, 297 7"/></svg></em></p>
       <p class="sub" data-reveal>El bar donde desayunas, la tienda de siempre y la casa rural donde duerme tu visita. Todo lo de Aledo, en un sitio.</p>
     </div>
   </section>
@@ -861,7 +912,7 @@ body.det-open { overflow: hidden; }
 <div class="det" id="det" hidden role="dialog" aria-modal="true" aria-labelledby="det-h"></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="assets/vendor/leaflet.js"></script>
 <script src="negocios.js?v=7"></script>
 <script>
 /* Datos para buscadores: cada negocio como LocalBusiness, sacado de negocios.js */
@@ -1330,7 +1381,93 @@ body.det-open { overflow: hidden; }
 })();
 </script>
 
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+<script>
+/* ===== Acercamiento con foto (siempre) y vida al bajar ===== */
+(function () {
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function suave(t) { return t * t * (3 - 2 * t); }
+
+  // Título letra a letra
+  document.querySelectorAll('.hx__h1 .w').forEach(function (w, j) {
+    var t = w.textContent, base = j ? 9 : 0;
+    w.innerHTML = t.split('').map(function (c, i) { return '<span class="l" style="--k:' + (base + i) + '">' + c + '</span>'; }).join('');
+  });
+
+  var track = document.getElementById('hx-track');
+  var hero = track && track.querySelector('.hx');
+  var endEl = document.getElementById('hx-end');
+  var intro = hero && hero.querySelector('.hx__intro');
+  var FUNDIDO = 0.78;
+  if (track && hero) {
+    track.classList.remove('is-flat');
+    hero.classList.add('is-foto');
+    endEl.inert = true;
+  }
+  var linea = document.querySelector('.history__timeline');
+  var hitos = linea ? [].slice.call(linea.children) : [];
+  if (linea) document.documentElement.classList.add('js-linea');
+  var lema = document.getElementById('lema');
+
+  var pedido = false;
+  function pintar() {
+    pedido = false;
+    var vh = innerHeight;
+    if (track && hero && !hero.classList.contains('is-3d')) {
+      var r = track.getBoundingClientRect();
+      var rec = track.offsetHeight - vh;
+      if (r.bottom > 0) {
+        var p = rec > 0 ? cl(-r.top / rec) : 0;
+        var a = suave(cl(p / FUNDIDO));
+        hero.style.setProperty('--acerca', String(1 + 0.62 * a));
+        hero.style.setProperty('--sube', String(a));
+        var fuera = cl((p - 0.06) / 0.28);
+        hero.style.setProperty('--intro-out', String(fuera));
+        intro.inert = fuera > 0.6;
+        hero.style.setProperty('--shade', String(1 - 0.55 * cl(p / 0.35)));
+        hero.style.setProperty('--hint', String(1 - cl(p / 0.08)));
+        var fin = suave(cl((p - FUNDIDO) / (1 - FUNDIDO)));
+        endEl.style.setProperty('--landing', String(fin));
+        endEl.inert = fin < 0.6;
+      }
+    } else if (hero && hero.classList.contains('is-3d')) {
+      hero.classList.remove('is-foto');
+    }
+    if (linea) {
+      var lr = linea.getBoundingClientRect();
+      var prog = cl((vh * 0.75 - lr.top) / lr.height);
+      linea.style.setProperty('--linea', String(prog));
+      hitos.forEach(function (li) { li.classList.toggle('is-on', li.getBoundingClientRect().top < vh * 0.75); });
+    }
+    if (lema) {
+      var m = lema.getBoundingClientRect();
+      if (m.bottom > 0 && m.top < vh) lema.style.setProperty('--para', String(((m.top + m.height / 2) - vh / 2) / vh));
+    }
+  }
+  function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } }
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  pintar();
+
+  // Fichas: aparecen escalonadas cuando entran en pantalla (también tras filtrar)
+  var grid = document.getElementById('grid');
+  if (grid && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-fichas');
+    var io = new IntersectionObserver(function (es) {
+      var n = 0;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty('--k', String(n++ % 6));
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    var vigila = function () { [].forEach.call(grid.children, function (li) { if (!li.classList.contains('is-in')) io.observe(li); }); };
+    new MutationObserver(vigila).observe(grid, { childList: true });
+    vigila();
+  }
+})();
+</script>
+<script src="assets/vendor/maplibre-gl.js"></script>
 <script>
 /* ===== Portada 3D: vuelo sobre Aledo y fundido a la muralla ===== */
 (function () {
@@ -1386,7 +1523,6 @@ body.det-open { overflow: hidden; }
   } catch (e) { return; }
 
   endEl.inert = true;
-  track.classList.remove('is-flat');
 
   var estilo = false, listo = false, relieve = false, fotoCargada = false;
   var plazo = setTimeout(apagar, 25000);
@@ -1394,9 +1530,10 @@ body.det-open { overflow: hidden; }
     clearTimeout(plazo);
     estilo = listo = false;
     hero.classList.remove('is-3d');
+    hero.classList.add('is-foto');
     try { map.remove(); } catch (_) {}
-    track.classList.add('is-flat');
-    intro.inert = credit.inert = endEl.inert = false;
+    credit.inert = false;
+    dispatchEvent(new Event('scroll'));
   }
   function activarRelieve() {
     try { map.setTerrain({ source: 'dem', exaggeration: 1.5 }); }
