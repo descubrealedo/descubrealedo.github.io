@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Descubre Aledo · Negocios, monumentos y qué ver en Aledo (Murcia)</title>
-<meta name="description" content="Descubre Aledo: los negocios de Aledo (Murcia) en un sitio, con horario, teléfono, cómo llegar y reseñas. Y sus monumentos: la Torre del Homenaje, la Picota, la muralla y el casco histórico.">
+<title>Descubre Aledo · Todo lo que necesitas saber de Aledo (Murcia)</title>
+<meta name="description" content="La página de Aledo (Murcia): su historia, qué ver, las fiestas de todo el año, el mapa y los bares, tiendas, casas rurales y servicios del pueblo, con horario y teléfono.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Descubre Aledo · Negocios, monumentos y qué ver en Aledo (Murcia)">
-<meta property="og:description" content="Horario, teléfono y cómo llegar a cada negocio de Aledo.">
+<meta property="og:title" content="Descubre Aledo · Todo lo que necesitas saber de Aledo (Murcia)">
+<meta property="og:description" content="Historia, monumentos, fiestas, dónde comer, dónde dormir y a quién llamar. Todo lo de Aledo, en un sitio.">
 <meta property="og:image" content="https://descubrealedo.es/marca/compartir.jpg">
 <meta property="og:url" content="https://descubrealedo.es/">
 <link rel="canonical" href="https://descubrealedo.es/">
@@ -72,6 +72,35 @@ footer.closing { height: auto !important; }
   .nav:not(.is-open) .nav__ficha-larga { display: none; }
   .nav:not(.is-open) .nav__ficha-corta { display: inline; }
 }
+
+/* ---------- PRESENTACIÓN: el portón se abre al mapa ---------- */
+.porton { display: none; }
+.con-porton { overflow: hidden; }
+.con-porton .porton { display: block; position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer; }
+.porton__hoja { position: absolute; top: 0; bottom: 0; width: 50.1%; overflow: hidden; background: #2a340b; transition: transform 1100ms cubic-bezier(.76,0,.18,1); }
+.porton__hoja--i { left: 0; }
+.porton__hoja--d { right: 0; }
+.porton__hoja img { position: absolute; top: 0; width: 100vw; max-width: none; height: 100%; object-fit: cover; object-position: 50% 45%; animation: porton-foto 4s ease-out both; }
+.porton__hoja--i img { left: 0; transform-origin: 50vw 50%; }
+.porton__hoja--d img { right: 0; transform-origin: 50vw 50%; }
+.porton__hoja::after { content: ""; position: absolute; inset: 0; background: rgba(20,26,6,.5); }
+.porton__canto { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #f3c9a8; transform: scaleY(0); }
+.porton__marca { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; color: #fff; transition: opacity 320ms ease, transform 500ms cubic-bezier(.6,0,.8,.4); }
+.porton__marca img { width: clamp(84px, 11vw, 132px); height: auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); animation: porton-logo 900ms cubic-bezier(.2,.9,.3,1.15) 150ms both; }
+.porton__marca b { font: 400 clamp(42px, 7vw, 92px)/1 var(--font-display); letter-spacing: -.035em; animation: porton-texto 800ms var(--ease-out) 450ms both; }
+.porton__marca b em { font-style: italic; color: #f3c9a8; }
+.porton__marca span { font: 500 clamp(15px, 1.5vw, 19px)/1.3 var(--font-text); animation: porton-texto 800ms var(--ease-out) 750ms both; }
+.porton .credito { z-index: 2; }
+.se-abre .porton__canto { transform: scaleY(1); opacity: 0; transition: transform 260ms ease-out, opacity 300ms ease 260ms; }
+.se-abre .porton__hoja { transition-delay: 220ms; }
+.se-abre .porton__hoja--i { transform: translateX(-101%); }
+.se-abre .porton__hoja--d { transform: translateX(101%); }
+.se-abre .porton__marca { opacity: 0; transform: scale(1.18); }
+.con-porton:not(.se-abre) :is(.hx [data-in], .hx__h1 .l) { animation-play-state: paused; }
+@keyframes porton-foto { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes porton-logo { from { opacity: 0; transform: translateY(-36px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes porton-texto { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 767px) { .porton__hoja img { object-position: 28% 45%; } }
 
 /* ---------- PORTADA ---------- */
 .hx { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; overflow: hidden; isolation: isolate; }
@@ -740,17 +769,57 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
 </script>
 </head>
 <body>
+<!-- PRESENTACIÓN. Sale al abrir la portada. No sale en enlaces directos (QR, #negocio), al volver desde otra página de la web ni con animaciones reducidas. -->
+<div class="porton" id="porton" aria-hidden="true">
+  <div class="porton__hoja porton__hoja--i"><img src="fotos/pueblo-este.jpg" alt=""></div>
+  <div class="porton__hoja porton__hoja--d"><img src="fotos/pueblo-este.jpg" alt=""></div>
+  <i class="porton__canto"></i>
+  <div class="porton__marca"><img src="marca/icono-512.png" alt=""><b>Descubre <em>Aledo</em></b><span>De aquí, de toda la vida</span></div>
+  <p class="credito" data-credito="fotos/pueblo-este.jpg"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.documentElement, caja = document.getElementById('porton');
+  var MIN = 2200, MAX = 5000; // ms: lo que dura como poco, y lo que espera al mapa como mucho
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  var interna = document.referrer.indexOf(location.origin + '/') === 0 && nav.type !== 'reload';
+  if (location.hash || interna || nav.type === 'back_forward' || matchMedia('(prefers-reduced-motion: reduce)').matches) { caja.remove(); return; }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  raiz.classList.add('con-porton');
+  var t0 = Date.now(), mapa = 0, abierto = false;
+  var reloj = setInterval(function () {
+    var ya = Date.now(), hx = document.querySelector('.hx');
+    if (!mapa && hx && hx.classList.contains('is-3d')) mapa = ya;
+    // 900 ms tras cargar el mapa: lo que tarda en fundirse la foto de debajo
+    if ((mapa && ya - mapa > 900 && ya - t0 > MIN) || ya - t0 > MAX) abrir();
+  }, 80);
+  function abrir() {
+    if (abierto) return;
+    abierto = true;
+    clearInterval(reloj);
+    raiz.classList.add('se-abre');
+    setTimeout(function () {
+      raiz.classList.remove('con-porton', 'se-abre');
+      caja.remove();
+      removeEventListener('keydown', abrir);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    }, 1400);
+  }
+  caja.addEventListener('click', abrir);
+  addEventListener('keydown', abrir);
+})();
+</script>
 <header class="nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#directorio">Ir al directorio</a>
+    <a class="skip-link" href="#quienes">Ir al contenido</a>
     <a class="nav__logo" href="#top"><img class="nav__icono" src="marca/icono.png" alt="" width="28" height="34">Descubre Aledo</a>
     <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
+      <div class="nav__item"><a class="nav__link" href="#monumentos">Qué ver</a></div>
+      <div class="nav__item"><a class="nav__link" href="#agenda">Agenda</a></div>
       <div class="nav__item"><a class="nav__link" href="#directorio">Negocios</a></div>
       <div class="nav__item nav__item--extra"><a class="nav__link" href="#directorio" data-to-map>Mapa</a></div>
-      <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
-      <div class="nav__item nav__item--extra"><a class="nav__link" href="#quienes">Quiénes somos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#monumentos">Monumentos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#agenda">Agenda</a></div>
+      <div class="nav__item nav__item--extra"><a class="nav__link" href="#quienes">Qué es</a></div>
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="#ficha">Tu negocio</a></div>
     </nav>
     <div class="nav__actions">
@@ -772,9 +841,9 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
         <p class="credito" data-credito="fotos/pueblo-este.jpg"></p>
         <div class="wrap hx__intro">
           <h1 id="hero-h" class="hx__h1" aria-label="Descubre Aledo"><span class="w" aria-hidden="true">Descubre</span> <em class="w" aria-hidden="true">Aledo</em></h1>
-          <p class="hx__lead" data-in style="--i:2">Un pueblo en lo alto de una peña, con su torre, su muralla y Sierra Espuña al lado. Aquí encuentras lo que tiene: dónde comer, dónde dormir y a quién llamar.</p>
+          <p class="hx__lead" data-in style="--i:2">Un pueblo en lo alto de una peña, con su torre, su muralla y Sierra Espuña al lado. Todo lo que necesitas saber de Aledo está aquí: su historia, qué ver, las fiestas, dónde comer y a quién llamar.</p>
           <div class="hx__actions" data-in style="--i:3">
-            <a class="btn btn--primary" href="#directorio">Ver los negocios</a>
+            <a class="btn btn--primary" href="#monumentos">Qué ver en Aledo</a>
             <a class="btn btn--secondary" href="#quienes">Qué es Descubre Aledo</a>
           </div>
         </div>
@@ -788,25 +857,25 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
           <h2 id="hx-end-h">Aledo</h2>
           <p>615 metros sobre el valle. ¿Por dónde empiezas?</p>
           <div class="hx__tiles">
-            <a class="hx__tile" href="#directorio">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-              <strong>Los negocios</strong>
-              <span>Bares, tiendas, casas rurales y servicios</span>
-            </a>
-            <a class="hx__tile" href="#directorio" data-to-map>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
-              <strong>El mapa</strong>
-              <span>Todos en el mismo mapa</span>
-            </a>
             <a class="hx__tile" href="historia.html">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10L3 8V4h4v3h3V4h4v3h3V4h4v4l-2 2v11H5Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg>
-              <strong>Un poco de historia</strong>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2Z"/><path d="M12 6v14"/></svg>
+              <strong>Su historia</strong>
               <span>Del castillo a hoy</span>
             </a>
-            <a class="hx__tile" href="#quienes">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
-              <strong>Qué es Descubre Aledo</strong>
-              <span>Quién lo hace y para qué</span>
+            <a class="hx__tile" href="#monumentos">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10L3 8V4h4v3h3V4h4v3h3V4h4v4l-2 2v11H5Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg>
+              <strong>Qué ver</strong>
+              <span>La torre, la iglesia, la muralla y más</span>
+            </a>
+            <a class="hx__tile" href="#agenda">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+              <strong>Fiestas y agenda</strong>
+              <span>Lo que pasa en el pueblo, mes a mes</span>
+            </a>
+            <a class="hx__tile" href="#directorio">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+              <strong>Comer, dormir y comprar</strong>
+              <span>Bares, tiendas, casas rurales y servicios</span>
             </a>
           </div>
         </div>
@@ -823,8 +892,8 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
       <div class="about__layout">
         <div class="about__copy" data-reveal>
           <h2 id="about-h">Qué es Descubre <em>Aledo</em></h2>
-          <p>Descubre Aledo es el directorio de los negocios del pueblo. Lo hace un vecino de Aledo, sin empresas detrás, y para los negocios es gratis.</p>
-          <p>La idea es sencilla: que quien viene de visita, y también quien vive aquí, sepa qué hay, a quién llamar y cómo llegar. Sin buscar en diez sitios.</p>
+          <p>Es la página del pueblo. Si quieres saber algo de Aledo, empieza por aquí: de dónde viene, qué ver, cuándo son las fiestas, dónde comer, dónde dormir y a quién llamar.</p>
+          <p>Vale para quien sube por primera vez y para quien lleva aquí toda la vida. La hace un vecino por su cuenta, sin empresas detrás. No es la web del Ayuntamiento.</p>
         </div>
         <div class="about__side" data-reveal>
         <figure class="about__arch">
@@ -834,7 +903,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
         <ul class="about__points">
             <li>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h4m-9 7 2 2 4-4"/></svg>
-              <div><h3>Gratis para los negocios</h3><p>Rellenan un formulario corto y sale su ficha.</p></div>
+              <div><h3>Todo en un sitio</h3><p>Historia, monumentos, fiestas, mapa y negocios. Sin buscar en diez páginas.</p></div>
             </li>
             <li>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -863,39 +932,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
         </ol>
         <div class="btn-row history__actions">
           <a class="btn btn--primary" href="historia.html">Conoce toda la historia</a>
-          <a class="history__link" href="#directorio">o ver los negocios ↓</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIRECTORIO -->
-  <section class="dir" id="directorio" aria-labelledby="dir-h">
-    <div class="wrap">
-      <div class="dir__head">
-        <h2 id="dir-h">Los negocios del <em>pueblo</em></h2>
-        <p class="dir__count" id="count" role="status"></p>
-      </div>
-      <div class="dir__bar">
-        <div class="dir__row">
-        <div class="dir__search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar un negocio</label>
-          <input id="q" type="search" placeholder="Busca por nombre o por lo que necesitas" autocomplete="off">
-        </div>
-        <div class="view" role="group" aria-label="Cómo ver los negocios">
-          <button type="button" data-view="lista" aria-label="Lista" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="view__label">Lista</span></button>
-          <button type="button" data-view="mapa" aria-label="Mapa" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span class="view__label">Mapa</span></button>
-        </div>
-        </div>
-        <ul class="chips" id="chips" aria-label="Sectores"></ul>
-      </div>
-      <ul class="grid-biz" id="grid"></ul>
-      <div class="map-wrap" id="map-wrap" hidden>
-        <div id="map" role="region" aria-label="Mapa de los negocios de Aledo"></div>
-        <div class="map-zoom" role="group" aria-label="Zona del mapa">
-          <button type="button" data-zone="pueblo" aria-pressed="true">El pueblo</button>
-          <button type="button" data-zone="todo" aria-pressed="false">Todo el término</button>
+          <a class="history__link" href="#monumentos">o ver los monumentos ↓</a>
         </div>
       </div>
     </div>
@@ -961,6 +998,38 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
     </div>
   </section>
 
+  <!-- DIRECTORIO -->
+  <section class="dir" id="directorio" aria-labelledby="dir-h">
+    <div class="wrap">
+      <div class="dir__head">
+        <h2 id="dir-h">Los negocios del <em>pueblo</em></h2>
+        <p class="dir__count" id="count" role="status"></p>
+      </div>
+      <div class="dir__bar">
+        <div class="dir__row">
+        <div class="dir__search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar un negocio</label>
+          <input id="q" type="search" placeholder="Busca por nombre o por lo que necesitas" autocomplete="off">
+        </div>
+        <div class="view" role="group" aria-label="Cómo ver los negocios">
+          <button type="button" data-view="lista" aria-label="Lista" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="view__label">Lista</span></button>
+          <button type="button" data-view="mapa" aria-label="Mapa" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span class="view__label">Mapa</span></button>
+        </div>
+        </div>
+        <ul class="chips" id="chips" aria-label="Sectores"></ul>
+      </div>
+      <ul class="grid-biz" id="grid"></ul>
+      <div class="map-wrap" id="map-wrap" hidden>
+        <div id="map" role="region" aria-label="Mapa de los negocios de Aledo"></div>
+        <div class="map-zoom" role="group" aria-label="Zona del mapa">
+          <button type="button" data-zone="pueblo" aria-pressed="true">El pueblo</button>
+          <button type="button" data-zone="todo" aria-pressed="false">Todo el término</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- LEMA -->
   <section class="lema" id="lema" aria-label="El lema">
     <img src="fotos/pueblo-tejados.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -977,7 +1046,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
       <div class="cta__box">
         <div>
           <h2 id="cta-h">¿Tienes un negocio en Aledo?</h2>
-          <p>Ponlo en el directorio. Es gratis: rellenas un formulario corto y en unos días sale tu ficha.</p>
+          <p>Que salga en la página del pueblo. Es gratis: rellenas un formulario corto y en unos días sale tu ficha.</p>
           <ul class="cta__steps">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin coste</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Con fotos y horario</li>
@@ -1000,7 +1069,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
 <footer class="foot">
   <div class="wrap">
     <a class="foot__logo" href="#top"><img src="marca/logo-horizontal.png" alt="Descubre Aledo. De aquí, de toda la vida." width="900" height="251" loading="lazy" decoding="async"></a>
-    <span>El directorio de los negocios de Aledo, Murcia · Las fotos son de cada negocio y de sus autores</span>
+    <span>La página de Aledo, Murcia, hecha por un vecino · Las fotos son de cada negocio y de sus autores</span>
   </div>
 </footer>
 
@@ -1397,7 +1466,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
     if (det.hidden) return;
     if (window.detMap) { window.detMap.remove(); window.detMap = null; }
     det.hidden = true; det.innerHTML = ''; document.body.classList.remove('det-open');
-    document.title = 'Descubre Aledo: bares, tiendas y casas rurales del pueblo';
+    document.title = 'Descubre Aledo · Todo lo que necesitas saber de Aledo (Murcia)';
     if (push) history.pushState(null, '', location.pathname + '#directorio');
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }

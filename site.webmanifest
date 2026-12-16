@@ -1,7 +1,7 @@
 {
   "name": "Descubre Aledo",
   "short_name": "Descubre Aledo",
-  "description": "Los negocios y monumentos de Aledo (Murcia).",
+  "description": "Todo lo que necesitas saber de Aledo (Murcia).",
   "lang": "es",
   "start_url": "/",
   "display": "standalone",
