@@ -16,6 +16,7 @@
 //     - el enlace largo de Google Maps en el ordenador, el que lleva "!1s0x…:0x…" dentro
 //   Si no, se abre la ficha del negocio en Google Maps (ahí hay que pulsar «Escribir una reseña»).
 //   foto: ruta de la imagen principal (ej. "fotos/arrabal-barra.jpg") o "" para usar el icono
+//   fotoMini, fotoAncho: ruta de la miniatura de 360 px y ancho de la foto original
 //   fotos: lista { src, credito } que sale en la galería de la ficha (opcional)
 //   fotoProximamente: true = vista del pueblo con el rótulo «Foto próximamente»
 //   icono: un emoji que represente al negocio
@@ -38,6 +39,8 @@ window.NEGOCIOS = [
     instagram: "https://www.instagram.com/arrabaltaberna/",
     facebook: "",
     foto: "fotos/arrabal-barra.jpg",
+    fotoMini: "fotos/mini/arrabal-barra.jpg",
+    fotoAncho: 900,
     fotos: [
       { src: "fotos/arrabal-barra.jpg", credito: "Arrabal Taberna" },
       { src: "fotos/arrabal-pulpo.jpg", credito: "Arrabal Taberna" },
@@ -60,6 +63,8 @@ window.NEGOCIOS = [
     instagram: "https://www.instagram.com/lamurallaaledo/",
     facebook: "https://www.facebook.com/LaMurallaAledo/",
     foto: "fotos/muralla-fachada.jpg",
+    fotoMini: "fotos/mini/muralla-fachada.jpg",
+    fotoAncho: 1600,
     fotos: [
       { src: "fotos/muralla-fachada.jpg", credito: "La Muralla de Aledo" },
       { src: "fotos/muralla-pan.jpg", credito: "La Muralla de Aledo" },
@@ -82,6 +87,8 @@ window.NEGOCIOS = [
     instagram: "",
     facebook: "https://www.facebook.com/rsthnosmandola/",
     foto: "fotos/mandola-comedor.jpg",
+    fotoMini: "fotos/mini/mandola-comedor.jpg",
+    fotoAncho: 599,
     fotos: [
       { src: "fotos/mandola-comedor.jpg", credito: "Restaurante Mandola" }
     ],
@@ -102,6 +109,8 @@ window.NEGOCIOS = [
     instagram: "",
     facebook: "",
     foto: "fotos/mamis-cafe.jpg",
+    fotoMini: "fotos/mini/mamis-cafe.jpg",
+    fotoAncho: 215,
     fotos: [
       { src: "fotos/mamis-cafe.jpg", credito: "Bar Las Mamis" },
       { src: "fotos/mamis-tapa.jpg", credito: "Bar Las Mamis" },
@@ -123,6 +132,8 @@ window.NEGOCIOS = [
     instagram: "https://www.instagram.com/hotelmiradordealedo/",
     facebook: "https://www.facebook.com/miradordealedo/",
     foto: "fotos/mirador-comedor.jpg",
+    fotoMini: "fotos/mini/mirador-comedor.jpg",
+    fotoAncho: 1600,
     fotos: [
       { src: "fotos/mirador-comedor.jpg", credito: "Hotel Mirador de Aledo" },
       { src: "fotos/mirador-atardecer.jpg", credito: "Hotel Mirador de Aledo" },
@@ -147,6 +158,8 @@ window.NEGOCIOS = [
     instagram: "",
     facebook: "",
     foto: "fotos/miguel.png",
+    fotoMini: "fotos/mini/miguel.jpg",
+    fotoAncho: 675,
     icono: "🛒"
   },
 
@@ -266,6 +279,8 @@ window.NEGOCIOS = [
     web: "https://aledorural.com/",
     instagram: "", facebook: "",
     foto: "fotos/aledorural.jpg", // de su web
+    fotoMini: "fotos/mini/aledorural.jpg",
+    fotoAncho: 1200,
 
     icono: "🏠"
   },
@@ -355,6 +370,8 @@ window.NEGOCIOS = [
     web: "https://agricolazuniga.com/",
     instagram: "", facebook: "",
     foto: "fotos/zuniga.jpg", // de su web
+    fotoMini: "fotos/mini/zuniga.jpg",
+    fotoAncho: 980,
 
     icono: "🥬"
   },
@@ -371,6 +388,8 @@ window.NEGOCIOS = [
     web: "https://www.fincacaruana.es/",
     instagram: "", facebook: "",
     foto: "fotos/caruana.jpg", // de su web
+    fotoMini: "fotos/mini/caruana.jpg",
+    fotoAncho: 1200,
 
     icono: "🌳"
   },
@@ -387,6 +406,8 @@ window.NEGOCIOS = [
     web: "https://restaurantelosdonceles.com/",
     instagram: "", facebook: "",
     foto: "fotos/donceles.jpg", // de su web
+    fotoMini: "fotos/mini/donceles.jpg",
+    fotoAncho: 1200,
 
     icono: "🍲"
   }

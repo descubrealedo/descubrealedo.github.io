@@ -63,6 +63,15 @@ footer.closing { height: auto !important; }
 @media (min-width: 1024px) { .nav__bar { gap: var(--s-6); } }
 @media (min-width: 1024px) and (max-width: 1179px) { .nav__item--ficha { display: none; } }
 @media (min-width: 1024px) and (max-width: 1359px) { .nav__item--extra { display: none; } }
+.nav__ficha-corta { display: none; }
+@media (max-width: 400px) {
+  .nav__bar { width: calc(100% - 32px); gap: 6px; }
+  .nav__logo { flex: 0 1 auto; min-width: 0; white-space: normal; }
+  .nav__logo img { flex: none; }
+  .nav:not(.is-open) .nav__actions .btn { padding-inline: 8px; }
+  .nav:not(.is-open) .nav__ficha-larga { display: none; }
+  .nav:not(.is-open) .nav__ficha-corta { display: inline; }
+}
 
 /* ---------- PORTADA ---------- */
 .hx { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; overflow: hidden; isolation: isolate; }
@@ -745,7 +754,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="#ficha">Tu negocio</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" data-form href="#ficha">Pide tu ficha gratis</a>
+      <a class="btn btn--primary" data-form href="#ficha"><span class="nav__ficha-larga">Pide tu ficha gratis</span><span class="nav__ficha-corta">Ficha gratis</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -902,7 +911,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
       <div class="monu__stage" aria-live="polite">
         <span class="monu__sol" aria-hidden="true"></span>
         <figure class="monu__pic" id="monu-pic">
-          <img id="monu-img" src="" alt="" decoding="async">
+          <img id="monu-img" src="" alt="" loading="lazy" decoding="async">
           <figcaption><span id="monu-nombre"></span><span class="credito" id="monu-cred"></span></figcaption>
         </figure>
         <svg class="monu__sello" viewBox="0 0 120 120" aria-hidden="true">
@@ -999,7 +1008,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/vendor/leaflet.js"></script>
-<script src="negocios.js?v=12"></script>
+<script src="negocios.js?v=13"></script>
 <script>
 /* Datos para buscadores: cada negocio como LocalBusiness, sacado de negocios.js */
 (function () {
@@ -1095,6 +1104,11 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
     pinta();
   }
   var qi = document.getElementById('q');
+  var busquedaMovil = matchMedia('(max-width: 639px)');
+  var placeholder = qi.placeholder;
+  function ajustaPlaceholder() { qi.placeholder = busquedaMovil.matches ? 'Buscar' : placeholder; }
+  busquedaMovil.addEventListener('change', ajustaPlaceholder);
+  ajustaPlaceholder();
   function busca() { q = norm(qi.value); pinta(); }
   qi.addEventListener('input', busca);
   grid.addEventListener('click', function (e) {
@@ -1117,7 +1131,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
 
   var IARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
   function inicial(n) { return n.nombre.replace(/^(Restaurante|Bar|Casa Rural|Casa|La|El|Los|Las)\s+/i, '').charAt(0); }
-  var PUEBLO_FOTO = 'fotos/pueblo-panoramica.jpg';
+  var PUEBLO_FOTO = { foto: 'fotos/pueblo-panoramica.jpg', fotoMini: 'fotos/mini/pueblo-panoramica.jpg', fotoAncho: 1376 };
   function textoCredito(t) { return window.creditoFoto ? window.creditoFoto(t) : (t ? 'Foto: ' + t : ''); }
   function credito(texto) {
     var t = textoCredito(texto);
@@ -1127,13 +1141,20 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
     var f = (n.fotos || []).find(function (x) { return x.src === src; });
     return f ? f.credito : n.nombre;
   }
-  function picOf(n) {
+  function imagenDe(n, alt, sizes) {
+    var mini = sizes && n.fotoMini && n.fotoAncho > 360 ? n.fotoMini : "";
+    var srcset = mini
+      ? ' srcset="' + esc(mini) + ' 360w, ' + esc(n.foto) + ' ' + n.fotoAncho + 'w" sizes="' + sizes + '"'
+      : '';
+    return '<img src="' + esc(mini || n.foto) + '"' + srcset + ' alt="' + esc(alt) + '" loading="lazy" decoding="async">';
+  }
+  function picOf(n, sizes) {
     if (!n.foto && n.fotoProximamente) {
-      return '<div class="proximamente"><img src="' + PUEBLO_FOTO + '" alt="Vista de Aledo" loading="lazy" decoding="async"><b>Foto próximamente</b></div>' +
-        credito((window.CREDITOS_PUEBLO || {})[PUEBLO_FOTO]);
+      return '<div class="proximamente">' + imagenDe(PUEBLO_FOTO, 'Vista de Aledo', sizes) + '<b>Foto próximamente</b></div>' +
+        credito((window.CREDITOS_PUEBLO || {})[PUEBLO_FOTO.foto]);
     }
     return n.foto
-      ? '<img src="' + esc(n.foto) + '" alt="' + esc(n.nombre) + '" loading="lazy" decoding="async">' + credito(creditoDe(n, n.foto))
+      ? imagenDe(n, n.nombre, sizes) + credito(creditoDe(n, n.foto))
       : '<div class="biz__tile"><span class="ini" aria-hidden="true">' + esc(inicial(n)) + '</span>' + S(n).i + '</div>';
   }
   function galeria(n) {
@@ -1181,7 +1202,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
     var textoHoy = cerrado ? 'Hoy cerrado' : horas ? 'Hoy · ' + horas : 'Ver horario';
     var est = window.textoEstado(window.estadoHorario(n.horario, window.ahoraEnAledo()));
     return '<li class="biz" id="' + slug(n.nombre) + '" style="--c:' + s.c + ';--i:' + i + '">' +
-      '<figure class="biz__pic">' + picOf(n) +
+      '<figure class="biz__pic">' + picOf(n, '(max-width: 639px) 112px, 360px') +
       '<button class="biz__pin" type="button" data-pin="' + n._num + '" aria-label="Ver Nº ' + n._num + ' en el mapa"' + (tienePunto(n) ? '' : ' disabled') + '><span class="pin" aria-hidden="true">' + pinNumero(n) + '</span></button></figure>' +
       '<div class="biz__body"><span class="tag"><span class="dot"></span>' + esc(n.sector) + '</span><h3><a href="' + k + '">' + esc(n.nombre) + '</a></h3>' +
       (sitio ? '<p class="biz__place">' + IPIN + '<span>' + esc(sitio) + '</span></p>' : '') +
@@ -1352,7 +1373,7 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
         '<div class="det__body">' + galeria(n) + '</div>' +
         mapa +
         (otros.length ? '<section class="det__more"><h2>' + (otros[0].sector === n.sector ? 'Más ' + esc(n.sector.toLowerCase()) + ' en Aledo' : 'Más negocios de Aledo') + '</h2><div class="rail">' +
-          otros.map(function (o) { return '<a href="#' + key(o.nombre) + '" style="--c:' + S(o).c + '"><figure>' + picOf(o) + '</figure><span>' + esc(o.nombre) + '</span></a>'; }).join('') + '</div></section>' : '') +
+          otros.map(function (o) { return '<a href="#' + key(o.nombre) + '" style="--c:' + S(o).c + '"><figure>' + picOf(o, 'auto, 240px') + '</figure><span>' + esc(o.nombre) + '</span></a>'; }).join('') + '</div></section>' : '') +
         '<div class="det__own"><p>¿Es tu negocio y falta algo o hay un dato mal?</p><a href="' + esc(FORM) + '" target="_blank" rel="noopener">Corrige tu ficha</a></div>' +
       '</div>';
     if (det.hidden) { lastFocus = document.activeElement; det.hidden = false; document.body.classList.add('det-open'); }
