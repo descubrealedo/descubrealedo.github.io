@@ -70,6 +70,24 @@ window.MONUMENTOS = [
   }
 ];
 
+// Más sitios, sin foto. Fuente: aledo.es, «Lugares de interés» (revisado el 2026-12-16).
+// Si hay foto propia o con permiso, se puede pasar a la lista de arriba.
+window.RINCONES = [
+  { zona: "En el pueblo", sitios: [
+    ["Puerta de las Tradiciones", "Una puerta de bronce con las costumbres del pueblo grabadas: el Auto de los Reyes, los Jirillos, la Cuadrilla, la uva. Es obra de Antonio Labaña, de 2008."],
+    ["Las Cuestas", "El camino empinado por el que se entraba a la villa amurallada. Paredes de greda, fósiles y la muralla encima."],
+    ["Busto del Tío Juan Rita", "Homenaje a Juan Tudela Piernas, el trovero de la Cuadrilla de Aledo. Está en la calle donde nació, en «el Rancho», donde cada 6 de enero se hace el baile de pujas."],
+    ["Monumento al Donante de Sangre", "En la Plaza de la Diputación. Lo puso la Hermandad de Donantes de Murcia porque Aledo fue durante años el pueblo de la región con más donantes por vecino."]
+  ] },
+  { zona: "Por los alrededores", sitios: [
+    ["Arco de Aledo", "A 2 km, hacia Sierra Espuña. Por encima pasaba el agua que bajaba de la sierra al pueblo. Aquí se cruzan varios senderos."],
+    ["Las Canales y sus alfarerías", "A 600 metros. El barrio de los alfareros, con hornos morunos. Todavía se trabaja el barro y se puede visitar."],
+    ["Rambla de los Molinos", "Seis molinos de agua, al oeste del pueblo. El mejor conservado es el de Patalache."],
+    ["Ermita de Los Allozos", "A unos 4 km, en un caserío abandonado que era paso obligado hacia Lorca. De 1792 y en ruinas: mírala desde fuera."],
+    ["Torre de Chichar", "Los restos de una torre, quizá de vigía, para avisar con fuego o humo entre Aledo y Lorca. Queda poco en pie."]
+  ] }
+];
+
 // Vistas del pueblo de la portada y las cabeceras
 window.CREDITOS_PUEBLO = {
   "fotos/pueblo-este.jpg": "",

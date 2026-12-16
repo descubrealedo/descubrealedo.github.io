@@ -23,9 +23,8 @@
 <meta property="og:image:alt" content="Logo de Descubre Aledo sobre una vista del pueblo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ecebe7">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..600&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="assets/pie.css?v=3">
 <link rel="stylesheet" href="assets/system.css?v=6">
 <link rel="stylesheet" href="assets/motion/motion.css?v=6">
 <style>
@@ -202,7 +201,7 @@ main.story > .story__hero {
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="index.html#ficha">Tu negocio</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="index.html#ficha">Pide tu ficha gratis</a>
+      <a class="btn btn--primary" href="index.html#ficha"><span class="nav__ficha-larga">Pide tu ficha gratis</span><span class="nav__ficha-corta">Ficha gratis</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -343,13 +342,25 @@ main.story > .story__hero {
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <a class="foot__logo" href="index.html#top"><img src="marca/logo-horizontal.png" alt="Descubre Aledo. De aquí, de toda la vida." width="900" height="251" loading="lazy" decoding="async"></a>
-    <span>La página de Aledo, Murcia, hecha por un vecino · Las fotos son de cada negocio y de sus autores</span>
+  <div class="wrap pie">
+    <div class="pie__marca">
+      <a class="foot__logo" href="index.html#top"><img src="marca/logo-horizontal.png" alt="Descubre Aledo. De aquí, de toda la vida." width="900" height="251" loading="lazy" decoding="async"></a>
+      <p>La página de Aledo, Murcia. La hace un vecino por su cuenta y no es la web del Ayuntamiento.</p>
+    </div>
+    <nav class="pie__col" aria-labelledby="pie-1"><h2 id="pie-1">El pueblo</h2><ul>
+      <li><a href="historia.html">Historia</a></li><li><a href="index.html#monumentos">Qué ver</a></li><li><a href="index.html#agenda">Agenda</a></li><li><a href="index.html#llegar">Cómo llegar</a></li><li><a href="index.html#directorio">Negocios</a></li>
+    </ul></nav>
+    <nav class="pie__col" aria-labelledby="pie-2"><h2 id="pie-2">Esta web</h2><ul>
+      <li><a href="index.html#quienes">Qué es Descubre Aledo</a></li><li><a href="index.html#ficha">Pide tu ficha gratis</a></li><li><a href="legal.html#contacto">Contacto</a></li>
+    </ul></nav>
+    <nav class="pie__col" aria-labelledby="pie-3"><h2 id="pie-3">Legal</h2><ul>
+      <li><a href="legal.html#aviso">Aviso legal</a></li><li><a href="legal.html#privacidad">Privacidad</a></li><li><a href="legal.html#cookies">Cookies</a></li><li><a href="legal.html#fotos">Fotos y mapas</a></li>
+    </ul></nav>
+    <p class="pie__fin">© 2026 Descubre Aledo. Las fotos son de cada negocio y de sus autores.</p>
   </div>
 </footer>
 
-<script src="monumentos.js?v=7"></script>
+<script src="monumentos.js?v=8"></script>
 <script>
 document.querySelectorAll('[data-credito]').forEach(function (p) {
   var t = (window.CREDITOS_PUEBLO || {})[p.dataset.credito];

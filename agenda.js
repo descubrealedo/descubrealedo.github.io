@@ -101,6 +101,32 @@ window.AGENDA = [
   }
 ];
 
+// ---------- Programación de Navidad ----------
+//  Fuente: cartel del Ayuntamiento «Aledo 26/27. Programación Navidad» (14-12-2026).
+//  Los días que pasan desaparecen solos y, después del último, se quita el bloque entero.
+//  Monólogo del día 20: el cartel dice 18:00, pero el aviso posterior del Ayuntamiento
+//  en Instagram (villadealedo) dice 19:00. Confirmado por Jesús: 19:00.
+window.NAVIDAD = {
+  titulo: "Navidad en Aledo",
+  nota: "Programa del Ayuntamiento de Aledo. Los horarios y lugares de los talleres infantiles los publica aparte. Para dudas, 968 48 44 22.",
+  dias: [
+    { desde: "2026-12-16", hasta: "2026-12-22", actos: [["08:00", "Misas de Gozo", "Iglesia de Santa María"]] },
+    { desde: "2026-12-19", actos: [["12:00", "Gala de Distinciones Honoríficas", "Auditorio"]] },
+    { desde: "2026-12-20", actos: [["19:00", "Monólogo de Agustín Jiménez", "Auditorio"]] },
+    { desde: "2026-12-23", actos: [["", "Taller «Montamos el Belén»", ""]] },
+    { desde: "2026-12-25", actos: [["00:00", "Fiesta de Nochebuena, la noche del 24 al 25", "Carpa Municipal"]] },
+    { desde: "2026-12-26", actos: [["20:00", "Certamen de Villancicos", "Iglesia de Santa María"]] },
+    { desde: "2026-12-28", actos: [["", "Taller de decoración navideña", ""]] },
+    { desde: "2026-12-29", actos: [["", "Taller de pintura y taller de adornos", ""], ["19:30", "Tarde de Aguilandos", "Plaza de la Diputación"]] },
+    { desde: "2026-12-30", actos: [["12:00", "Teatro infantil «El Amarillo da Vidilla»", "Auditorio"]] },
+    { desde: "2026-12-31", actos: [["11:30", "Campanadas infantiles", "Plaza del Ayuntamiento"], ["17:00", "Tardevieja, con FYV Band", "Carpa Municipal"]] },
+    { desde: "2027-01-03", actos: [["18:00", "Teatro «Charly y la Fábrica de Chocolate»", "Auditorio"]] },
+    { desde: "2027-01-04", actos: [["", "Taller navideño de lectura", ""], ["17:30", "Entrega de cartas a los Reyes Magos, hasta las 18:00", "Auditorio"]] },
+    { desde: "2027-01-05", actos: [["", "Taller navideño de lectura", ""], ["18:30", "Cabalgata de Reyes", "Sale de la Plaza del Ayuntamiento"]] },
+    { desde: "2027-01-06", actos: [["10:30", "Auto de los Reyes Magos", "Empieza en la Plaza de la Diputación"]] }
+  ]
+};
+
 // ---------- Cálculo de fechas ----------
 (function () {
   // Domingo de Resurrección (algoritmo de Meeus/Jones/Butcher)

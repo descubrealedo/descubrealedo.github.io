@@ -26,12 +26,11 @@
 <meta name="site-kind" content="other">
 <meta name="page-type" content="place">
 <meta name="page-kind" content="place">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.ign.es" crossorigin>
 <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
 <link rel="preload" href="assets/vendor/maplibre-gl.js" as="script">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..600&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="assets/pie.css?v=3">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
 <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
 <link rel="stylesheet" href="assets/system.css?v=6">
@@ -188,11 +187,23 @@ main > section[id] { scroll-margin-top: calc(var(--nav, 72px) + 8px); }
   background: radial-gradient(55% 45% at 12% 18%, rgba(185,154,101,.2), transparent 70%), radial-gradient(40% 40% at 92% 70%, rgba(248,245,236,.06), transparent 70%); }
 /* el sistema pone display:flex a main > section > .wrap: aquí hace falta rejilla */
 main > section.monu > .monu__in { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "head head" "stage list" "stage count"; gap: clamp(36px, 5vw, 64px) clamp(32px, 6vw, 96px); align-items: start; }
-.monu__head { grid-area: head; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34ch); gap: 24px 48px; align-items: end; }
+.monu__head { grid-area: head; display: grid; gap: clamp(32px, 5vw, 60px); }
 .monu__head h2 { margin: 0; color: var(--crema); font: 400 clamp(46px, 7vw, 104px)/.95 var(--font-display); letter-spacing: -0.04em; }
 .monu__head h2 span { display: block; font-size: .42em; letter-spacing: -0.01em; font-style: italic; color: rgba(248,245,236,.7); margin: .2em 0 .1em .1em; }
 .monu__head h2 em { font-style: italic; color: var(--oro); }
-.monu__head p { margin: 0; font: 400 18px/1.55 var(--font-text); color: rgba(248,245,236,.8); }
+.monu__lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 18px clamp(32px, 6vw, 96px); align-items: end; padding-top: clamp(22px, 3vw, 34px); border-top: 1px solid rgba(185,154,101,.55); }
+.monu__lead p { margin: 0; font: 400 18px/1.6 var(--font-text); color: rgba(248,245,236,.82); max-width: 52ch; }
+.monu__lead p:first-child { font: 400 clamp(28px, 3.3vw, 46px)/1.1 var(--font-display); letter-spacing: -.025em; color: var(--crema); text-wrap: balance; }
+.monu__lead em { font-style: italic; color: #e2cb9c; }
+/* Más rincones: los que no tienen foto */
+main > section.monu > .mas { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 56px) clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(56px, 8vw, 104px); }
+.mas { scroll-margin-top: calc(var(--nav, 72px) + 28px); }
+.mas h3 { margin: 0; font: 400 clamp(32px, 4vw, 56px)/1 var(--font-display); letter-spacing: -.03em; color: var(--crema); grid-column: 1 / -1; }
+.mas h4 { margin: 0 0 4px; font: 400 italic 24px/1.2 var(--font-display); color: #e2cb9c; }
+.mas dl { margin: 0; }
+.mas dl > div { padding: 16px 0; border-top: 1px solid rgba(248,245,236,.16); }
+.mas dt { font: 500 18px/1.3 var(--font-text); color: var(--crema); }
+.mas dd { margin: 4px 0 0; font: 400 15.5px/1.55 var(--font-text); color: rgba(248,245,236,.78); max-width: 56ch; }
 
 /* El escaparate: la foto en forma de arco, con su marco dorado, el sol y el sello */
 .monu__stage { grid-area: stage; position: sticky; top: calc(var(--nav, 72px) + 28px); padding: 0 22px 22px 0; }
@@ -232,17 +243,26 @@ main > section.monu > .monu__in { display: grid !important; grid-template-column
 
 /* La silueta de Aledo, que se dibuja en dorado al llegar */
 .monu__sky { display: block; width: 100%; height: auto; margin-top: clamp(56px, 8vw, 112px); }
+.monu__sky { min-height: 165px; }
 .monu__sky .tierra { fill: #143a29; }
 .monu__sky .casas { fill: #1f5139; }
+.monu__sky .casas--fondo { fill: #1a4631; }
+.monu__sky .iglesia { fill: #2a6448; }
+.monu__sky .castillo { fill: #3b7758; }
+.monu__sky .castillo path { stroke-width: 2; }
+.monu__sky .casas--fondo path { stroke-opacity: .55; }
+.monu__sky .hueco { fill: #143a29; stroke: none !important; }
+.monu__sky .luz { fill: #e2cb9c; stroke: none !important; }
 .monu__sky path { stroke: var(--oro); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .monu.va-a-dibujar .monu__sky path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2600ms var(--ease-out); }
-.monu.va-a-dibujar .monu__sky .casas path { transition-delay: 500ms; }
+.monu.va-a-dibujar .monu__sky .iglesia path { transition-delay: 500ms; }
+.monu.va-a-dibujar .monu__sky .casas path { transition-delay: 1000ms; }
 .monu.is-drawn .monu__sky path { stroke-dashoffset: 0; }
 
 @media (max-width: 899px) {
   main > section.monu > .monu__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "list" "count"; row-gap: 24px; }
   .monu__count { grid-area: count; }
-  .monu__head { grid-template-columns: minmax(0, 1fr); }
+  .monu__lead, main > section.monu > .mas { grid-template-columns: minmax(0, 1fr); }
   .monu__stage { display: none; }
   .monu__list { display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 330px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
     border: 0; padding: 4px 2px 12px; margin-inline: -2px; scrollbar-width: none; }
@@ -623,7 +643,7 @@ body.det-open { overflow: hidden; }
 /* ---------- AGENDA DEL PUEBLO ---------- */
 .agenda { padding-block: clamp(72px, 11vh, 136px) !important; background: var(--bg); overflow: hidden; }
 main > section.agenda > .agenda__in { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-template-areas: "head head" "next list" "nota list"; gap: 28px clamp(32px, 5vw, 72px); align-items: start; }
+  grid-template-areas: "head head" "navi navi" "next list" "nota list"; gap: 28px clamp(32px, 5vw, 72px); align-items: start; }
 .agenda__head { grid-area: head; max-width: 60ch; }
 .agenda__kicker { margin: 0 0 10px; font: 600 13px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); }
 .agenda h2 { margin: 0; font: 400 clamp(44px, 6vw, 88px)/.95 var(--font-display); letter-spacing: -.035em; }
@@ -653,6 +673,34 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
 .ticket__cal:active { transform: scale(.97); }
 
 /* El resto del año */
+.navi { grid-area: navi; padding: clamp(24px, 4vw, 52px); border-radius: 28px; background: #194631; color: #F8F5EC; margin-bottom: clamp(16px, 3vw, 36px); }
+.navi[hidden] { display: none; }
+.navi h3 { margin: 0 0 clamp(18px, 2.4vw, 30px); font: 400 clamp(34px, 4.4vw, 62px)/1 var(--font-display); letter-spacing: -.03em; color: inherit; }
+.navi h3 em { font-style: italic; color: #e2cb9c; }
+.navi__dias { columns: 2; column-gap: clamp(32px, 5vw, 72px); margin: 0; padding: 0; list-style: none; }
+.navi__dia { break-inside: avoid; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-top: 1px solid rgba(248,245,236,.18); }
+.navi__fecha { font: 400 30px/1 var(--font-display); letter-spacing: -.03em; color: #e2cb9c; white-space: nowrap; }
+.navi__fecha small { display: block; margin-top: 5px; font: 500 13px/1 var(--font-text); letter-spacing: 0; color: rgba(248,245,236,.78); }
+.navi__acto { margin: 0; font: 500 17px/1.35 var(--font-text); }
+.navi__acto + .navi__acto { margin-top: 12px; }
+.navi__acto small { display: block; margin-top: 2px; font: 400 14.5px/1.4 var(--font-text); color: rgba(248,245,236,.78); }
+.navi__nota { margin: 22px 0 0; font: 400 14px/1.5 var(--font-text); color: rgba(248,245,236,.78); max-width: 70ch; }
+/* ---------- CÓMO LLEGAR ---------- */
+main > section.llegar { padding-block: clamp(64px, 9vh, 112px) !important; }
+main > section.llegar > .llegar__in { display: grid !important; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 48px) clamp(32px, 6vw, 96px); align-items: start; }
+.llegar h2 { grid-column: 1 / -1; margin: 0; font: 400 clamp(40px, 5.6vw, 80px)/1 var(--font-display); letter-spacing: -.035em; }
+.llegar h2 em { color: var(--clay); }
+.llegar h3 { margin: 0 0 10px; font: 400 clamp(24px, 2.2vw, 30px)/1.15 var(--font-display); letter-spacing: -.02em; }
+.llegar p { margin: 0 0 14px; max-width: 56ch; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.llegar a { color: var(--clay); font-weight: 600; white-space: nowrap; }
+.llegar__coche h3:not(:first-child) { margin-top: 30px; }
+.llegar table { width: 100%; margin: 0 0 20px; border-collapse: collapse; text-align: left; }
+.llegar caption { padding-bottom: 12px; text-align: left; font-size: 16px; color: var(--muted); }
+.llegar th { padding: 10px 12px 10px 0; font: 600 14px/1.3 var(--font-text); color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+.llegar td { width: 50%; padding: 12px 12px 12px 0; font: 400 30px/1 var(--font-display); color: var(--ink); border-bottom: 1px solid var(--line); vertical-align: top; }
+.llegar td small { display: block; margin-top: 6px; font: 500 13.5px/1.2 var(--font-text); color: var(--clay); }
+.llegar__dato strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 899px) { main > section.llegar > .llegar__in { grid-template-columns: minmax(0, 1fr); } }
 .agenda__list { grid-area: list; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
 .ag { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 22px; padding: 22px 4px; border-bottom: 1px solid var(--line);
   transition: background-color 300ms var(--ease-out); }
@@ -673,7 +721,8 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
 .js-agenda .ag { opacity: 0; translate: 0 18px; transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out), background-color 300ms; transition-delay: calc(var(--k, 0) * 60ms); }
 .js-agenda .agenda.is-in .ag { opacity: 1; translate: 0 0; }
 @media (max-width: 899px) {
-  main > section.agenda > .agenda__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "next" "list" "nota"; }
+  main > section.agenda > .agenda__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "next" "navi" "list" "nota"; }
+  .navi__dias { columns: 1; }
   .ticket { position: relative; top: 0; rotate: -1deg; }
   .ag { grid-template-columns: 70px minmax(0, 1fr); gap: 4px 14px; }
 }
@@ -943,7 +992,10 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
     <div class="wrap monu__in">
       <div class="monu__head">
         <h2 id="monu-h">Monumentos <span>de la villa de</span> <em>Aledo</em></h2>
-        <p>Lo que hay que ver cuando subes al pueblo: la torre, la iglesia, la muralla y, un poco más abajo, el Estrecho de la Arboleja.</p>
+        <div class="monu__lead">
+          <p>Sube hasta la torre y <em>empieza por ahí.</em></p>
+          <p>La iglesia está al lado, la muralla a los pies y el valle entero delante. Todo eso se ve andando. Para el Estrecho de la Arboleja, a dos kilómetros, coge el coche o ponte las botas.</p>
+        </div>
       </div>
       <div class="monu__stage" aria-live="polite">
         <span class="monu__sol" aria-hidden="true"></span>
@@ -963,15 +1015,23 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
       <ol class="monu__list" id="monu-grid"></ol>
       <ul class="monu__count" id="monu-count" aria-hidden="true"></ul>
     </div>
-    <svg class="monu__sky" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <g class="tierra"><path pathLength="1" d="M0 150V118C110 116 170 104 240 98 280 74 320 66 372 64L846 64C904 66 944 82 984 94 1064 102 1124 112 1200 116V150Z"/></g>
-      <g class="casas">
-        <path pathLength="1" d="M420 64V10h6V4h6v6h7V4h6v6h7V4h6v6h6V64Z"/>
-        <path pathLength="1" d="M512 64V32h26v32ZM510 32Q525 14 540 32ZM524 18v-8M520 13h8"/>
-        <path pathLength="1" d="M576 64V32h26v32ZM574 32Q589 14 604 32ZM588 18v-8M584 13h8"/>
-        <path pathLength="1" d="M538 64V42l19-12 19 12V64ZM552 64v-10a5 5 0 0 1 10 0v10"/>
-        <path pathLength="1" d="M300 64V50h30v14ZM332 64V44h40v20ZM374 64V52h44v12ZM610 64V48h36v16ZM648 64V40h28v24ZM678 64V52h50v12ZM730 64V46h34v18ZM766 64V54h40v10ZM808 64V48h32v16Z"/>
+    <div class="wrap mas" id="mas-rincones"></div>
+    <svg class="monu__sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <!-- De atrás adelante: casas, iglesia y, delante del todo, el castillo. Como se ve Aledo desde abajo. -->
+      <g class="casas casas--fondo" transform="translate(-34 0)"><path pathLength="1" d="M640 215V150l23-13 23 13V215Z"/><path pathLength="1" d="M690 215V143l22-12 22 12V215Z"/><path pathLength="1" d="M738 215V152l25-14 25 14V215Z"/><path pathLength="1" d="M792 215V146l22-12 22 12V215Z"/><path pathLength="1" d="M840 215V157l25-13 25 13V215Z"/><path pathLength="1" d="M894 215V163l22-11 22 11V215Z"/></g>
+      <g class="casas" transform="translate(-34 0)"><path pathLength="1" d="M626 215V174l21-12 21 12V215Z"/><path pathLength="1" d="M672 215V167l25-14 25 14V215Z"/><path pathLength="1" d="M726 215V176l21-12 21 12V215Z"/><path pathLength="1" d="M772 215V169l27-14 27 14V215Z"/><path pathLength="1" d="M830 215V178l22-12 22 12V215Z"/><path pathLength="1" d="M878 215V180l25-13 25 13V215Z"/><path pathLength="1" d="M932 215V187l20-10 20 10V215Z"/></g>
+      <path class="luz" transform="translate(-34 0)" d="M642 186h6v8h-6ZM690 182h6v8h-6ZM704 182h6v8h-6ZM742 188h6v8h-6ZM790 184h6v8h-6ZM806 184h6v8h-6ZM846 190h6v8h-6ZM896 192h6v8h-6ZM912 192h6v8h-6Z"/>
+      <g class="iglesia" transform="translate(-34 0)">
+        <path pathLength="1" d="M526 215V138l32-22 32 22V215Z"/>
+        <path pathLength="1" d="M490 215V106h36V215ZM486 106Q508 70 530 106ZM508 88V68M503 74h10"/>
+        <path pathLength="1" d="M590 215V106h36V215ZM586 106Q608 70 630 106ZM608 88V68M603 74h10"/>
+        <path class="hueco" d="M502 136v-13a6 6 0 0 1 12 0v13ZM602 136v-13a6 6 0 0 1 12 0v13ZM551 152a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z"/>
       </g>
+      <g class="castillo">
+        <path pathLength="1" d="M326 235V34h18v11h12V34h18v11h12V34h18v11h12V34h18v11h12V34h18V235Z"/>
+        <path class="hueco" d="M392 78h8v24h-8ZM358 128h7v20h-7ZM427 128h7v20h-7ZM392 164h8v24h-8Z"/>
+      </g>
+      <g class="tierra"><path pathLength="1" d="M0 300V268C110 262 190 246 250 226 285 213 300 207 340 206L920 206C1000 208 1080 240 1200 254V300Z"/></g>
     </svg>
   </section>
 
@@ -984,12 +1044,40 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
         <p class="agenda__sub">Las fiestas y tradiciones de todo el año: de los Reyes Magos de 1788 a la noche en que el castillo se alumbra solo con velas.</p>
       </header>
       <article class="ticket" id="agenda-next" aria-live="polite"></article>
+      <section class="navi" id="navidad" aria-labelledby="navi-h" hidden></section>
       <ol class="agenda__list" id="agenda-list"></ol>
       <p class="agenda__nota">Fechas según el Ayuntamiento de Aledo. Las que cambian cada año salen como aproximadas: confírmalas antes de venir.</p>
     </div>
   </section>
 
   <!-- RINCONES: mosaico de fotos reales -->
+  <!-- CÓMO LLEGAR: horario contrastado en aledo.es y autocaresespuna.com el 2026-12-16 -->
+  <section class="llegar" id="llegar" aria-labelledby="llegar-h">
+    <div class="wrap llegar__in">
+      <h2 id="llegar-h">Cómo llegar <em>y dónde aparcar</em></h2>
+      <div class="llegar__bus">
+        <h3>En autobús</h3>
+        <table>
+          <caption>Totana, La Santa y Aledo. De lunes a viernes, si no es festivo.</caption>
+          <thead><tr><th scope="col">Sale de Totana</th><th scope="col">Sale de Aledo</th></tr></thead>
+          <tbody>
+            <tr><td>7:15</td><td>7:35</td></tr>
+            <tr><td>10:30 <small>solo miércoles</small></td><td>11:00 <small>solo miércoles</small></td></tr>
+            <tr><td>14:30</td><td>15:00</td></tr>
+          </tbody>
+        </table>
+        <p>Lo lleva Autocares Espuña y te deja en la parada de Aledo, en la Plaza de la Diputación. Confirma el horario antes de salir: <a href="tel:+34968418418">968 418 418</a>.</p>
+      </div>
+      <div class="llegar__coche">
+        <h3>En coche</h3>
+        <p>Por la A-7, coge la salida 609 y subes a Aledo sin entrar en Totana. Desde Totana son unos 9 km.</p>
+        <h3>Dónde aparcar</h3>
+        <p>En la explanada que hay detrás de la parada del autobús, en la Plaza de la Diputación. Es un descampado bastante grande y es donde aparca casi todo el mundo.</p>
+        <p class="llegar__dato"><strong>Un dato curioso:</strong> ahí estaban las antiguas escuelas del pueblo.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="mos" id="rincones" aria-labelledby="mos-h">
     <div class="wrap">
       <h2 id="mos-h">Y después, <em>a la mesa</em></h2>
@@ -1067,9 +1155,21 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <a class="foot__logo" href="#top"><img src="marca/logo-horizontal.png" alt="Descubre Aledo. De aquí, de toda la vida." width="900" height="251" loading="lazy" decoding="async"></a>
-    <span>La página de Aledo, Murcia, hecha por un vecino · Las fotos son de cada negocio y de sus autores</span>
+  <div class="wrap pie">
+    <div class="pie__marca">
+      <a class="foot__logo" href="#top"><img src="marca/logo-horizontal.png" alt="Descubre Aledo. De aquí, de toda la vida." width="900" height="251" loading="lazy" decoding="async"></a>
+      <p>La página de Aledo, Murcia. La hace un vecino por su cuenta y no es la web del Ayuntamiento.</p>
+    </div>
+    <nav class="pie__col" aria-labelledby="pie-1"><h2 id="pie-1">El pueblo</h2><ul>
+      <li><a href="historia.html">Historia</a></li><li><a href="#monumentos">Qué ver</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#llegar">Cómo llegar</a></li><li><a href="#directorio">Negocios</a></li>
+    </ul></nav>
+    <nav class="pie__col" aria-labelledby="pie-2"><h2 id="pie-2">Esta web</h2><ul>
+      <li><a href="#quienes">Qué es Descubre Aledo</a></li><li><a href="#ficha">Pide tu ficha gratis</a></li><li><a href="legal.html#contacto">Contacto</a></li>
+    </ul></nav>
+    <nav class="pie__col" aria-labelledby="pie-3"><h2 id="pie-3">Legal</h2><ul>
+      <li><a href="legal.html#aviso">Aviso legal</a></li><li><a href="legal.html#privacidad">Privacidad</a></li><li><a href="legal.html#cookies">Cookies</a></li><li><a href="legal.html#fotos">Fotos y mapas</a></li>
+    </ul></nav>
+    <p class="pie__fin">© 2026 Descubre Aledo. Las fotos son de cada negocio y de sus autores.</p>
   </div>
 </footer>
 
@@ -1098,8 +1198,8 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
   document.head.appendChild(s);
 })();
 </script>
-<script src="monumentos.js?v=7"></script>
-<script src="agenda.js?v=2"></script>
+<script src="monumentos.js?v=8"></script>
+<script src="agenda.js?v=4"></script>
 <script>
 (function () {
   var N = (window.NEGOCIOS || []).slice();
@@ -1325,6 +1425,11 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
         (m.credito ? '<span class="credito">' + esc(textoCredito(m.credito)) + '</span>' : '') + '</span>' +
         '<span class="monu__name">' + esc(m.nombre) + '</span><span class="monu__desc">' + esc(m.descripcion) + '</span>' +
         '<i class="monu__bar" aria-hidden="true"></i></button></li>';
+    }).join('');
+    // Más rincones, sin foto
+    var mas = document.getElementById('mas-rincones'), Z = window.RINCONES || [];
+    if (mas && Z.length) mas.innerHTML = '<h3>Y si te quedan ganas, más rincones</h3>' + Z.map(function (z) {
+      return '<section><h4>' + esc(z.zona) + '</h4><dl>' + z.sitios.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>';
     }).join('');
     var botones = list.querySelectorAll('.monu__item');
     var puntos = document.getElementById('monu-count');
@@ -1714,6 +1819,28 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
   }
   // La entrada: la próxima fiesta con día conocido (la campaña de Navidad va en la lista)
   var top = items.find(function (x) { return !soloMes(x) && !x.ev.cuando.rango; }) || items[0];
+  // Programación de Navidad: se pinta lo que queda por venir y se quita sola al acabar
+  var N = window.NAVIDAD, caja = document.getElementById('navidad');
+  if (N && caja) {
+    var SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    var dd = N.dias.map(function (d) { return { a: new Date(d.desde + 'T00:00:00'), b: new Date((d.hasta || d.desde) + 'T00:00:00'), actos: d.actos }; })
+      .filter(function (d) { return d.b >= hoy; });
+    if (dd.length) {
+      caja.innerHTML = '<h3 id="navi-h">Navidad <em>en Aledo</em></h3><ol class="navi__dias">' + dd.map(function (d) {
+        var varios = +d.a !== +d.b, es = d.a <= hoy;
+        return '<li class="navi__dia"><span class="navi__fecha">' + d.a.getDate() + (varios ? '–' + d.b.getDate() : ' ' + MES[d.a.getMonth()]) +
+          '<small>' + (es && !varios ? '¡Es hoy!' : varios ? MES[d.a.getMonth()] + ', cada día' : SEM[d.a.getDay()]) + '</small></span><div>' +
+          d.actos.map(function (x) { return '<p class="navi__acto">' + e(x[1]) + '<small>' + e([x[0] ? x[0] + ' h' : 'Horario por anunciar', x[2]].filter(Boolean).join(' · ')) + '</small></p>'; }).join('') + '</div></li>';
+      }).join('') + '</ol><p class="navi__nota">' + e(N.nota) + '</p>';
+      caja.hidden = false;
+      // Si el próximo acto de Navidad cae antes que la próxima fiesta, va a la entrada grande
+      var prox = dd.filter(function (d) { return +d.a === +d.b && d.actos.some(function (x) { return x[0]; }); })[0];
+      if (prox && prox.a < top.f.desde) {
+        var acto = prox.actos.filter(function (x) { return x[0]; })[0];
+        top = { ev: { nombre: acto[1], hora: acto[0], lugar: acto[2], cuando: {}, descripcion: 'Dentro de la programación de Navidad del Ayuntamiento de Aledo.' }, f: { desde: prox.a, hasta: prox.a } };
+      }
+    }
+  }
   var c = cal(top);
   next.innerHTML =
     '<p class="ticket__label"><span>Lo próximo</span><span class="ticket__cuenta">' + e(faltan(top)) + '</span></p>' +

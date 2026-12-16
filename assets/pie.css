@@ -1,0 +1,25 @@
+/* Pie de página (portada, historia y legal) y página legal */
+.foot .wrap.pie { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 36px clamp(24px, 4vw, 56px); align-items: start; justify-content: stretch; }
+.pie__marca p { margin: 16px 0 0; max-width: 36ch; font-size: 15px; line-height: 1.5; }
+.pie__col h2 { margin: 0 0 8px; font: 500 19px/1.2 var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+.pie__col ul { margin: 0; padding: 0; list-style: none; }
+.pie__col a { display: inline-block; padding: 7px 0; font-size: 15px; color: var(--muted); text-decoration: none; }
+.pie__col a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pie__fin { grid-column: 1 / -1; margin: 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13.5px; }
+@media (max-width: 899px) { .foot .wrap.pie { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pie__marca { grid-column: 1 / -1; } }
+main.legal { padding-block: calc(var(--nav, 72px) + 56px) 88px; }
+.legal h1 { margin: 0 0 16px; font: 400 clamp(42px, 6vw, 80px)/1 var(--font-display); letter-spacing: -.035em; }
+.legal__in { max-width: 72ch; }
+.legal__in > p:first-of-type { font-size: 19px; }
+.legal h2 { margin: 56px 0 12px; font: 400 clamp(28px, 3.2vw, 40px)/1.1 var(--font-display); letter-spacing: -.025em; scroll-margin-top: calc(var(--nav, 72px) + 24px); }
+.legal :is(p, li) { font-size: 17px; line-height: 1.65; color: var(--muted); }
+.legal p { margin: 0 0 14px; }
+.legal ul { margin: 0 0 14px; padding-left: 1.2em; }
+.legal li { margin-bottom: 8px; }
+.legal a { color: var(--clay); }
+.legal a.btn { color: var(--action-ink); }
+.legal strong { color: var(--ink); font-weight: 600; }
+.legal mark { background: #ffe08a; color: #3a2c00; padding: 0 4px; }
+/* Botón corto del menú en el móvil (historia y legal) */
+.nav__ficha-corta { display: none; }
+@media (max-width: 400px) { .nav__bar { width: calc(100% - 32px); gap: 6px; } .nav__logo { flex: 0 1 auto; min-width: 0; } .nav:not(.is-open) .nav__actions .btn { padding-inline: 8px; } .nav:not(.is-open) .nav__ficha-larga { display: none; } .nav:not(.is-open) .nav__ficha-corta { display: inline; } }
