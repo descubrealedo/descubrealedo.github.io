@@ -1264,7 +1264,7 @@ const sectores={
           nombres.add(calle.nombre);cajas.push([x,y,ancho]);
         }
       }
-      $('norte').style.setProperty('--giro',(-estado.a*180/Math.PI)+'deg');
+      $('norte').style.setProperty('--giro',(estado.a*180/Math.PI)+'deg');
     }
 
     function solicitar() {
