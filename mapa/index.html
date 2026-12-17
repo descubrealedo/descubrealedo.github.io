@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mapa interactivo de Aledo · Descubre Aledo</title>
+  <meta name="description" content="Explora Aledo en 3D y encuentra sus negocios y monumentos. Consulta horarios y cómo llegar.">
+  <link rel="canonical" href="https://descubrealedo.es/mapa/">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="../marca/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#ecebe7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Descubre Aledo">
+  <meta property="og:title" content="Mapa interactivo de Aledo · Descubre Aledo">
+  <meta property="og:description" content="Explora Aledo en 3D y encuentra sus negocios y monumentos.">
+  <meta property="og:url" content="https://descubrealedo.es/mapa/">
+  <meta property="og:image" content="https://descubrealedo.es/marca/compartir.jpg">
+  <link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --papel: #ecebe7;
+      --superficie: #faf8f2;
+      --tinta: #38450f;
+      --barro: #b4532a;
+      --texto: #34372d;
+      --suave: #635d4e;
+      --borde: #d7d2c4;
+      font: 16px Figtree, system-ui, sans-serif;
+      color: var(--texto);
+      background: var(--papel);
+    }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { margin: 0; min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr) auto; height: 100dvh }
+    a { color: inherit }
+    button, input, select { font: inherit }
+    button { cursor: pointer; color: inherit }
+    :focus-visible { outline: 3px solid #bb6129; outline-offset: 3px }
+    .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1.35rem; border-bottom: 1px solid var(--borde); background: var(--papel) }
+    h1, h2, h3, p { margin: 0 }
+    h1, h2 { font-family: Literata, Georgia, serif; color: var(--tinta) }
+    h1 { font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.13; font-weight: 650 }
+    .marca { margin-bottom: .28rem; color: var(--barro); font-size: .73rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase }
+    .ayuda { color: var(--suave); font-size: .84rem; line-height: 1.45; text-align: right }
+    kbd { font: inherit; font-weight: 700 }
+    main { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(248px, 23vw, 340px) }
+    #mapa { position: relative; min-width: 0; min-height: 0; isolation: isolate; overflow: hidden; background: #c4c6b7 }
+    #lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none }
+    #lienzo:focus-visible { outline-offset: -5px }
+    #lienzo.arrastrando { cursor: grabbing }
+    #pines, #rotulos { position: absolute; inset: 0; pointer-events: none }
+    #pines { z-index: 3 }
+    .puesto { position: absolute; top: 0; left: 0 }
+    .puesto:focus-within, .puesto:hover { z-index: 5 }
+    .pin {
+      position: absolute; left: -15px; top: -15px; width: 30px; height: 30px;
+      display: grid; place-items: center; border: 2px solid #fff9eb; border-radius: 50%;
+      background: var(--pin); color: white; font-size: .79rem; font-weight: 850;
+      pointer-events: auto; box-shadow: 0 2px 6px #30241e76; text-shadow: 0 1px 2px #241d14aa;
+    }
+    .pin::after {
+      content: attr(data-etiqueta); display: none; position: absolute; bottom: calc(100% + 6px);
+      left: calc(50% + var(--etiqueta, 0px)); max-width: 170px; width: max-content; transform: translateX(-50%);
+      padding: .38rem .55rem; background: var(--tinta); color: #fffaf0; border-radius: 5px;
+      font-size: .77rem; text-wrap: pretty; text-shadow: none; pointer-events: none;
+    }
+    .pin:focus-visible::after, .pin:hover::after { display: block }
+    .pin.atenuado { opacity: .46 }
+    .pin.atenuado:focus-visible, .pin.atenuado:hover { opacity: 1 }
+    .pin[aria-pressed=true] { border-color: #ffe193; box-shadow: 0 0 0 4px #332811a8; z-index: 2 }
+    .pin.flecha::before {
+      content: "➤"; position: absolute; inset: -19px; text-align: right; line-height: 64px;
+      transform: rotate(var(--rumbo)); color: #fff9eb; font-size: 15px; pointer-events: none;
+    }
+    .palo { position: absolute; background: #fff6db; height: 2px; transform-origin: left center; box-shadow: 0 1px 2px #30241e96 }
+    .palo::after { content: ""; position: absolute; right: 0; top: -1px; border-radius: 50%; width: 4px; height: 4px; background: #fff6db }
+    .rotulo {
+      position: absolute; left: 0; top: 0; white-space: nowrap; border-radius: 4px; padding: .14rem .34rem;
+      background: #f9f2dee8; color: #484733; font-size: .71rem; font-weight: 750;
+    }
+    .controles {
+      position: absolute; top: .8rem; right: .8rem; z-index: 6;
+      display: grid; justify-items: end; gap: .52rem;
+    }
+    .accion-mapa, #saltar, #alternar {
+      background: rgba(250,248,242,.96); border: 1px solid #fefbf3; color: var(--tinta);
+      box-shadow: 0 2px 8px #332b2535; border-radius: .48rem; font-weight: 750;
+    }
+    .accion-mapa { min-width: 2.45rem; height: 2.45rem; padding: .2rem .55rem }
+    .accion-mapa:hover, #saltar:hover { background: #fff }
+    .accion-mapa.texto { font-size: .82rem }
+    .zoom { display: grid; gap: 1px; border-radius: .48rem; box-shadow: 0 2px 8px #332b2535 }
+    .zoom .accion-mapa { font-size: 1.3rem; box-shadow: none }
+    .zoom button:first-child { border-radius: .48rem .48rem 0 0 }
+    .zoom button:last-child { border-radius: 0 0 .48rem .48rem }
+    #norte span { display: inline-block; transform: rotate(var(--giro,0deg)); font-size: 1.1rem; color: var(--barro) }
+    .reloj {
+      position: absolute; display: flex; align-items: center; gap: .55rem; z-index: 5; bottom: 1rem; left: 1rem;
+      padding: .4rem .55rem; border-radius: .45rem; background: #faf8f2f5; color: var(--tinta); font-size: .78rem;
+    }
+    .reloj input { width: min(105px, 21vw); accent-color: var(--barro) }
+    #horas { min-width: 2.45rem; font-variant-numeric: tabular-nums }
+    #saltar { position: absolute; z-index: 6; left: .8rem; top: .8rem; padding: .6rem .72rem; font-size: .82rem }
+    #alternar { display: none }
+    #directorio { background: var(--superficie); border-left: 1px solid var(--borde); display: flex; flex-direction: column; min-height: 0 }
+    .filtros { display: grid; gap: .52rem; padding: 1rem .95rem .75rem; border-bottom: 1px solid var(--borde) }
+    .filtros h2 { font-size: 1.26rem }
+    input[type=search], select {
+      color: var(--texto); background: #fffdf8; border: 1px solid var(--borde);
+      width: 100%; padding: .57rem .54rem; border-radius: .35rem; min-height: 40px;
+    }
+    .filtros-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem }
+    #monumentos { padding: .4rem .5rem; border-radius: .33rem; border: 1px solid var(--borde); background: transparent; font-size: .8rem }
+    #monumentos[aria-pressed=true] { background: #e6e3ed; color: #4a3c62; border-color: #d6cce3 }
+    #recuento { color: var(--suave); font-size: .78rem }
+    #negocios { overflow: auto; overscroll-behavior: contain; padding: .2rem .55rem .65rem }
+    #negocios h3 { margin: .65rem .45rem .25rem; color: var(--suave); font-size: .85rem; font-weight: 750 }
+    #negocios ul { padding: 0; margin: 0; list-style: none }
+    #negocios li+li { border-top: 1px solid #e8e3d8 }
+    .resultado {
+      width: 100%; display: flex; align-items: center; gap: .55rem; min-height: 43px;
+      text-align: left; padding: .45rem .35rem; background: transparent; border: 0;
+      border-radius: .35rem; text-decoration: none; color: var(--tinta); font-size: .9rem;
+    }
+    .resultado:hover { background: #ebe8da }
+    .resultado-texto { display: grid; gap: .1rem }
+    .resultado small { color: var(--suave); font-size: .74rem }
+    .numero { display: inline-grid; place-items: center; flex: 0 0 1.65rem; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: var(--pin); color: white; font-size: .72rem; font-weight: 850 }
+    .enlaces-lista { display: flex; gap: .8rem; margin: 0 0 .65rem 2.55rem; color: var(--barro); font-size: .8rem }
+    .vacio { padding: .8rem; font-size: .9rem }
+    #ficha {
+      position: absolute; z-index: 8; bottom: 1.1rem; left: 1.1rem; width: min(342px, calc(100% - 5.3rem));
+      max-height: calc(100% - 2.2rem); overflow: auto; overscroll-behavior: contain; border-radius: .75rem;
+      background: var(--superficie); box-shadow: 0 8px 36px #2c251e55; border: 1px solid #fff9eb;
+    }
+    #cerrar {
+      position: absolute; top: .55rem; right: .55rem; z-index: 1; width: 2.3rem; height: 2.3rem;
+      border: 1px solid var(--borde); border-radius: 50%; font-size: 1.45rem; line-height: 1; background: var(--superficie);
+    }
+    .foto { display: block; width: 100%; height: 138px; object-fit: cover; background: #d9cdb6 }
+    .ficha-cuerpo { display: grid; gap: .43rem; padding: .78rem .93rem .95rem; line-height: 1.35; font-size: .86rem }
+    .ficha-cuerpo h2 { font-size: 1.35rem; line-height: 1.11 }
+    .ficha-cuerpo:first-child h2 { padding-right: 1.75rem }
+    .sector-ficha { color: var(--barro); font-weight: 800; font-size: .75rem }
+    .direccion, .distancia { color: var(--suave) }
+    .confirmacion { color: #8b452a; font-weight: 700 }
+    .acciones { display: flex; flex-wrap: wrap; gap: .37rem; margin-top: .2rem }
+    .acciones a { text-decoration: none; font-weight: 750; padding: .52rem .55rem; background: #edeadf; color: var(--tinta); border-radius: .35rem }
+    .acciones a:last-child { color: #fff9ef; background: var(--tinta) }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .45rem 1.25rem; border-top: 1px solid var(--borde); color: var(--suave); font-size: .73rem; line-height: 1.25 }
+    #aviso { padding: 1rem; color: var(--tinta); background: var(--superficie) }
+    .solo-lista main { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) }
+    .solo-lista #lienzo, .solo-lista #pines, .solo-lista #rotulos, .solo-lista .reloj { display: none }
+    .solo-lista #directorio { border-left: 0 }
+    .solo-lista #mapa:has(#ficha:not([hidden])) { min-height: min(345px, 42dvh) }
+    .solo-lista #ficha { width: min(550px,calc(100% - 2rem)) }
+    .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+    @media (max-width: 720px) {
+      main { position: relative; grid-template-columns: minmax(0,1fr) }
+      .cabecera { padding: .62rem .75rem }
+      .ayuda { display: none }
+      #alternar { display: block; min-height: 42px; padding: .42rem .68rem }
+      #directorio { display: none }
+      #directorio.abierto, .solo-lista #directorio {
+        display: flex; position: absolute; z-index: 10; inset: 0; border-left: 0;
+      }
+      .solo-lista #directorio { position: static }
+      .solo-lista #alternar { display: none }
+      .controles { right: .52rem; top: .55rem; gap: .4rem }
+      .accion-mapa { min-width: 42px; height: 42px }
+      .reloj { bottom: .55rem; left: .5rem }
+      #ficha {
+        border-radius: .78rem .78rem 0 0; inset: auto 0 0; width: 100%; max-height: 44%;
+        border-bottom: 0; box-shadow: 0 -3px 20px #2d211b44;
+      }
+      #detalle:has(.foto) { display: grid; grid-template-columns: clamp(74px,22%,115px) minmax(0,1fr) }
+      .foto { height: 100%; min-height: 106px }
+      .ficha-cuerpo { padding: .72rem .82rem; padding-right: 2.65rem; gap: .32rem }
+      .ficha-cuerpo:first-child h2 { padding-right: 0 }
+      .ficha-cuerpo h2 { font-size: 1.1rem }
+      .acciones a { padding: .42rem .48rem }
+      #cerrar { width: 2rem; height: 2rem; right: .36rem; top: .4rem }
+      footer { padding: .38rem .55rem; font-size: .68rem }
+      footer .local { display: none }
+    }
+  </style>
+  <link rel="stylesheet" href="mapa-web.css?v=cd991f05a4">
+</head>
+<body>
+  <header class="mapa-nav">
+    <div class="mapa-nav__barra">
+      <a class="mapa-nav__marca" href="../index.html#top"><img src="../marca/icono.png" alt="" width="28" height="34">Descubre Aledo</a>
+      <button id="menu-mapa" type="button" aria-label="Menú" aria-expanded="false" aria-controls="enlaces-mapa">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="menu-lineas" d="M3 6h14M3 14h14"/><path class="menu-cruz" d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+      <nav id="enlaces-mapa" aria-label="Principal">
+        <a href="./" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa interactivo</a>
+        <a href="../historia.html">Historia</a>
+        <a href="../index.html#monumentos">Qué ver</a>
+        <a href="../index.html#agenda">Agenda</a>
+        <a href="../index.html#directorio">Negocios</a>
+        <a href="../index.html#quienes">Qué es</a>
+        <a href="../index.html#ficha">Tu negocio</a>
+      </nav>
+    </div>
+  </header>
+  <div class="mapa-barra">
+    <div class="mapa-barra__titulo">
+      <h1>Mapa interactivo de Aledo</h1>
+      <p class="ayuda-tactil">Un dedo mueve. Dos dedos acercan y giran.</p>
+    </div>
+    <p class="ayuda" id="ayuda">Arrastra para moverte · Rueda para acercarte · Botón derecho o <kbd>Ctrl</kbd> y arrastra para girar</p>
+    <button id="alternar" type="button" aria-controls="directorio" aria-expanded="false">Lista</button>
+  </div>
+  <main>
+    <section id="mapa" aria-label="Mapa interactivo">
+      <canvas id="lienzo" tabindex="0" aria-label="Vista 3D de Aledo" aria-describedby="teclado"></canvas>
+      <p class="sr" id="teclado">Flechas para moverte, Mayús y flechas para girar o inclinar, más y menos para acercar, N para norte, Inicio para la vista general, D para cambiar la luz y Esc para cerrar la ficha.</p>
+      <p id="aviso" role="status" hidden></p>
+      <div id="rotulos" aria-hidden="true"></div>
+      <div id="pines"></div>
+      <button id="saltar" type="button" hidden>Saltar vuelo</button>
+      <div id="controles" class="controles" role="group" aria-label="Controles del mapa">
+        <button id="norte" class="accion-mapa" type="button" aria-label="Orientar al norte" title="Orientar al norte"><span aria-hidden="true">↑</span><small aria-hidden="true"> N</small></button>
+        <div class="zoom">
+          <button id="acercar" class="accion-mapa" type="button" aria-label="Acercar">+</button>
+          <button id="alejar" class="accion-mapa" type="button" aria-label="Alejar">−</button>
+        </div>
+        <button id="general" class="accion-mapa texto" type="button">Vista general</button>
+        <button id="luz" class="accion-mapa texto" type="button" aria-pressed="false">Día / noche</button>
+        <button id="movimiento" class="accion-mapa texto" type="button">Animar</button>
+      </div>
+      <label class="reloj" for="hora">Hora <input id="hora" type="range" min="0" max="23.5" step=".5" value="16"><output id="horas" for="hora">16:00</output></label>
+      <section id="ficha" aria-labelledby="nombre-ficha" hidden>
+        <button id="cerrar" type="button" aria-label="Cerrar ficha">×</button>
+        <div id="detalle"></div>
+      </section>
+      <noscript><p>Activa JavaScript para explorar el mapa o <a href="../index.html#directorio">abre el directorio de Aledo</a>.</p></noscript>
+    </section>
+    <aside id="directorio" aria-labelledby="titulo-lista">
+      <div class="filtros">
+        <h2 id="titulo-lista">Negocios y lugares</h2>
+        <label class="sr" for="buscar">Buscar negocios y lugares</label>
+        <input id="buscar" type="search" placeholder="Buscar por nombre o calle" autocomplete="off">
+        <label class="sr" for="sector">Sector</label>
+        <select id="sector"><option value="">Todos los sectores</option></select>
+        <div class="filtros-pie">
+          <button id="monumentos" type="button" aria-pressed="true">◆ Monumentos</button>
+          <span id="recuento" role="status"></span>
+        </div>
+      </div>
+      <div id="negocios"></div>
+    </aside>
+  </main>
+  <footer class="mapa-pie">
+    <p>Edificios: <a href="https://www.catastro.hacienda.gob.es/">D.G. del Catastro</a> · Relieve y foto aérea: <a href="https://pnoa.ign.es/">IGN (PNOA)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> · Calles: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p>
+    <p>Muchas puertas, ventanas y colores son aproximados. La gente y los coches son ambiente.</p>
+  </footer>
+  <script defer src="lugares.js?v=c4ecab25b9"></script>
+  <script defer src="../negocios.js?v=13"></script>
+  <script defer src="../monumentos.js?v=8"></script>
+  <script defer src="datos/aledo-datos.js?v=59996ad19f"></script>
+  <script defer src="datos/singulares.js?v=bbaaefff1a"></script>
+  <script defer src="datos/cercanas.js?v=4123f88a9a"></script>
+  <script defer src="geometria.js?v=b591dcb871"></script>
+  <script defer src="datos/colores.js?v=8c4c2aca89"></script>
+  <script defer src="vida.js?v=16117e947e"></script>
+  <script defer src="aledo-mapa-3d.js?v=e5e28439b9"></script>
+  <script defer src="puente.js?v=28fd43a574"></script>
+</body>
+</html>

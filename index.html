@@ -816,6 +816,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   ]
 }
 </script>
+<link rel="stylesheet" href="assets/mapa-accesos.css?v=0b4c76b9f9">
 </head>
 <body>
 <!-- PRESENTACIÓN. Sale al abrir la portada. No sale en enlaces directos (QR, #negocio), al volver desde otra página de la web ni con animaciones reducidas. -->
@@ -863,16 +864,18 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     <a class="skip-link" href="#quienes">Ir al contenido</a>
     <a class="nav__logo" href="#top"><img class="nav__icono" src="marca/icono.png" alt="" width="28" height="34">Descubre Aledo</a>
     <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link nav__mapa" href="mapa/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa interactivo</a></div>
       <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
       <div class="nav__item"><a class="nav__link" href="#monumentos">Qué ver</a></div>
       <div class="nav__item"><a class="nav__link" href="#agenda">Agenda</a></div>
       <div class="nav__item"><a class="nav__link" href="#directorio">Negocios</a></div>
-      <div class="nav__item nav__item--extra"><a class="nav__link" href="#directorio" data-to-map>Mapa</a></div>
-      <div class="nav__item nav__item--extra"><a class="nav__link" href="#quienes">Qué es</a></div>
+
+      <div class="nav__item nav__item--extra nav__item--quienes"><a class="nav__link" href="#quienes">Qué es</a></div>
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="#ficha">Tu negocio</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" data-form href="#ficha"><span class="nav__ficha-larga">Pide tu ficha gratis</span><span class="nav__ficha-corta">Ficha gratis</span></a>
+      <a class="btn btn--primary nav__mapa nav__acciones-mapa" href="mapa/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
+      <a class="btn btn--primary nav__pedir-ficha" data-form href="#ficha"><span class="nav__ficha-larga">Pide tu ficha gratis</span><span class="nav__ficha-corta">Ficha gratis</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -935,6 +938,21 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   <div class="cinta" aria-hidden="true">
     <div class="cinta__rail"><div class="cinta__grupo"><span>Torre del Homenaje</span><i aria-hidden="true">✦</i><em>615 metros sobre el valle</em><i aria-hidden="true">✦</i><span>Orden de Santiago</span><i aria-hidden="true">✦</i><em>Sierra Espuña</em><i aria-hidden="true">✦</i><span>La Picota</span><i aria-hidden="true">✦</i><em>Conjunto Histórico</em><i aria-hidden="true">✦</i><span>Santa María la Real</span><i aria-hidden="true">✦</i><em>Estrecho de la Arboleja</em><i aria-hidden="true">✦</i><span>La muralla</span><i aria-hidden="true">✦</i><em>Valle del Guadalentín</em><i aria-hidden="true">✦</i></div><div class="cinta__grupo"><span>Torre del Homenaje</span><i aria-hidden="true">✦</i><em>615 metros sobre el valle</em><i aria-hidden="true">✦</i><span>Orden de Santiago</span><i aria-hidden="true">✦</i><em>Sierra Espuña</em><i aria-hidden="true">✦</i><span>La Picota</span><i aria-hidden="true">✦</i><em>Conjunto Histórico</em><i aria-hidden="true">✦</i><span>Santa María la Real</span><i aria-hidden="true">✦</i><em>Estrecho de la Arboleja</em><i aria-hidden="true">✦</i><span>La muralla</span><i aria-hidden="true">✦</i><em>Valle del Guadalentín</em><i aria-hidden="true">✦</i></div></div>
   </div>
+
+  <section class="franja-mapa" aria-labelledby="franja-mapa-h">
+    <figure>
+      <picture>
+        <source media="(max-width: 720px)" srcset="mapa/portada-mapa-movil.webp" width="840" height="960">
+        <img src="mapa/portada-mapa.webp" alt="Aledo en 3D, con la Torre del Homenaje y los negocios señalados" width="1600" height="720" loading="lazy" fetchpriority="low" decoding="async">
+      </picture>
+      <figcaption>Catastro · IGN (PNOA), CC BY 4.0 · © OpenStreetMap</figcaption>
+    </figure>
+    <div class="franja-mapa__texto">
+      <h2 id="franja-mapa-h">Aledo, calle a calle</h2>
+      <p>Muévete por el pueblo en 3D, gíralo y pincha en cada negocio para ver dónde está, su horario y cómo llegar.</p>
+      <a class="btn btn--primary" href="mapa/">Abrir el mapa</a>
+    </div>
+  </section>
 
   <section class="about" id="quienes" aria-labelledby="about-h">
     <div class="wrap">
@@ -1161,6 +1179,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
       <p>La página de Aledo, Murcia. La hace un vecino por su cuenta y no es la web del Ayuntamiento.</p>
     </div>
     <nav class="pie__col" aria-labelledby="pie-1"><h2 id="pie-1">El pueblo</h2><ul>
+      <li><a href="mapa/">Mapa interactivo</a></li>
       <li><a href="historia.html">Historia</a></li><li><a href="#monumentos">Qué ver</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#llegar">Cómo llegar</a></li><li><a href="#directorio">Negocios</a></li>
     </ul></nav>
     <nav class="pie__col" aria-labelledby="pie-2"><h2 id="pie-2">Esta web</h2><ul>
@@ -1524,7 +1543,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
       return '<li><a href="' + esc(n[k]) + '" target="_blank" rel="noopener">' + SOC[k][1] + SOC[k][0] + '</a></li>'; }).join('');
     var otros = N.filter(function (x) { return x !== n && x.sector === n.sector; });
     if (otros.length < 3) otros = otros.concat(N.filter(function (x) { return x !== n && x.sector !== n.sector && x.foto; }).slice(0, 4 - otros.length));
-    var mapa = n.lat ? '<section class="det__map" aria-label="Mapa"><div id="minimap"></div><a class="det__go" target="_blank" rel="noopener" href="' + mapUrl(n) + '">' + IPIN + 'Cómo llegar</a></section>' : ''; var _old = n.direccion ? '<section class="det__map" aria-label="Mapa"><iframe loading="lazy" title="Mapa de ' + esc(n.nombre) + '" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent(n.nombre + ', ' + n.direccion) + '&output=embed"></iframe></section>' : '';
+    var mapa = n.lat ? '<section class="det__map" aria-label="Mapa"><div id="minimap"></div><div class="det__map-acciones"><a class="det__go" target="_blank" rel="noopener" href="' + mapUrl(n) + '">' + IPIN + 'Cómo llegar</a><a class="det__go det__go--interactivo" href="mapa/#' + key(n.nombre) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Ver en el mapa interactivo</a></div></section>' : ''; var _old = n.direccion ? '<section class="det__map" aria-label="Mapa"><iframe loading="lazy" title="Mapa de ' + esc(n.nombre) + '" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent(n.nombre + ', ' + n.direccion) + '&output=embed"></iframe></section>' : '';
     det.style.setProperty('--c', s.c);
     det.innerHTML =
       '<div class="det__bar"><a class="det__back" href="#directorio" data-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Todos los negocios</a>' +
@@ -1581,9 +1600,18 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     if (h === 'mapa') {
       cierra(false);
       muestraMapa();
-      requestAnimationFrame(function () {
+      // La portada crece al cargar su vuelo en 3D: se vuelve a colocar hasta que la persona toca algo.
+      var coloca = function () {
         if (location.hash === '#mapa') document.getElementById('directorio').scrollIntoView({ behavior: 'instant' });
-      });
+      };
+      requestAnimationFrame(coloca);
+      if (window.ResizeObserver) {
+        var vigia = new ResizeObserver(coloca), gestos = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'];
+        var suelta = function () { vigia.disconnect(); gestos.forEach(function (g) { removeEventListener(g, suelta); }); };
+        gestos.forEach(function (g) { addEventListener(g, suelta, { passive: true }); });
+        vigia.observe(document.getElementById('hx-track'));
+        setTimeout(suelta, 10000);
+      }
       return;
     }
     var n = h && N.find(function (x) { return key(x.nombre) === h; });
