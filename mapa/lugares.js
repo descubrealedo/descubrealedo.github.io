@@ -19,8 +19,8 @@ window.LUGARES_PUBLICOS = [
     icono: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3.5 4 3.5 9 0 13M18 5.5c-3.5 4-3.5 9 0 13"/>'
   },
   {
-    // En la plaza, confirmado por Jesús el 17-12-2026. Punto del Instituto Geográfico Nacional.
-    nombre: "Centro de salud", sector: "Salud", lat: 37.795781, lng: -1.573496, distancia: 110,
+    // Edificio entre la plaza y la calle de Lorca, señalado por Jesús el 17-12-2026 (coincide con OpenStreetMap).
+    nombre: "Centro de salud", sector: "Salud", lat: 37.795400, lng: -1.572781, distancia: 110,
     direccion: "Plaza de la Diputación, 1, Aledo",
     telefono: "+34968484482",
     descripcion: "Consultorio médico de Aledo. Cita previa: 968 48 44 82 y 968 22 82 50.",
