@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Información útil · Descubre Aledo</title>
+<meta name="description" content="Teléfonos, médico, autobús, trámites y rutas de Aledo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Información útil · Descubre Aledo">
+<meta property="og:description" content="Teléfonos, médico, autobús, trámites y rutas de Aledo.">
+<meta property="og:image" content="https://descubrealedo.es/marca/compartir.jpg">
+<meta property="og:url" content="https://descubrealedo.es/informacion.html">
+<link rel="canonical" href="https://descubrealedo.es/informacion.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/marca/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Descubre Aledo">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Descubre Aledo sobre una vista del pueblo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ecebe7">
+<link rel="stylesheet" href="assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="assets/pie.css?v=3">
+<link rel="stylesheet" href="assets/system.css?v=6">
+<link rel="stylesheet" href="assets/motion/motion.css?v=6">
+<style>
+:root {
+  --p-bg: #ecebe7; --p-surface: #e1dfd9; --p-ink: #38450f; --p-muted: #5a6537;
+  --p-accent: #38450f; --p-accent-ink: #ecebe7; --p-action: #38450f; --p-action-ink: #ecebe7;
+  --p-inv-bg: #38450f; --p-inv-surface: #435020; --p-inv-ink: #ecebe7; --p-inv-muted: #bbbfaf;
+  --p-inv-accent: #ecebe7; --p-inv-accent-ink: #38450f; --p-inv-action: #ecebe7; --p-inv-action-ink: #38450f;
+  --font-display: "Literata", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  /* barro de los tejados de Aledo: el segundo color, solo para la ficha gratis y el sector de bares */
+  --clay: #b4532a; --clay-ink: #fff7f0;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* un color por sector */
+  --s-bares: #b4532a; --s-aloja: #4f6238; --s-tiendas: #a8741f; --s-serv: #3f6578; --s-campo: #6b7d2a;
+}
+.btn { transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out); }
+.btn:active { transform: scale(0.97); }
+@media (min-width: 1024px) { .nav__bar { gap: var(--s-6); } }
+@media (min-width: 1024px) and (max-width: 1179px) { .nav__item--ficha { display: none; } }
+.foot { padding-block: 40px 56px; border-top: 1px solid var(--line); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; font-size: 14px; color: var(--muted); }
+.foot a { color: inherit; }
+html { scroll-behavior: smooth; }
+::selection { background: var(--clay); color: var(--clay-ink); }
+
+/* Marca: icono del castillo en la barra y logo completo en el pie */
+.nav__logo img.nav__icono { height: 34px; width: auto; margin-right: 2px; }
+@media (max-width: 639px) { .nav__logo img.nav__icono { height: 30px; } }
+.foot__logo { display: block; flex: none; }
+.foot__logo img { display: block; height: 64px; width: auto; }
+@media (max-width: 639px) { .foot__logo img { height: 52px; } }
+</style>
+<link rel="stylesheet" href="assets/mapa-accesos.css?v=0b4c76b9f9">
+<link rel="stylesheet" href="assets/portada-corta.css">
+<link rel="stylesheet" href="assets/informacion.css?v=1">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="nav__logo" href="index.html#top"><img class="nav__icono" src="marca/icono.png" alt="" width="28" height="34">Descubre Aledo</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link nav__mapa" href="mapa/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa interactivo</a></div>
+      <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#todos-los-monumentos">Qué ver</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#toda-la-agenda">Agenda</a></div>
+      <div class="nav__item"><a class="nav__link" href="informacion.html" aria-current="page">Información</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#todos-los-negocios">Negocios</a></div>
+
+      <div class="nav__item nav__item--quienes"><a class="nav__link" href="index.html#quienes">Qué es</a></div>
+      <div class="nav__item nav__item--ficha"><a class="nav__link" href="index.html#ficha">Tu negocio</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary nav__mapa nav__acciones-mapa" href="mapa/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
+      <a class="btn btn--primary nav__pedir-ficha" href="index.html#ficha"><span class="nav__ficha-larga">Pide tu ficha gratis</span><span class="nav__ficha-corta">Ficha gratis</span></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap info" id="contenido">
+  <h1>Información útil</h1>
+  <p class="info__intro">Teléfonos, médico, autobús, trámites y rutas de Aledo.</p>
+  <div class="info__ahora">
+    <section id="urgente">
+      <h2>Si es urgente</h2>
+      <a href="tel:112"><span>Emergencias</span> 112</a>
+      <a href="tel:061"><span>Urgencias sanitarias</span> 061</a>
+      <a href="tel:+34696962114"><span>Policía Local</span> 696 96 21 14</a>
+    </section>
+    <section id="autobus" aria-labelledby="autobus-h">
+      <h2 id="autobus-h">Próximo autobús</h2>
+      <div id="salidas" hidden>
+        <p><span>De Aledo a Totana</span><strong id="aledo"></strong><em id="aledo-cuando"></em></p>
+        <p><span>De Totana a Aledo</span><strong id="totana"></strong><em id="totana-cuando"></em></p>
+      </div>
+      <table>
+        <caption>Todos los horarios, de lunes a viernes</caption>
+        <thead><tr><th scope="col">Sale de Aledo</th><th scope="col">Sale de Totana</th></tr></thead>
+        <tbody>
+          <tr><td>7:35</td><td>7:15</td></tr>
+          <tr><td>11:00 <small>solo miércoles</small></td><td>10:30 <small>solo miércoles</small></td></tr>
+          <tr><td>15:00</td><td>14:30</td></tr>
+        </tbody>
+      </table>
+      <p>Pasa por La Santa. En festivos no hay servicio. Confirma antes de salir con Autocares Espuña: <a href="tel:+34968418418">968 418 418</a></p>
+    </section>
+  <nav aria-label="Apartados">
+    <a href="#salud">Salud</a>
+    <a href="#ayuntamiento">Ayuntamiento y trámites</a>
+    <a href="#servicios">Servicios del pueblo</a>
+    <a href="#rutas">Rutas a pie</a>
+    <a href="index.html#llegar">Cómo llegar y aparcar</a>
+  </nav>
+  </div>
+  <div class="info__resto">
+
+  <section id="salud">
+    <h2>Salud</h2>
+    <div class="dato"><h3>Consultorio médico</h3><p>Plaza de la Diputación, 1<br>Cita: <a href="tel:+34968484482">968 48 44 82</a> y <a href="tel:+34968228250">968 22 82 50</a><br>Medicina de familia, pediatría, enfermería y trabajo social.</p></div>
+    <div class="dato"><h3>Urgencias cuando el consultorio está cerrado</h3><p>El servicio de urgencias más cercano está en Totana. Antes de bajar, llama al <a href="tel:061">061</a>.</p></div>
+    <div class="dato"><h3>Farmacia Martín Rodríguez</h3><p>Calle Quintana, 9<br><a href="tel:+34968142878">968 14 28 78</a><br><a href="index.html#farmacia-martin-rodriguez">Ver ficha</a></p></div>
+  </section>
+
+  <section id="ayuntamiento">
+    <h2>Ayuntamiento y trámites</h2>
+    <div class="dato"><h3>Ayuntamiento</h3><p>Plaza del Ayuntamiento, 2<br><a href="tel:+34968484422">968 48 44 22</a><br><a href="mailto:aledo@aledo.es">aledo@aledo.es</a></p></div>
+    <div class="dato"><h3>Trámites por internet</h3><p><a href="https://sede.aledo.regiondemurcia.es/web/inicioWebc.do?opcion=noreg&amp;entidad=30006">Entrar en la sede electrónica</a></p></div>
+    <div class="dato"><h3>Urbanismo</h3><p>Lunes de 9:00 a 13:00, con cita previa<br><a href="tel:+34968484422">968 48 44 22</a></p></div>
+    <div class="dato"><h3>Servicios sociales</h3><p>Con cita previa<br><a href="tel:+34968484422">968 48 44 22</a><br><a href="mailto:serviciossociales@aledo.es">serviciossociales@aledo.es</a></p></div>
+    <div class="dato"><h3>Policía Local y Protección Civil</h3><p>Calle Santiago, s/n<br>Policía <a href="tel:+34696962114">696 96 21 14</a><br>Protección Civil <a href="tel:+34968484422">968 48 44 22</a></p></div>
+  </section>
+
+  <section id="servicios">
+    <h2>Servicios del pueblo</h2>
+    <div class="dato"><h3>Ecoparque</h3><p>Carretera C-21 Aledo-Lorca, km 3<br>Sábados de 10:00 a 12:00</p></div>
+    <div class="dato"><h3>Recogida de muebles y trastos</h3><p>Se pide en el Ayuntamiento, <a href="tel:+34968484422">968 48 44 22</a></p></div>
+    <div class="dato"><h3>Pabellón de deportes</h3><p>Actividades de 18:00 a 21:00<br><a href="tel:+34968484422">968 48 44 22</a><br><a href="mailto:pabellon@aledo.es">pabellon@aledo.es</a></p></div>
+    <div class="dato"><h3>Biblioteca municipal</h3><p>Pregunta el horario en el <a href="tel:+34968484422">968 48 44 22</a></p></div>
+    <div class="dato"><h3>Torre y oficina de turismo</h3><p>Plaza del Castillo<br><a href="tel:+34696962116">696 96 21 16</a><br><a href="mailto:turismo@aledo.es">turismo@aledo.es</a><br>No abre todos los días. Llama antes de subir.</p></div>
+  </section>
+
+  <section id="rutas">
+    <h2>Rutas a pie</h2>
+    <p>Tiempos andando, sin paradas. Lleva agua: en las rutas largas no hay.</p>
+    <table>
+      <thead><tr><th scope="col">Ruta</th><th scope="col">Distancia</th><th scope="col">Tiempo</th><th scope="col">Dificultad</th><th scope="col">Sale de</th><th scope="col">Folleto</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">De La Santa a Aledo <small>PR-MU 65</small></th>
+          <td>2,6&nbsp;km, solo ida</td><td>1&nbsp;h</td><td>Baja</td>
+          <td><span>Sale de </span>La Santa</td>
+          <td><a href="https://www.aledo.es/img/PR-MU_64-65-Senderos_de_la_Santa_y_Aledo.pdf" aria-label="Folleto de la ruta de La Santa a Aledo (PR-MU 65) (PDF, 0,4 MB)">Folleto (PDF, 0,4&nbsp;MB)</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Mirador del Corazón de Jesús</th>
+          <td>2,4&nbsp;km, circular</td><td>50&nbsp;min</td><td>Baja</td>
+          <td><span>Sale del </span>aparcamiento de La Santa</td>
+          <td><a href="https://www.aledo.es/img/Sendero%20del%20Mirador%20del%20Corazon%20de%20Jesus.pdf" aria-label="Folleto de Mirador del Corazón de Jesús (PDF, 7 MB)">Folleto (PDF, 7&nbsp;MB)</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Las Alquerías</th>
+          <td>3,7&nbsp;km, circular</td><td>1&nbsp;h 15&nbsp;min</td><td>Baja</td>
+          <td><span>Sale del </span>aparcamiento de las Alquerías</td>
+          <td><a href="https://www.aledo.es/img/Senda%20de%20las%20Alquerias.pdf" aria-label="Folleto de Las Alquerías (PDF, 6,5 MB)">Folleto (PDF, 6,5&nbsp;MB)</a></td>
+        </tr>
+        <tr>
+          <th scope="row">El Purgatorio</th>
+          <td>11,8&nbsp;km, circular</td><td>3&nbsp;h 30&nbsp;min</td><td>Media</td>
+          <td><span>Sale de la </span>Finca Caruana</td>
+          <td><a href="https://www.aledo.es/img/Sendero%20del%20Purgatorio.pdf" aria-label="Folleto de El Purgatorio (PDF, 7 MB)">Folleto (PDF, 7&nbsp;MB)</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Pedro López</th>
+          <td>16&nbsp;km, circular</td><td>5&nbsp;h</td><td>Alta</td>
+          <td><span>Sale del </span>aparcamiento de Collado Mangueta, en Sierra Espuña<br>De febrero a julio pueden cerrar el paso a la cima.</td>
+          <td><a href="https://www.aledo.es/img/Sendero%20del%20Pedro%20Lopez.pdf" aria-label="Folleto de Pedro López (PDF, 8 MB)">Folleto (PDF, 8&nbsp;MB)</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  </div>
+  <p class="info__fin">Datos revisados el 19 de diciembre de 2026 con aledo.es, MurciaSalud y los folletos de las rutas. ¿Hay algo mal? <a href="legal.html#contacto">Dínoslo</a></p>
+</main>
+
+<footer class="foot">
+  <div class="wrap pie">
+    <div class="pie__marca">
+      <a class="foot__logo" href="index.html#top"><img src="marca/logo-horizontal.png" alt="Descubre Aledo. De aquí, de toda la vida." width="900" height="251" loading="lazy" decoding="async"></a>
+      <p>La página de Aledo, Murcia. La hace un vecino por su cuenta y no es la web del Ayuntamiento.</p>
+    </div>
+    <nav class="pie__col" aria-labelledby="pie-1"><h2 id="pie-1">El pueblo</h2><ul>
+      <li><a href="mapa/">Mapa interactivo</a></li>
+      <li><a href="historia.html">Historia</a></li><li><a href="index.html#todos-los-monumentos">Qué ver</a></li><li><a href="index.html#toda-la-agenda">Agenda</a></li><li><a href="informacion.html">Información útil</a></li><li><a href="index.html#llegar">Cómo llegar</a></li><li><a href="index.html#todos-los-negocios">Negocios</a></li>
+    </ul></nav>
+    <nav class="pie__col" aria-labelledby="pie-2"><h2 id="pie-2">Esta web</h2><ul>
+      <li><a href="index.html#quienes">Qué es Descubre Aledo</a></li><li><a href="index.html#ficha">Pide tu ficha gratis</a></li><li><a href="legal.html#contacto">Contacto</a></li>
+    </ul></nav>
+    <nav class="pie__col" aria-labelledby="pie-3"><h2 id="pie-3">Legal</h2><ul>
+      <li><a href="legal.html#aviso">Aviso legal</a></li><li><a href="legal.html#privacidad">Privacidad</a></li><li><a href="legal.html#cookies">Cookies</a></li><li><a href="legal.html#fotos">Fotos y mapas</a></li>
+    </ul></nav>
+    <p class="pie__fin">© 2026 Descubre Aledo. Las fotos son de cada negocio y de sus autores.</p>
+  </div>
+</footer>
+<script type="module" src="assets/system.js?v=6"></script>
+<script src="autobus.js?v=1"></script>
+</body>
+</html>
