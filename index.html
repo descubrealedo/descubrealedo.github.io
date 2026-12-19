@@ -36,13 +36,9 @@ if (vistasCompletas[location.hash]) {
 <meta name="site-kind" content="other">
 <meta name="page-type" content="place">
 <meta name="page-kind" content="place">
-<link rel="preconnect" href="https://www.ign.es" crossorigin>
-<link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
-<link rel="preload" href="assets/vendor/maplibre-gl.js" as="script">
 <link rel="stylesheet" href="assets/fuentes/fuentes.css">
 <link rel="stylesheet" href="assets/pie.css?v=3">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
-<link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
 <link rel="stylesheet" href="assets/system.css?v=6">
 <link rel="stylesheet" href="assets/motion/motion.css?v=6">
 <style>
@@ -600,7 +596,7 @@ body.det-open { overflow: hidden; }
 .hx-track.is-flat .hx-stage { position: static; height: auto; }
 .hx-track.is-flat .hx { height: auto; min-height: 100svh; }
 .hx__aerial { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity 900ms var(--ease-out); }
-.hx__aerial .maplibregl-canvas { outline: none; }
+.hx__aerial canvas { display: block; width: 100%; height: 100%; }
 .hx.is-3d .hx__aerial { opacity: 1; }
 .hx.is-3d .hx__img { opacity: 0; transition: opacity 900ms var(--ease-out); }
 .hx.is-3d::after { opacity: var(--shade, 1); }
@@ -612,9 +608,9 @@ body.det-open { overflow: hidden; }
 .hx__end img { z-index: -2; object-fit: cover; object-position: 50% 45%; }
 .hx__end::after { content: ""; z-index: -1;
   background: linear-gradient(180deg, rgba(20,26,6,.22), rgba(20,26,6,.65) 55%, rgba(20,26,6,.92)); }
-/* Con 3D: sin foto; el menú va sobre la vista aérea oscurecida y difuminada (así no se notan los edificios planos).
+/* Con el vuelo: sin foto; el menú va sobre la última imagen, oscurecida.
    Sin 3D: la foto de la portada de fondo. */
-.hx.is-3d ~ .hx__end { background: transparent; -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); }
+.hx.is-3d ~ .hx__end { background: transparent; }
 .hx.is-3d ~ .hx__end img { display: none; }
 .hx__menu { padding-block: clamp(48px, 9vh, 112px) clamp(32px, 8vh, 88px); }
 .hx__menu h2 { margin: 0; color: inherit; font: 400 clamp(40px, 6vw, 84px)/1 var(--font-display); letter-spacing: -0.03em; }
@@ -638,11 +634,12 @@ body.det-open { overflow: hidden; }
 .hx__hint i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: currentColor;
   animation: hint 1.6s var(--ease-out) infinite; }
 @keyframes hint { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { opacity: 0; } }
-.hx__credit { position: absolute; right: 10px; bottom: 6px; z-index: 2; margin: 0; font: 400 11px/1.3 var(--font-text); color: rgba(255,255,255,.75); display: none; }
+.hx__credit { position: absolute; right: 10px; bottom: 6px; z-index: 2; margin: 0; padding: 3px 7px; border-radius: 4px; background: rgba(20,26,6,.6); font: 400 11px/1.3 var(--font-text); color: #fff; display: none; }
 .hx__credit a { color: inherit; }
 .hx.is-3d .hx__credit { display: block; }
 @media (max-width: 767px) {
   .hx-track { height: 210svh; }
+  .hx__hint { bottom: 30px; }
   .hx__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -916,7 +913,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
           </div>
         </div>
         <span class="hx__hint" aria-hidden="true"><i></i>Baja y acércate a Aledo</span>
-        <p class="hx__credit">Ortofoto <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">PNOA © IGN</a> · Relieve © Mapzen, AWS</p>
+        <p class="hx__credit">Catastro · <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">IGN (PNOA)</a>, CC BY 4.0 · © OpenStreetMap</p>
       </section>
       <section class="hx__end" id="hx-end" aria-labelledby="hx-end-h">
         <img src="fotos/pueblo-panoramica.jpg" alt="" loading="lazy" decoding="async">
@@ -2058,161 +2055,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   if (ev.length) { var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ev); document.head.appendChild(s); }
 })();
 </script>
-<script src="assets/vendor/maplibre-gl.js"></script>
-<script>
-/* ===== Portada 3D: vuelo sobre Aledo y fundido a la muralla ===== */
-(function () {
-  var INICIO = { center: [-1.5736, 37.7945], zoom: 13.4, pitch: 0,  bearing: 0 };
-  var MEDIO  = { center: [-1.5734, 37.7928], zoom: 15.4, pitch: 48, bearing: -18 };
-  var FIN    = { center: [-1.5733, 37.7920], zoom: 15.9, pitch: 55, bearing: -32 };
-  var FUNDIDO = 0.78;
-
-  var track = document.getElementById('hx-track');
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var save = navigator.connection && navigator.connection.saveData;
-  // Sin WebGL, new maplibregl.Map lanza un error y el catch de abajo deja la foto fija.
-  // (No se crea un contexto de prueba aparte: arrancar WebGL dos veces era lo que más tardaba.)
-  if (!track || !window.maplibregl || reduce || save) return;
-
-  var stage = track.querySelector('.hx-stage');
-  var hero = stage.querySelector('.hx');
-  var box = document.getElementById('aerial');
-  var intro = hero.querySelector('.hx__intro');
-  var hint = hero.querySelector('.hx__hint');
-  var credit = hero.querySelector('.hx__credit');
-  var endEl = document.getElementById('hx-end');
-
-  var PNOA = 'https://www.ign.es/wmts/pnoa-ma?service=WMTS&request=GetTile&version=1.0.0&format=image/jpeg&layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}';
-  var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-
-  var puntos = (window.NEGOCIOS || []).filter(function (n) { return n.lat && n.lng; }).map(function (n) {
-    return { type: 'Feature', geometry: { type: 'Point', coordinates: [n.lng, n.lat] }, properties: { nombre: n.nombre } };
-  });
-
-  var map;
-  try {
-    map = new maplibregl.Map({
-      container: box, interactive: false, attributionControl: false, maxPitch: FIN.pitch, maxZoom: FIN.zoom,
-      pixelRatio: innerWidth < 700 ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2), fadeDuration: 0,
-      center: INICIO.center, zoom: INICIO.zoom, pitch: INICIO.pitch, bearing: INICIO.bearing,
-      style: {
-        version: 8,
-        sources: {
-          foto: { type: 'raster', tiles: [PNOA], tileSize: 256, maxzoom: 19 },
-          dem: { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 13, encoding: 'terrarium' },
-          neg: { type: 'geojson', data: { type: 'FeatureCollection', features: puntos } }
-        },
-        layers: [
-          { id: 'fondo', type: 'background', paint: { 'background-color': '#c9c2ad' } },
-          { id: 'foto', type: 'raster', source: 'foto', paint: { 'raster-saturation': -0.12, 'raster-contrast': 0.06, 'raster-fade-duration': 0 } },
-          { id: 'neg-halo', type: 'circle', source: 'neg', paint: { 'circle-radius': 11, 'circle-color': '#f3c9a8', 'circle-opacity': 0, 'circle-blur': 0.6, 'circle-pitch-alignment': 'map' } },
-          { id: 'neg', type: 'circle', source: 'neg', paint: { 'circle-radius': 5, 'circle-color': '#b4532a', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-opacity': 0, 'circle-stroke-opacity': 0, 'circle-pitch-alignment': 'map' } }
-        ],
-        sky: { 'sky-color': '#b9c7cf', 'horizon-color': '#ecebe7', 'fog-color': '#ecebe7', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.7, 'fog-ground-blend': 0.35 }
-      }
-    });
-  } catch (e) { return; }
-
-  endEl.inert = true;
-
-  var estilo = false, listo = false, relieve = false, fotoCargada = false;
-  var plazo = setTimeout(apagar, 25000);
-  function apagar() {
-    clearTimeout(plazo);
-    estilo = listo = false;
-    hero.classList.remove('is-3d');
-    hero.classList.add('is-foto');
-    try { map.remove(); } catch (_) {}
-    credit.inert = false;
-    dispatchEvent(new Event('scroll'));
-  }
-  function activarRelieve() {
-    try { map.setTerrain({ source: 'dem', exaggeration: 1.5 }); }
-    catch (_) { apagar(); return; }
-    relieve = true;
-    pintar(true);
-  }
-
-  // Si las fotos del IGN fallan, se pasa a la imagen de satélite de Esri.
-  var fallos = 0, cambiado = false;
-  map.on('error', function (e) {
-    if (e && e.sourceId === 'foto' && !cambiado && ++fallos > 4) {
-      cambiado = true;
-      fotoCargada = false;
-      try { map.getSource('foto').setTiles([ESRI]); } catch (_) {}
-      credit.textContent = 'Imagen © Esri, Maxar, Earthstar Geographics · Relieve © Mapzen, AWS';
-    } else if (e && !e.sourceId && !estilo) {
-      apagar();
-    }
-  });
-
-  map.once('style.load', function () {
-    estilo = true;
-    pintar(false);
-  });
-  map.on('sourcedata', function (e) {
-    if (e.sourceId === 'foto' && e.tile) fotoCargada = true;
-  });
-  // Espera al fotograma con la ortofoto, aunque el relieve siga cargando.
-  function revelar() {
-    if (!fotoCargada || !map.isSourceLoaded('foto')) return;
-    map.off('render', revelar);
-    listo = true; clearTimeout(plazo);
-    hero.classList.add('is-3d');
-    if (relieve) pintar(true);
-    else activarRelieve();
-  }
-  map.on('render', revelar);
-
-  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function suave(t) { return t * t * (3 - 2 * t); }
-  function mezcla(a, b, t) { return a + (b - a) * t; }
-  function camara(p) {
-    var a = p < 0.5 ? INICIO : MEDIO, b = p < 0.5 ? MEDIO : FIN, t = suave(p < 0.5 ? p * 2 : (p - 0.5) * 2);
-    return {
-      center: [mezcla(a.center[0], b.center[0], t), mezcla(a.center[1], b.center[1], t)],
-      zoom: mezcla(a.zoom, b.zoom, t), pitch: mezcla(a.pitch, b.pitch, t), bearing: mezcla(a.bearing, b.bearing, t)
-    };
-  }
-
-  var ultimo = -1, pedido = false;
-  function pintar(forzar) {
-    pedido = false;
-    if (!estilo) return;
-    var r = track.getBoundingClientRect();
-    var recorrido = track.offsetHeight - stage.offsetHeight;
-    var p = recorrido > 0 ? cl(-r.top / recorrido) : 0;
-    if (r.bottom < 0) return; // portada fuera de la vista: no se trabaja
-    if (!forzar && Math.abs(p - ultimo) < 0.0005) return;
-    ultimo = p;
-
-    if (p > 0 && !relieve) {
-      activarRelieve();
-      return;
-    }
-    map.jumpTo(camara(cl(p / FUNDIDO)));
-    if (!listo) return;
-
-    // textos de la portada: se van hacia arriba al empezar a bajar
-    var fuera = cl((p - 0.06) / 0.28);
-    hero.style.setProperty('--intro-out', String(fuera));
-    intro.inert = fuera > 0.6;
-    hero.style.setProperty('--shade', String(1 - 0.7 * cl(p / 0.35)));
-    var fin = suave(cl((p - FUNDIDO) / (1 - FUNDIDO)));
-    endEl.style.setProperty('--landing', String(fin));
-    endEl.inert = fin < 0.6;
-    credit.inert = fin === 1;
-    var pts = cl((p - 0.55) / 0.3);
-    map.setPaintProperty('neg', 'circle-opacity', pts);
-    map.setPaintProperty('neg', 'circle-stroke-opacity', pts);
-    map.setPaintProperty('neg-halo', 'circle-opacity', pts * 0.55);
-    hint.style.opacity = String(1 - cl(p / 0.08));
-  }
-  function pedir() { if (!pedido && estilo) { pedido = true; requestAnimationFrame(function () { pintar(false); }); } }
-  addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', function () { if (estilo) { map.resize(); pintar(true); } });
-})();
-</script>
+<script src="assets/vuelo.js?v=2"></script>
 <script type="module" src="assets/system.js?v=6"></script>
 <script type="module" src="assets/motion/motion.js?v=6"></script>
 </body>
