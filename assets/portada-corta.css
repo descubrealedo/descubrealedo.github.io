@@ -1,0 +1,96 @@
+.portada-volver,
+.monu__head h2 .monu__de,
+.agenda__resumen {
+  display: none;
+}
+
+html[data-completo] main .portada-mas { display: none !important; }
+
+html[data-completo="monumentos"] #top > :not(#monumentos, .portada-volver),
+html[data-completo="agenda"] #top > :not(#agenda, .portada-volver),
+html[data-completo="directorio"] #top > :not(#directorio, .portada-volver),
+html[data-completo] #porton {
+  display: none !important;
+}
+
+html[data-completo] .portada-volver {
+  display: block;
+  padding-block: calc(var(--nav, 72px) + 16px) 16px;
+}
+
+.portada-mas { margin-top: 24px; }
+.portada-volver .btn,
+.portada-mas .btn { min-height: 44px; }
+
+:is(.nav, .foot, .mapa-nav) a:is([href$="#todos-los-monumentos"], [href$="#toda-la-agenda"], [href$="#todos-los-negocios"]),
+.mapa-pie nav a,
+.ag a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.mapa-pie nav { display: flex; flex-wrap: wrap; gap: 0 12px; }
+
+html:not([data-completo]) .monu {
+  padding-block: clamp(68px, 9.5vh, 108px) !important;
+}
+
+html:not([data-completo]) main > section.monu > .monu__in { row-gap: 28px; }
+html:not([data-completo]) .monu__head { gap: 22px; }
+html:not([data-completo]) .monu__head h2 { font-size: clamp(36px, 5vw, 72px); }
+html:not([data-completo]) .monu__head h2 .monu__de {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+html:not([data-completo]) :is(.monu__head h2 span:not(.monu__de), .monu__lead p + p, .monu__sky, #navidad, #agenda-list, .ticket__desc, .agenda__sub) {
+  display: none;
+}
+
+html:not([data-completo]) main > section.monu > .mas { display: none !important; }
+html:not([data-completo]) .monu__lead { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
+.portada-mas--monu { --action: var(--oro); --action-ink: var(--verde); align-items: flex-start; }
+
+html:not([data-completo]) .agenda__resumen { display: block; }
+html:not([data-completo]) main > section.agenda > .agenda__in {
+  grid-template-areas: "head head" "next list" "nota nota" "mas mas";
+}
+
+html:not([data-completo]) .agenda__head { max-width: none; }
+html:not([data-completo]) .agenda h2 { font-size: clamp(36px, 6vw, 82px); }
+html:not([data-completo]) .ticket { position: relative; top: auto; }
+.portada-mas--agenda { grid-area: mas; margin-top: 0; }
+
+@media (min-width: 900px) {
+  html:not([data-completo]) main > section.monu > .monu__in { grid-template-areas: "head head" "stage list"; }
+  html:not([data-completo]) .monu__pic { aspect-ratio: 4 / 5; max-height: 505px; }
+  html:not([data-completo]) .monu__item { min-height: 44px; padding-block: 9px; }
+  html:not([data-completo]) .monu__item .monu__name { font-size: clamp(26px, 2.4vw, 36px); padding-left: 22px; }
+  html:not([data-completo]) .monu__item:not([aria-pressed="true"]) .monu__desc { display: none; }
+  html:not([data-completo]) .monu__desc { min-height: 6lh; }
+}
+
+@media (max-width: 899px) {
+  html:not([data-completo]) .monu__mini { aspect-ratio: 4 / 5; }
+  html:not([data-completo]) .monu__desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  html:not([data-completo]) main > section.agenda > .agenda__in {
+    grid-template-areas: "head" "next" "list" "nota" "mas";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada-mas .btn,
+  .portada-volver .btn,
+  .monu__pic img,
+  .monu__pic figcaption,
+  .ticket { transition: none; }
+}

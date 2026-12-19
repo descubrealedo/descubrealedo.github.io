@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Descubre Aledo · Todo lo que necesitas saber de Aledo (Murcia)</title>
+<script>
+var vistasCompletas = {
+  '#todos-los-monumentos': 'monumentos',
+  '#toda-la-agenda': 'agenda',
+  '#todos-los-negocios': 'directorio'
+};
+if (vistasCompletas[location.hash]) {
+  document.documentElement.setAttribute('data-completo', vistasCompletas[location.hash]);
+}
+</script>
 <meta name="description" content="La página de Aledo (Murcia): su historia, qué ver, las fiestas de todo el año, el mapa y los bares, tiendas, casas rurales y servicios del pueblo, con horario y teléfono.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Descubre Aledo · Todo lo que necesitas saber de Aledo (Murcia)">
@@ -817,6 +827,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
 }
 </script>
 <link rel="stylesheet" href="assets/mapa-accesos.css?v=0b4c76b9f9">
+<link rel="stylesheet" href="assets/portada-corta.css">
 </head>
 <body>
 <!-- PRESENTACIÓN. Sale al abrir la portada. No sale en enlaces directos (QR, #negocio), al volver desde otra página de la web ni con animaciones reducidas. -->
@@ -866,9 +877,9 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link nav__mapa" href="mapa/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa interactivo</a></div>
       <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
-      <div class="nav__item"><a class="nav__link" href="#monumentos">Qué ver</a></div>
-      <div class="nav__item"><a class="nav__link" href="#agenda">Agenda</a></div>
-      <div class="nav__item"><a class="nav__link" href="#directorio">Negocios</a></div>
+      <div class="nav__item"><a class="nav__link" href="#todos-los-monumentos">Qué ver</a></div>
+      <div class="nav__item"><a class="nav__link" href="#toda-la-agenda">Agenda</a></div>
+      <div class="nav__item"><a class="nav__link" href="#todos-los-negocios">Negocios</a></div>
 
       <div class="nav__item nav__item--extra nav__item--quienes"><a class="nav__link" href="#quienes">Qué es</a></div>
       <div class="nav__item nav__item--ficha"><a class="nav__link" href="#ficha">Tu negocio</a></div>
@@ -884,6 +895,9 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
 </header>
 
 <main id="top">
+  <div class="wrap portada-volver">
+    <a class="btn btn--secondary" href="#monumentos">← Volver a la portada</a>
+  </div>
   <!-- PORTADA -->
   <div class="hx-track is-flat" id="hx-track">
     <div class="hx-stage">
@@ -1009,7 +1023,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   <section class="monu" id="monumentos" aria-labelledby="monu-h">
     <div class="wrap monu__in">
       <div class="monu__head">
-        <h2 id="monu-h">Monumentos <span>de la villa de</span> <em>Aledo</em></h2>
+        <h2 id="monu-h" tabindex="-1">Monumentos <span>de la villa de</span><span class="monu__de">de</span> <em>Aledo</em></h2>
         <div class="monu__lead">
           <p>Sube hasta la torre y <em>empieza por ahí.</em></p>
           <p>La iglesia está al lado, la muralla a los pies y el valle entero delante. Todo eso se ve andando. Para el Estrecho de la Arboleja, a dos kilómetros, coge el coche o ponte las botas.</p>
@@ -1032,6 +1046,9 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
       </div>
       <ol class="monu__list" id="monu-grid"></ol>
       <ul class="monu__count" id="monu-count" aria-hidden="true"></ul>
+    </div>
+    <div class="wrap portada-mas portada-mas--monu">
+      <a class="btn btn--primary" href="#todos-los-monumentos">Ver todos los monumentos</a>
     </div>
     <div class="wrap mas" id="mas-rincones"></div>
     <svg class="monu__sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -1058,13 +1075,17 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     <div class="wrap agenda__in">
       <header class="agenda__head">
         <p class="agenda__kicker">Qué pasa en Aledo</p>
-        <h2 id="agenda-h">Agenda <em>del pueblo</em></h2>
+        <h2 id="agenda-h" tabindex="-1">Agenda <em>del pueblo</em></h2>
         <p class="agenda__sub">Las fiestas y tradiciones de todo el año: de los Reyes Magos de 1788 a la noche en que el castillo se alumbra solo con velas.</p>
       </header>
       <article class="ticket" id="agenda-next" aria-live="polite"></article>
       <section class="navi" id="navidad" aria-labelledby="navi-h" hidden></section>
       <ol class="agenda__list" id="agenda-list"></ol>
+      <ol class="agenda__list agenda__resumen" id="agenda-resumen"></ol>
       <p class="agenda__nota">Fechas según el Ayuntamiento de Aledo. Las que cambian cada año salen como aproximadas: confírmalas antes de venir.</p>
+      <div class="portada-mas portada-mas--agenda">
+        <a class="btn btn--primary" id="agenda-mas" href="#toda-la-agenda">Ver toda la agenda</a>
+      </div>
     </div>
   </section>
 
@@ -1108,7 +1129,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   <section class="dir" id="directorio" aria-labelledby="dir-h">
     <div class="wrap">
       <div class="dir__head">
-        <h2 id="dir-h">Los negocios del <em>pueblo</em></h2>
+        <h2 id="dir-h" tabindex="-1">Los negocios del <em>pueblo</em></h2>
         <p class="dir__count" id="count" role="status"></p>
       </div>
       <div class="dir__bar">
@@ -1126,6 +1147,9 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
         <ul class="chips" id="chips" aria-label="Sectores"></ul>
       </div>
       <ul class="grid-biz" id="grid"></ul>
+      <div class="portada-mas" id="negocios-mas" hidden>
+        <a class="btn btn--primary" href="#todos-los-negocios"></a>
+      </div>
       <div class="map-wrap" id="map-wrap" hidden>
         <div id="map" role="region" aria-label="Mapa de los negocios de Aledo"></div>
         <div class="map-zoom" role="group" aria-label="Zona del mapa">
@@ -1180,7 +1204,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     </div>
     <nav class="pie__col" aria-labelledby="pie-1"><h2 id="pie-1">El pueblo</h2><ul>
       <li><a href="mapa/">Mapa interactivo</a></li>
-      <li><a href="historia.html">Historia</a></li><li><a href="#monumentos">Qué ver</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#llegar">Cómo llegar</a></li><li><a href="#directorio">Negocios</a></li>
+      <li><a href="historia.html">Historia</a></li><li><a href="#todos-los-monumentos">Qué ver</a></li><li><a href="#toda-la-agenda">Agenda</a></li><li><a href="#llegar">Cómo llegar</a></li><li><a href="#todos-los-negocios">Negocios</a></li>
     </ul></nav>
     <nav class="pie__col" aria-labelledby="pie-2"><h2 id="pie-2">Esta web</h2><ul>
       <li><a href="#quienes">Qué es Descubre Aledo</a></li><li><a href="#ficha">Pide tu ficha gratis</a></li><li><a href="legal.html#contacto">Contacto</a></li>
@@ -1257,6 +1281,29 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   var actual = 'Todos', q = '';
   var grid = document.getElementById('grid'), count = document.getElementById('count');
   var chips = document.getElementById('chips');
+  var raiz = document.documentElement, modo = raiz.getAttribute('data-completo') || '';
+  var negociosMas = document.getElementById('negocios-mas');
+  var dosOMenosColumnas = matchMedia('(max-width: 1099px)');
+  var diaLista;
+  negociosMas.firstElementChild.textContent = 'Ver los ' + N.length + ' negocios';
+
+  function diaEnAledo() {
+    var fecha = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+    return Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()) / 864e5;
+  }
+  // Los de la portada cambian cada día: uno sin foto y el resto con ella, por turnos.
+  function escaparate(limite) {
+    function turno(grupo, cuantos) {
+      var desde = grupo.length ? diaLista * cuantos % grupo.length : 0;
+      return grupo.concat(grupo).slice(desde, desde + Math.min(cuantos, grupo.length));
+    }
+    var sinFoto = turno(N.filter(function (n) { return !n.foto; }), 1);
+    return turno(N.filter(function (n) { return n.foto; }), limite - sinFoto.length).concat(sinFoto);
+  }
+  function limiteResumen() {
+    var limite = dosOMenosColumnas.matches ? 4 : 3;
+    return modo !== 'directorio' && !q && actual === 'Todos' && !soloAbiertos && N.length > limite ? limite : 0;
+  }
 
   ['Todos'].concat(sectores).forEach(function (s) {
     var col = s === 'Todos' ? 'var(--ink)' : (SECT[s] || DEF).c;
@@ -1278,7 +1325,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   botonAb.addEventListener('click', function () { soloAbiertos = !soloAbiertos; botonAb.setAttribute('aria-pressed', soloAbiertos); pinta(); });
   setInterval(function () {
     cuentaAbiertos();
-    if (soloAbiertos) { pinta(); return; }
+    if (soloAbiertos || diaLista !== diaEnAledo()) { pinta(); return; }
     grid.querySelectorAll('[data-estado]').forEach(function (el) {
       var t = window.textoEstado(window.estadoHorario(N[+el.dataset.estado - 1].horario, window.ahoraEnAledo()));
       if (!t) return;
@@ -1405,7 +1452,11 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
       return (actual === 'Todos' || n.sector === actual) && (!q || norm(n.nombre + ' ' + n.sector + ' ' + n.descripcion).indexOf(q) > -1) &&
         (!soloAbiertos || estaAbierto(n));
     });
-    grid.innerHTML = lista.length ? lista.map(ficha).join('') :
+    diaLista = diaEnAledo();
+    var limite = limiteResumen();
+    var visibles = limite ? escaparate(limite) : lista;
+    negociosMas.hidden = !limite || vista === 'mapa';
+    grid.innerHTML = visibles.length ? visibles.map(ficha).join('') :
       '<li class="empty">Nada con «' + esc(qi.value) + '». Prueba con <span class="nw">«<button type="button" data-search="café">café</button>»</span>, <span class="nw">«<button type="button" data-search="casa rural">casa rural</button>»</span> o <span class="nw">«<button type="button" data-search="farmacia">farmacia</button>»</span>.' +
       '<button class="empty__reset" type="button" data-search="">Ver todos</button></li>';
     count.textContent = soloAbiertos
@@ -1439,8 +1490,8 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     // la foto se enseña con su forma real (entre 3:4 y 16:10) para no cortarla
     function ratio(w, h) { return Math.min(1.6, Math.max(0.75, w / h)).toFixed(3); }
     list.innerHTML = M.map(function (m, i) {
-      return '<li><button class="monu__item" type="button" data-i="' + i + '" aria-pressed="false" aria-label="' + esc(m.nombre) + '">' +
-        '<span class="monu__mini" style="--encuadre:' + esc(m.encuadre || '50% 50%') + '"><img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy" decoding="async">' +
+      return '<li><button class="monu__item" type="button" data-i="' + i + '" aria-pressed="false">' +
+        '<span class="monu__mini" style="--encuadre:' + esc(m.encuadre || '50% 50%') + '"><img src="' + esc(m.foto) + '" alt="" loading="lazy" decoding="async">' +
         (m.credito ? '<span class="credito">' + esc(textoCredito(m.credito)) + '</span>' : '') + '</span>' +
         '<span class="monu__name">' + esc(m.nombre) + '</span><span class="monu__desc">' + esc(m.descripcion) + '</span>' +
         '<i class="monu__bar" aria-hidden="true"></i></button></li>';
@@ -1510,6 +1561,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
 
   // ---------- FICHA POR DENTRO: descubrealedo.es/#nombre (la misma dirección de los QR y NFC) ----------
   var det = document.getElementById('det'), toast = document.getElementById('toast');
+  var fondoFicha = document.querySelectorAll('body > .nav, body > main, body > .foot');
   var DIAS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
   var ORDEN = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
   function lineasHorario(n) {
@@ -1530,6 +1582,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     facebook: ['Facebook', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15V3Z"/></svg>']
   };
   var lastFocus = null;
+  function destinoFicha() { return modo === 'directorio' ? '#todos-los-negocios' : '#directorio'; }
   function abre(n) {
     var s = S(n), url = location.origin + location.pathname + '#' + key(n.nombre);
     var lineas = lineasHorario(n);
@@ -1569,7 +1622,13 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
           otros.map(function (o) { return '<a href="#' + key(o.nombre) + '" style="--c:' + S(o).c + '"><figure>' + picOf(o, 'auto, 240px') + '</figure><span>' + esc(o.nombre) + '</span></a>'; }).join('') + '</div></section>' : '') +
         '<div class="det__own"><p>¿Es tu negocio y falta algo o hay un dato mal?</p><a href="' + esc(FORM) + '" target="_blank" rel="noopener">Corrige tu ficha</a></div>' +
       '</div>';
-    if (det.hidden) { lastFocus = document.activeElement; det.hidden = false; document.body.classList.add('det-open'); }
+    det.querySelector('[data-close]').href = destinoFicha();
+    if (det.hidden) {
+      lastFocus = document.activeElement;
+      det.hidden = false;
+      document.body.classList.add('det-open');
+      fondoFicha.forEach(function (el) { el.inert = true; });
+    }
     else { det.style.animation = 'none'; det.offsetHeight; det.style.animation = ''; }
     det.scrollTop = 0;
     if (window.detMap) { window.detMap.remove(); window.detMap = null; }
@@ -1590,16 +1649,80 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     if (det.hidden) return;
     if (window.detMap) { window.detMap.remove(); window.detMap = null; }
     det.hidden = true; det.innerHTML = ''; document.body.classList.remove('det-open');
-    document.title = 'Descubre Aledo · Todo lo que necesitas saber de Aledo (Murcia)';
-    if (push) history.pushState(null, '', location.pathname + '#directorio');
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    fondoFicha.forEach(function (el) { el.inert = false; });
+    document.title = tituloVista();
+    if (push) history.pushState(null, '', destinoFicha());
+    if (lastFocus && lastFocus !== document.body && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+    else if (push) {
+      var directorio = document.getElementById('directorio');
+      if (!modo) directorio.scrollIntoView({ behavior: 'instant' });
+      directorio.querySelector('h2').focus({ preventScroll: true });
+    }
   }
   function avisa(t) { toast.textContent = t; toast.classList.add('is-on'); setTimeout(function () { toast.classList.remove('is-on'); }, 1800); }
+  var tituloPortada = document.title;
+  var titulos = { monumentos: 'Monumentos de Aledo', agenda: 'Agenda de Aledo', directorio: 'Negocios de Aledo' };
+  var volver = document.querySelector('.portada-volver a');
+  function tituloVista() { return modo ? titulos[modo] + ' · Descubre Aledo' : tituloPortada; }
+
+  // El navegador conserva la entrada de la portada; guardamos su altura antes de ocultarla.
+  document.addEventListener('click', function (e) {
+    var enlace = e.target.closest('a[href^="#"]');
+    if (!modo && enlace && vistasCompletas[enlace.hash] && !e.defaultPrevented &&
+        !e.button && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+      history.replaceState({ alturaPortada: scrollY }, '');
+    }
+  });
+
+  function ponModo(nuevo) {
+    var anterior = modo;
+    modo = nuevo;
+    if (modo) {
+      raiz.setAttribute('data-completo', modo);
+      volver.href = '#' + modo;
+    } else {
+      raiz.removeAttribute('data-completo');
+    }
+    document.title = tituloVista();
+    if (anterior !== modo && (anterior === 'directorio' || modo === 'directorio')) {
+      pinta();
+      if (vista === 'mapa' && mapa && (!modo || modo === 'directorio')) ponVista('mapa');
+    }
+    if (anterior && !modo) dispatchEvent(new Event('resize'));
+  }
+
   function ruta() {
-    var h = decodeURIComponent(location.hash.slice(1));
+    var hash = location.hash, h;
+    try { h = decodeURIComponent(hash.slice(1)); } catch (_) { h = hash.slice(1); }
+    var n = h && N.find(function (x) { return key(x.nombre) === h; });
+    var estado = history.state || {};
+    if (n) {
+      if (typeof estado.modoFicha === 'string') ponModo(estado.modoFicha);
+      else history.replaceState({ modoFicha: modo }, '');
+      abre(n);
+      return;
+    }
+    var anterior = modo, habiaFicha = !det.hidden;
+    cierra(false);
+    ponModo(vistasCompletas[hash] || '');
+    if (modo) {
+      if (anterior !== modo || !habiaFicha) {
+        requestAnimationFrame(function () {
+          if (location.hash !== hash) return;
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          document.querySelector('#' + modo + ' h2').focus({ preventScroll: true });
+        });
+      }
+      return;
+    }
     if (h === 'mapa') {
-      cierra(false);
       muestraMapa();
+      if (typeof estado.alturaPortada === 'number') {
+        requestAnimationFrame(function () {
+          if (location.hash === hash) window.scrollTo({ top: estado.alturaPortada, behavior: 'instant' });
+        });
+        return;
+      }
       // La portada crece al cargar su vuelo en 3D: se vuelve a colocar hasta que la persona toca algo.
       var coloca = function () {
         if (location.hash === '#mapa') document.getElementById('directorio').scrollIntoView({ behavior: 'instant' });
@@ -1609,13 +1732,19 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
         var vigia = new ResizeObserver(coloca), gestos = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'];
         var suelta = function () { vigia.disconnect(); gestos.forEach(function (g) { removeEventListener(g, suelta); }); };
         gestos.forEach(function (g) { addEventListener(g, suelta, { passive: true }); });
-        vigia.observe(document.getElementById('hx-track'));
+        vigia.observe(document.getElementById('top'));
         setTimeout(suelta, 10000);
       }
       return;
     }
-    var n = h && N.find(function (x) { return key(x.nombre) === h; });
-    if (n) abre(n); else cierra(false);
+    if (anterior) requestAnimationFrame(function () {
+      if (location.hash !== hash) return;
+      var seccion = document.getElementById(h);
+      if (typeof estado.alturaPortada === 'number') window.scrollTo({ top: estado.alturaPortada, behavior: 'instant' });
+      else if (seccion) seccion.scrollIntoView({ behavior: 'instant' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      if (seccion && seccion.querySelector('h2[tabindex]')) seccion.querySelector('h2').focus({ preventScroll: true });
+    });
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !det.hidden) cierra(true); });
 
@@ -1673,6 +1802,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   }
   function ponVista(v) {
     vista = v;
+    negociosMas.hidden = v === 'mapa' || !limiteResumen();
     document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === v); });
     grid.hidden = v === 'mapa' && ultimos.length > 0; mapWrap.hidden = v !== 'mapa';
     if (v === 'mapa') { creaMapa(); if (mapa) { mapa.invalidateSize(); encuadra(); } }
@@ -1698,6 +1828,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     a.addEventListener('click', muestraMapa);
   });
   if (location.hash !== '#mapa') pinta();
+  dosOMenosColumnas.addEventListener('change', pinta);
   window.addEventListener('hashchange', ruta);
   ruta();
 
@@ -1848,12 +1979,13 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   // La entrada: la próxima fiesta con día conocido (la campaña de Navidad va en la lista)
   var top = items.find(function (x) { return !soloMes(x) && !x.ev.cuando.rango; }) || items[0];
   // Programación de Navidad: se pinta lo que queda por venir y se quita sola al acabar
-  var N = window.NAVIDAD, caja = document.getElementById('navidad');
+  var N = window.NAVIDAD, caja = document.getElementById('navidad'), actos = [];
   if (N && caja) {
     var SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     var dd = N.dias.map(function (d) { return { a: new Date(d.desde + 'T00:00:00'), b: new Date((d.hasta || d.desde) + 'T00:00:00'), actos: d.actos }; })
       .filter(function (d) { return d.b >= hoy; });
     if (dd.length) {
+      document.getElementById('agenda-mas').textContent = 'Ver toda la agenda y la Navidad';
       caja.innerHTML = '<h3 id="navi-h">Navidad <em>en Aledo</em></h3><ol class="navi__dias">' + dd.map(function (d) {
         var varios = +d.a !== +d.b, es = d.a <= hoy;
         return '<li class="navi__dia"><span class="navi__fecha">' + d.a.getDate() + (varios ? '–' + d.b.getDate() : ' ' + MES[d.a.getMonth()]) +
@@ -1862,11 +1994,14 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
       }).join('') + '</ol><p class="navi__nota">' + e(N.nota) + '</p>';
       caja.hidden = false;
       // Si el próximo acto de Navidad cae antes que la próxima fiesta, va a la entrada grande
-      var prox = dd.filter(function (d) { return +d.a === +d.b && d.actos.some(function (x) { return x[0]; }); })[0];
-      if (prox && prox.a < top.f.desde) {
-        var acto = prox.actos.filter(function (x) { return x[0]; })[0];
-        top = { ev: { nombre: acto[1], hora: acto[0], lugar: acto[2], cuando: {}, descripcion: 'Dentro de la programación de Navidad del Ayuntamiento de Aledo.' }, f: { desde: prox.a, hasta: prox.a } };
-      }
+      dd.filter(function (d) { return +d.a === +d.b; }).forEach(function (d) {
+        d.actos.forEach(function (acto) {
+          actos.push({ ev: { nombre: acto[1], hora: acto[0], lugar: acto[2], cuando: {}, descripcion: 'Dentro de la programación de Navidad del Ayuntamiento de Aledo.' },
+            f: { desde: d.a, hasta: d.b } });
+        });
+      });
+      var prox = actos.find(function (x) { return x.ev.hora; });
+      if (prox && prox.f.desde < top.f.desde) top = prox;
     }
   }
   var c = cal(top);
@@ -1878,17 +2013,29 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     '<div class="ticket__corte" aria-hidden="true"></div>' +
     '<p class="ticket__meta">' + (top.ev.hora ? '<span>🕓 ' + e(top.ev.hora) + '</span>' : '') + (top.ev.lugar ? '<span>📍 ' + e(top.ev.lugar) + '</span>' : '') + '</p>' +
     (c ? '<a class="ticket__cal" href="' + e(c) + '" target="_blank" rel="noopener">＋ Añadir a mi calendario</a>' : '');
-  lista.innerHTML = items.filter(function (x) { return x !== top; }).map(function (x, i) {
-    var c = cal(x), d = diaTxt(x);
+  function fila(x, i, breve) {
+    var c = breve ? '' : cal(x), d = diaTxt(x);
     var tag = enMarcha(x) ? '<span class="ag__tag ag__tag--vivo">● En marcha</span>'
       : soloMes(x) ? '<span class="ag__tag ag__tag--aprox">Fecha por confirmar</span>'
       : x.ev.aprox ? '<span class="ag__tag ag__tag--aprox">Fecha aproximada</span>' : '';
     return '<li class="ag' + (x.ev.destacado ? ' ag--top' : '') + '" style="--k:' + i + '">' +
       '<div class="ag__fecha"><span class="ag__dia' + (d ? '' : ' ag__dia--sin') + '">' + e(d || '·') + '</span><span class="ag__mes">' + e(x.ev.fechaTexto ? 'dic' : mesTxt(x)) + '</span></div>' +
-      '<div><h3>' + e(x.ev.nombre) + '</h3><p class="ag__desc">' + e(x.ev.descripcion) + '</p>' +
+      '<div><h3>' + e(x.ev.nombre) + '</h3>' + (breve ? '' : '<p class="ag__desc">' + e(x.ev.descripcion) + '</p>') +
       '<p class="ag__meta">' + tag + (x.ev.hora ? '<span>' + e(x.ev.hora) + '</span>' : '') + (x.ev.lugar ? '<span>' + e(x.ev.lugar) + '</span>' : '') +
       (c ? '<a href="' + e(c) + '" target="_blank" rel="noopener">＋ Calendario</a>' : '') + '</p></div></li>';
-  }).join('');
+  }
+  lista.innerHTML = items.filter(function (x) { return x !== top; }).map(function (x, i) { return fila(x, i, false); }).join('');
+  var vistos = {};
+  function claveCita(x) { return +x.f.desde + ' ' + x.ev.nombre; }
+  vistos[claveCita(top)] = true;
+  document.getElementById('agenda-resumen').innerHTML = actos.concat(items.filter(function (x) { return !x.ev.cuando.rango; }))
+    .sort(function (a, b) { return a.f.desde - b.f.desde; })
+    .filter(function (x) {
+      var clave = claveCita(x);
+      if (vistos[clave]) return false;
+      vistos[clave] = true;
+      return true;
+    }).slice(0, 3).map(function (x, i) { return fila(x, i, true); }).join('');
   // Aparece al llegar
   var sec = document.getElementById('agenda');
   if ('IntersectionObserver' in window) {
