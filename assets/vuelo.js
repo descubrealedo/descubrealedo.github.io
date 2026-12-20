@@ -25,7 +25,7 @@
   };
   // MARGEN: ampliación mínima para que al enlazar dos imágenes nunca asome el borde.
   // RITMO: imágenes por segundo como mucho; por deprisa que se baje, el vuelo se ve pasar.
-  var FUNDIDO = 0.8, MENU = 0.9, MARGEN = 1.032, RITMO = 60, PRIMERAS = 24, VERSION = '5';
+  var FUNDIDO = 0.8, MENU = 0.9, MARGEN = 1.032, RITMO = 60, PRIMERAS = 24, VERSION = '6';
 
   var track = document.getElementById('hx-track'), conexion = navigator.connection;
   if (!track || !window.createImageBitmap || !window.fetch || !window.Promise ||

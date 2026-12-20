@@ -191,6 +191,7 @@
     const exacto=(x,n)=>{
       const h=dentro(fina.box,x,n) ? leer(detalle,x,n,true) : leer(gruesa,x,n,true);
       if(!cerro?.dentroZona(x,n)) return h;
+      if(x<-36) return cerro.suelo(x,n,h); // en la ladera de poniente no hay rebajes
       return rebajes.reduce((y,q)=>enPlanta([q.planta],x,n)?Math.min(y,q.cota):y,cerro.suelo(x,n,h));
     };
     // La cámara y los rótulos preguntan miles de veces por imagen: en el cerro se responde con cotas ya calculadas cada medio metro.

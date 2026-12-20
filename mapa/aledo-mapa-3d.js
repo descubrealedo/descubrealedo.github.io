@@ -5,7 +5,7 @@
   const CERRO=typeof module==='object'?require('./castillo.js'):global.ALEDO_CASTILLO;
   // Detalle del cerro según el aparato. ALEDO_ALTA solo se usa para sacar las imágenes del vuelo.
   const FINURA=global.ALEDO_ALTA?{paso:.25,hojas:3.2,fino:1.75,matas:900,escala:26,sombra:6144,alta:1}:
-    global.innerWidth<=720?{paso:1.25,hojas:.4,fino:.7,matas:110,escala:10,sombra:1024,alta:0}:{paso:2.5/3,hojas:.6,fino:.8,matas:230,escala:13,sombra:2048,alta:0};
+    global.innerWidth<=720?{paso:1.25,hojas:.4,fino:.7,matas:110,escala:10,sombra:1536,alta:0}:{paso:2.5/3,hojas:.6,fino:.8,matas:230,escala:13,sombra:3072,alta:0};
   const {clamp,mix,aristas,dentro,pares,lerp2,caja,area,distancia}=G;
   const add=(a,b)=>a.map((v,i)=>v+b[i]);
   const sub=(a,b)=>a.map((v,i)=>v-b[i]);
@@ -53,7 +53,7 @@
     return {vertice,tri,quad,datos:()=>v.subarray(0,usados)};
   }
 
-  function mallaTerreno({gruesa,detalle},zona) {
+  function mallaTerreno({gruesa,detalle}) {
     const total=gruesa.nx*gruesa.nn+detalle.nx*detalle.nn;
     const vertices=new Float32Array(total*anchoVertice);
     const indices=new Uint32Array(6*(gruesa.nx*gruesa.nn+detalle.nx*detalle.nn));
@@ -69,7 +69,7 @@
         const roca=saturar((.85-normal[1])*2.4);
         const tono=tierra.map((a,l)=>mix(mix(a,matorral[l],verde),peña[l],roca));
         vertices.set([px,h,-pn,...normal,...tono,1,0],(offset+k)*anchoVertice);
-        if(i===nx-1 || j===nn-1 || (r===gruesa && dentro(detalle.box,px+paso/2,pn+paso/2)) || (r===detalle && zona && dentro(zona,px+paso/2,pn+paso/2))) continue;
+        if(i===nx-1 || j===nn-1 || (r===gruesa && dentro(detalle.box,px+paso/2,pn+paso/2)) || (r===detalle && CERRO?.dentroZona(px+paso/2,pn+paso/2))) continue;
         const a=offset+k,b=a+1,c=a+nx,d=c+1;
         indices.set([a,b,c,c,b,d],cursor); cursor+=6;
       }
@@ -129,7 +129,7 @@
       if(!refIds.has(s.ref)) refIds.set(s.ref,refIds.size+1);
       const suyo=s.propio?.color||s.especial?.color||colores[s.ref];
       const id=refIds.get(s.ref), tono=suyo?color(suyo):paleta[s.semilla%paleta.length];
-      const cubierta=s.cubierta==='azotea'?mul(tono,.83):teja[s.semilla%teja.length];
+      const propia=s.propio?.teja||s.especial?.teja, cubierta=propia?color(propia):s.cubierta==='azotea'?mul(tono,.83):teja[s.semilla%teja.length];
       const mat=s.especial?.modelo==='torre'?1.5:s.campanario?3:0;
       pintarCubierta(edificios,s,cubierta,id);
       for(const [r,ring] of s.poly.entries()) {
@@ -357,7 +357,7 @@
     for(const c of calles) if(c.tipo<2&&(singulares.vida?.conFarolas||[]).includes(c.nombre)) {
       let resto=14,lado=1;
       for(let i=1;i<c.p.length;i++) {const [a,b]=[c.p[i-1],c.p[i]],l=distancia(a,b),d=[(b[1]-a[1])/l,(a[0]-b[0])/l];
-        while(resto<l) {const p=lerp2(a,b,resto/l);resto+=27;lado=-lado;
+        while(resto<l) {const p=lerp2(a,b,resto/l);resto+=27;lado=-lado;if(CERRO&&p[0]<-30&&CERRO.dentroZona(...p)) continue; // las de la bajada van en su sitio
           for(const m of [2.9*lado,-2.9*lado,2.1*lado,-2.1*lado]) {const q=add(p,mul(d,m));if(!modelo.indice.cerca(...q,2).some(s=>G.proximidad(s.poly,...q)<.35)) {farola(q);break;}}}
         resto-=l;}
     }
@@ -486,7 +486,7 @@
     if(CERRO) CERRO.obra({malla:sueloUrbano,world,color,piso,prism},FINURA);
     // Dónde no se deforma la peña: obra, calles y pie de las casas.
     const obras=[...llanos,...(entorno.rebajes||[]),...(entorno.suelos||[])].map(q=>({box:caja(q.planta),p:q.planta}));
-    const viales=calles.filter(c=>c.tipo<2).flatMap(c=>c.p.slice(1).map((b,i)=>({a:c.p[i],b,r:c.tipo?1.2:2.4}))).filter(q=>CERRO&&dentro(CERRO.ZONA,...q.a,30));
+    const viales=calles.filter(c=>c.tipo<2).flatMap(c=>c.p.slice(1).map((b,i)=>({a:c.p[i],b,r:c.tipo?1.2:2.4}))).filter(q=>CERRO&&dentro(CERRO.ZONA,...q.a,30)&&!(q.a[0]<-33&&q.a[1]>20&&CERRO.dentroZona(...q.a))); // las de la bajada las lleva castillo.js
     const ocupado=(x,n)=>{
       if(CERRO?.enObra(x,n)) return 0;
       for(const q of obras) if(dentro(q.box,x,n)&&G.contiene(q.p,x,n)) return 0;
@@ -563,8 +563,8 @@
     in float nube;
     uniform sampler2D fotoPueblo, fotoLejos, fotoCerca;
     uniform vec3 cajaCerca;
-    uniform sampler2D fotoCastillo;
-    uniform vec4 zonaCastillo;
+    uniform sampler2D fotoCastillo, fotoOeste;
+    uniform vec4 zonaCastillo, zonaOeste;
     uniform float conCastillo;
     uniform highp sampler2DShadow mapaSombra, mapaSombra2;
     uniform mat4 luz2;
@@ -598,8 +598,11 @@
         c=mix(c,cerca,smoothstep(0.,.08,min(orilla.x,orilla.y)));
       }
       if(conCastillo>.5){
+        vec2 w=vec2(p.x-zonaOeste.x,-p.y-zonaOeste.y)/(zonaOeste.zw-zonaOeste.xy),b=min(w,1.-w);
+        if(min(b.x,b.y)>0.)c=mix(c,texture(fotoOeste,vec2(w.x,1.-w.y)).rgb,smoothstep(0.,6.,b.x*(zonaOeste.z-zonaOeste.x))*smoothstep(0.,10.,b.y*(zonaOeste.w-zonaOeste.y)));
         vec2 z=vec2(p.x-zonaCastillo.x,-p.y-zonaCastillo.y)/(zonaCastillo.zw-zonaCastillo.xy),o=min(z,1.-z);
-        if(min(o.x,o.y)>0.)c=mix(c,texture(fotoCastillo,vec2(z.x,1.-z.y)).rgb,smoothstep(0.,.03,min(o.x,o.y)));
+        float poniente=smoothstep(25.,26.5,-p.y)*(1.-smoothstep(-21.,-18.,p.x));poniente=max(poniente,smoothstep(20.3,21.,-p.y)*(1.-smoothstep(-34.,-33.,p.x)));
+        if(min(o.x,o.y)>0.)c=mix(c,texture(fotoCastillo,vec2(z.x,1.-z.y)).rgb,smoothstep(0.,.03,min(o.x,o.y))*(1.-poniente));
       }
       float l=dot(c,vec3(.3,.59,.11));
       c=mix(vec3(l),c,1.22);
@@ -632,6 +635,10 @@
         vec3 suelto=mix(real,tierra,tono.z*.55);
         float piedra=max(smoothstep(.15,.55,roc),smoothstep(.16,.42,1.-n.y));
         c=mix(suelto,mix(ocre,tierra,rellano*.6),piedra);
+        // Ladera baja de poniente: caliza y marga casi blancas.
+        float pal=smoothstep(-55.,-61.,pos.x)*smoothstep(-15.,-19.,pos.y)*smoothstep(-124.,-112.,pos.z)*step(.01,tono.z);
+        if(pal>0.){vec3 marga=mix(vec3(.80,.72,.58),vec3(.95,.89,.77),smoothstep(.3,.7,capa*.6+g2*.4))*(.86+.16*g3+.12*g4);
+          float hierba=smoothstep(.50,.72,bulto3(pos*.12+11.))*.55;c=mix(c,mix(marga,c,hierba),.62*pal);}
         c*=mix(1.,ao,.9);
         n=realce(n,h*mix(.10,.72,piedra)*(1.-.6*lejos));}
       }else if(m==1.){
@@ -836,9 +843,9 @@
 
   const VIDA=typeof module==='object'?require('./vida.js'):global.ALEDO_VIDA;
   function renderizador(gl,modelo,escena) {
-    const pincel=programa(gl,vertice,fragmento,['vp','luz','sol','niebla','ojo','dia','marcado','mapaSombra','texel','fotoPueblo','fotoLejos','conFoto','fotoCerca','cajaCerca','tiempo','fotoCastillo','zonaCastillo','conCastillo','mapaSombra2','luz2','ruido']);
+    const pincel=programa(gl,vertice,fragmento,['vp','luz','sol','niebla','ojo','dia','marcado','mapaSombra','texel','fotoPueblo','fotoLejos','conFoto','fotoCerca','cajaCerca','tiempo','fotoCastillo','zonaCastillo','fotoOeste','zonaOeste','conCastillo','mapaSombra2','luz2','ruido']);
     // Personas y coches no usan materiales: su sombreador se queda en lo justo.
-    const actor=programa(gl,vActor,fragmento.replace('flat in vec2 material;','const vec2 material=vec2(0.);'),['vp','luz','sol','niebla','ojo','dia','marcado','mapaSombra','texel','fotoPueblo','fotoLejos','conFoto','fotoCerca','cajaCerca','tiempo','fotoCastillo','zonaCastillo','conCastillo','mapaSombra2','luz2','ruido']);
+    const actor=programa(gl,vActor,fragmento.replace('flat in vec2 material;','const vec2 material=vec2(0.);'),['vp','luz','sol','niebla','ojo','dia','marcado','mapaSombra','texel','fotoPueblo','fotoLejos','conFoto','fotoCerca','cajaCerca','tiempo','fotoCastillo','zonaCastillo','fotoOeste','zonaOeste','conCastillo','mapaSombra2','luz2','ruido']);
     const halo=programa(gl,vHalo,fHalo,['vp','alto']);
     const profundidad=programa(gl,vertice,encabezado+'void main(){}',['vp']);
     const cielo=programa(gl,vCielo,fCielo,['cielo','niebla','frente','derecha','arriba','sol','aspecto','dia','tiempo']);
@@ -866,7 +873,7 @@
     }
     // Casas y árboles, también por parcelas: de cerca no se dibuja el pueblo entero.
     const sueltos=(v,lado)=>parcelas(v,Uint32Array.from({length:v.length/anchoVertice},(_,i)=>i),lado);
-    const terreno=mallaTerreno(modelo.relieve,CERRO?.ZONA);
+    const terreno=mallaTerreno(modelo.relieve);
     // El relieve va por parcelas y solo se dibujan las que caen dentro de la vista.
     function parcelas(v,indices,lado=420) {
       const grupos=new Map();
@@ -899,9 +906,9 @@
     let peña=null, matas=null;
     if(CERRO) {
       const t=CERRO.terreno(modelo.suelo,FINURA.paso,escena.ocupado), m=constructorMalla();
-      CERRO.matorral(m,t.roca,FINURA,escena.ocupado);peña=parcelas(t.v,t.i,26);matas=subir(m.datos());
+      CERRO.matorral(m,t.roca,FINURA,escena.ocupado);peña=parcelas(t.v,t.i,26);matas=sueltos(m.datos(),50);
     }
-    const plano=parcelas(terreno.v,terreno.i), edificios=sueltos(escena.edificios,90), urbano=subir(escena.urbano), vial=subir(escena.vial);
+    const plano=parcelas(terreno.v,terreno.i), edificios=sueltos(escena.edificios,90), urbano=sueltos(escena.urbano,45), vial=subir(escena.vial);
     let arboles=null, conFoto=false, texCerca=null, cajaCerca=[0,0,0];
     const vacio=gl.createVertexArray();
     // Cada pieza se sube una vez; por fotograma solo viajan los sitios.
@@ -960,7 +967,7 @@
       const dia=mix(a[3],b[3],t), tramo=saturar((hora-6)/14), az=-2.2+3.45*tramo**1.63;
       const sol=dia<.18?unit([-.31,.57,.76]):unit([Math.sin(az),.15+.93*Math.sin(tramo*Math.PI),Math.cos(az)]);
       const foco=[-30,0,-200], luz=producto(orto(510,570,15,1700),vista(add(foco,mul(sol,810)),foco));
-      const centro2=[2,0,6], luz2=producto(orto(78,78,40,620),vista(add(centro2,mul(sol,320)),centro2));
+      const centro2=[-16,-6,-46], luz2=producto(orto(118,118,40,620),vista(add(centro2,mul(sol,320)),centro2));
       if(dia>.15) {
         gl.bindFramebuffer(gl.FRAMEBUFFER,bufferSombra);
         gl.viewport(0,0,resolucion,resolucion);
@@ -1000,12 +1007,12 @@
       gl.uniform1i(u.mapaSombra,0);gl.uniform2f(u.texel,1/resolucion,1/resolucion);
       gl.uniform1i(u.fotoPueblo,1);gl.uniform1i(u.fotoLejos,2);gl.uniform1f(u.conFoto,conFoto?1:0);
       gl.uniform1i(u.mapaSombra2,5);gl.uniform1i(u.ruido,6);gl.uniformMatrix4fv(u.luz2,false,hilo.luz2);gl.uniform1i(u.fotoCastillo,4);
-      gl.uniform1f(u.conCastillo,conCastillo?1:0);if(CERRO) gl.uniform4fv(u.zonaCastillo,CERRO.ZONA);
+      gl.uniform1f(u.conCastillo,conCastillo?1:0);if(CERRO) {gl.uniform4fv(u.zonaCastillo,CERRO.CASTILLO);gl.uniform4fv(u.zonaOeste,CERRO.OESTE);gl.uniform1i(u.fotoOeste,7);}
       gl.uniform1i(u.fotoCerca,3);gl.uniform3fv(u.cajaCerca,cajaCerca);
       };
       preparar(pincel);
       // Primero lo de delante: así no se calcula el suelo que queda tapado.
-      edificios(camara.vp); urbano(); if(arboles) arboles(camara.vp); if(matas&&Math.hypot(camara.ojo[0],camara.ojo[1],camara.ojo[2])<480) matas(); if(!conFoto) vial(); if(peña) peña(camara.vp); plano(camara.vp);
+      edificios(camara.vp); urbano(camara.vp); if(arboles) arboles(camara.vp); if(matas&&Math.hypot(camara.ojo[0],camara.ojo[1],camara.ojo[2])<480) matas(camara.vp); if(!conFoto) vial(); if(peña) peña(camara.vp); plano(camara.vp);
       if(!vida) return;
       preparar(actor);
       for(const {tipo,vao,sitios,n} of elenco) {
@@ -1034,12 +1041,14 @@
       });
       gl.activeTexture(gl.TEXTURE0); conFoto=true;
     };
-    pintar.castillo=lienzo=>{
-      gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    pintar.castillo=lienzos=>{
+      for(const [i,lienzo] of lienzos.entries()) {
+      gl.activeTexture(i?gl.TEXTURE7:gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,gl.RGB,gl.UNSIGNED_BYTE,lienzo);gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
       for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
       const ani=gl.getExtension('EXT_texture_filter_anisotropic');if(ani) gl.texParameterf(gl.TEXTURE_2D,ani.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(FINURA.alta?16:8,gl.getParameter(ani.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      }
       gl.activeTexture(gl.TEXTURE0);conCastillo=true;anterior=undefined;
     };
     // Recorte nítido alrededor del negocio abierto: se guarda solo el último.
@@ -1095,7 +1104,7 @@ const sectores={
     for(const negocio of global.LUGARES_PUBLICOS||[]) {
       const u=G.utm(negocio.lat,negocio.lng), p=[u[0]-datos.centro[0],u[1]-datos.centro[1]];
       const edificio=modelo.asociar(p,4).parte;
-      monumentos.push({negocio,p,edificio,monumento:true,publico:true,ancla:world(p,edificio?.cima??modelo.suelo(...p)+4.5)});
+      monumentos.push({negocio,p,edificio,monumento:true,publico:negocio.sector!=='Monumento',ancla:world(p,edificio?.cima??modelo.suelo(...p)+4.5)});
     }
     const dibujo=n=>'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+n.icono+'</svg>';
     let mostrarMonumentos=true, elegido=null, regreso=null, pintar=null, escena, gl;
@@ -1227,7 +1236,7 @@ const sectores={
       $('cerrar').focus({preventScroll:true});
       if(disponible && p.p && !p.remoto) {
         const [x,y,z]=p.ancla;
-        const d=p.publico?n.distancia:p.edificio?Math.max(58,Math.min(120,(p.edificio.cima-p.edificio.base)*4.2)):95;
+        const d=p.monumento&&n.distancia?n.distancia:p.edificio?Math.max(58,Math.min(120,(p.edificio.cima-p.edificio.base)*4.2)):95;
         const lejos=movil.matches?1.55:1.12;
         const inclinacion=p.edificio?.especial?.modelo==='torre' ? .36 : .71;
         // En las afueras se carga un recorte nítido; sin él, se mira desde más lejos.
@@ -1237,7 +1246,7 @@ const sectores={
         else if(p.edificio?.especial?.vista) {
           const v=p.edificio.especial.vista;
           volar({x,n:-z,d:v.d*lejos,a:v.a,b:v.b,y:y-6},1200);
-        } else volar({x,n:-z,d:d*lejos,a:p.monumento?-.62:estado.a,b:inclinacion,y},1050);
+        } else volar({x,n:-z,d:d*lejos,a:n.giro??(p.monumento?-.62:estado.a),b:n.inclinacion??inclinacion,y},1050);
       } else if(disponible) volar(general(),900);
       else solicitar();
     }
@@ -1638,9 +1647,9 @@ const dedos=new Map();
       try {
         const reducir=movil.matches?{resizeWidth:1200,resizeHeight:2000,resizeQuality:'high'}:undefined;
         const leer=async(ruta,o)=>{const q=await fetch(ruta);if(!q.ok) throw Error(ruta+' '+q.status);return createImageBitmap(await q.blob(),...(o?[o]:[]));};
-        const cerro=CERRO?leer(FINURA.alta?'texturas/castillo-foto.jpg':'texturas/castillo.jpg').catch(e=>(console.warn('Sin foto del castillo:',e),null)):null;
+        const cerro=CERRO?Promise.all(['castillo','oeste'].map(f=>leer('texturas/'+f+(FINURA.alta?'-foto.jpg':'.jpg')))).catch(e=>(console.warn('Sin foto del castillo:',e),null)):null;
         fotos=await Promise.all([leer('texturas/pueblo.jpg',reducir),leer('texturas/alrededores.jpg')]);
-        const f=await cerro;if(f) patio=FINURA.alta?CERRO.lienzo(f,CERRO.ZONA,FINURA.escala):f; // castillo.jpg ya lleva pintadas las losas
+        const f=await cerro;if(f) patio=FINURA.alta?[CERRO.lienzo(f[0],CERRO.CASTILLO,FINURA.escala),CERRO.lienzoOeste(f[1],[-130,-60,10,240],16)]:f; // castillo.jpg ya lleva pintadas las losas
         verde=arboleda(fotos[0]);
         if(disponible) vestir();
       } catch(error) {asentado=performance.now()+2500;console.warn('Sin foto aérea, se usan los colores dibujados:',error);}

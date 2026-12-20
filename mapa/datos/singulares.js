@@ -54,14 +54,36 @@
       // Explanada de aparcar frente a La Muralla: el Catastro la da construida, pero no hay ningún edificio (comprobado el 20-12-2026).
       '5642401XG2854B': { nombre:'Aparcamiento frente a La Muralla', omitirMayorDe:1, notas:'Descampado.' },
       '5639708XG2853H': { omitirMayorDe:1, notas:'Solar.' }, '5639709XG2853H': { omitirMayorDe:1, notas:'Solar.' },
-      '5639503XG2853H': { color:'#f1ede4', tejado:'dos aguas', fachadas:[
+      // Casas de poniente: cuerpos y tejados dibujados a mano sobre la ortofoto. Colores aproximados.
+      '5639701XG2853H': { color:'#ebe5da', tejado:'una agua', teja:'#d3c8b6' }, '5639703XG2853H': { color:'#dcc5ae', tejado:'una agua', teja:'#c7a07c' },
+      '5639702XG2853H': { color:'#e9ded2', tejado:'una agua', teja:'#cf9468', partes:[{en:[-31.75,82.95],color:'#ddc3b4',tejado:'dos aguas',teja:'#d7bfa4'}] },
+      '5639704XG2853H': { color:'#d9c6ad', tejado:'una agua', teja:'#b39372' }, '5639705XG2853H': { color:'#cdb596', tejado:'una agua', teja:'#b08f6b' },
+      '5639706XG2853H': { color:'#c9b08f', teja:'#ad8d68' }, '5639707XG2853H': { color:'#c9b08f', teja:'#ad8d68' },
+      '5639601XG2853H': { color:'#d8c2a8', tejado:'una agua', teja:'#b8926d' }, '5639602XG2853H': { color:'#d3b6a0', tejado:'una agua', teja:'#b98a66' },
+      '5639603XG2853H': { color:'#dcc9b4', tejado:'una agua', teja:'#c49a76' }, '5639604XG2853H': { color:'#d9bcab', tejado:'una agua', teja:'#c47f5d' },
+      '5639605XG2853H': { color:'#e6dccd', tejado:'una agua', teja:'#c18762' }, '5639801XG2853H': { color:'#ccb19c', tejado:'cuatro aguas', teja:'#b48c68' },
+      '5639802XG2853H': { color:'#cdab95', tejado:'una agua', teja:'#c08a66' }, '5639803XG2853H': { color:'#a6bccb', tejado:'una agua', teja:'#c67a5c' },
+      '5639804XG2853H': { color:'#d3b878', tejado:'una agua', teja:'#c07a55' }, '5639805XG2853H': { color:'#dac6b6', tejado:'una agua', teja:'#b58f6c' },
+      '5739307XG2853H': { color:'#d8c3ac', tejado:'dos aguas', teja:'#b08a66' }, '5739308XG2853H': { color:'#cfb29c', tejado:'una agua', teja:'#c98c62' },
+      '5739309XG2853H': { color:'#d5bda2', tejado:'dos aguas', teja:'#b79470' }, '5739310XG2853H': { color:'#e2d6c6', tejado:'una agua', teja:'#b79470' },
+      '5739311XG2853H': { color:'#dccab2', teja:'#b9966f' }, '5739312XG2853H': { color:'#e6ddcf', tejado:'dos aguas', teja:'#c98f70' },
+      '5639503XG2853H': { color:'#e9ddc9', teja:'#c2a079', tejado:'dos aguas', fachadas:[
           { a:[-38,17.8], b:[-35.2,6], piezas:[{t:'ventana',m:2.2,h:1.2,w:1.2,alto:1,hojas:3},{t:'ventana',m:5.2,h:1.2,w:.9,alto:1.1},{t:'ventana',m:7.4,h:1.2,w:.6,alto:.8,hojas:1},{t:'ventana',m:9.6,h:1.2,w:.8,alto:1.1}]}],
         notas:'Casa baja blanca al borde de la peña.' },
-      '5639502XG2853H': { color:'#f0ebe0', notas:'Blanca, con terraza roja.' },
-      '5639710XG2853H': { color:'#dc9b80', fachadas:[
+      '5639502XG2853H': { color:'#dcc3a2', cuerpos:[
+          { planta:[[-35.7,33.5],[-34,28.6],[-23.8,31],[-26,36.4]], altura:3.1, tejado:'dos aguas', teja:'#a78a69' },
+          { planta:[[-31.6,34.8],[-26,36.4],[-29,43.8],[-33.4,42.3]], altura:3.3, tejado:'dos aguas', teja:'#a78a69' },
+          { planta:[[-35.7,33.5],[-31.6,34.8],[-33.4,42.3],[-39.2,40.4],[-37.6,37.2]], altura:2.9, tejado:'azotea', teja:'#cb6f4b' }], fachadas:[
+          { a:[-34,28.6], b:[-23.8,31], piezas:[{t:'ventana',m:1,h:1,w:1.5,alto:1.1},{t:'caja',m:4.2,h:2.3,w:1.9,alto:.12,fondo:1.5,color:'#8a5a3a'},{t:'puerta',m:4.5,w:1.2,alto:2.1,color:'#b5602f'},{t:'caja',m:4.2,h:0,w:.12,alto:2.3,desde:1.38,fondo:1.5,color:'#8a5a3a'},{t:'caja',m:5.98,h:0,w:.12,alto:2.3,desde:1.38,fondo:1.5,color:'#8a5a3a'},{t:'ventana',m:7.4,h:1,w:1.5,alto:1.1}]}],
+        notas:'Casa de teja vieja con patio y seto, y terraza roja detrás.' },
+      '5639710XG2853H': { color:'#d3dfe9', cuerpos:[
+          { planta:[[-31.1,54.9],[-23.9,38.5],[-21.7,40.4],[-28.4,56.3]], altura:2.7, color:'#c08a55', teja:'#c79a6c', tejado:'azotea' },
+          { planta:[[-28.4,56.3],[-21.7,40.4],[-17.2,42.8],[-23.7,58.5]], altura:4.6, color:'#d3dfe9', teja:'#d48c50', tejado:'una agua', agua:{alero:[[-28.4,56.3],[-21.7,40.4]],pendiente:.40} },
+          { planta:[[-17.2,42.8],[-15.7,47.2],[-21.9,56.3],[-23.7,58.5]], altura:3.4, color:'#e6ebee', teja:'#e2ddd4' }], fachadas:[
           { a:[-31.1,54.9], b:[-23.9,38.5], piezas:[1,5.4,9.8,14].flatMap((m,i)=>i%2?[{t:'puerta',m,w:2.6,alto:2.2,color:'#5a3426'}]:[{t:'ventana',m,h:.7,w:1.1,alto:1.4},{t:'puerta',m:m+1.7,w:1,alto:2.1}])},
-          { a:[-28.1,51.3], b:[-22.8,43.6], cota:2.3, piezas:[{t:'ventana',m:1,h:.1,w:1.3,alto:2},{t:'ventana',m:4,h:.1,w:1.3,alto:2},{t:'ventana',m:7,h:.1,w:1.3,alto:2}]}],
-        notas:'Adosados color salmón con cocheras abajo.' },
+          { a:[-31.1,54.9], b:[-23.9,38.5], piezas:[{t:'tejadillo',m:-.1,h:3.35,w:18.1,caida:.35,fondo:.5},{t:'caja',m:0,h:3.2,w:17.9,alto:.75,fondo:.05,color:'#cf8f52'}] },
+          { a:[-28.4,56.3], b:[-21.7,40.4], cota:1.1, piezas:[{t:'muro',m:0,h:0,w:17.2,alto:2.5,color:'#cfae6c'},...[0,4.3,8.6,12.9,17.05].map(m=>({t:'caja',m,h:0,w:.16,alto:2,fondo:2.2,color:'#d6b673'})),...[.9,5.2,9.5,13.8].flatMap(m=>[{t:'puerta',m,w:1.5,alto:2,color:'#6b4327'},{t:'ventana',m:m+1.9,h:.8,w:.9,alto:1.1}])]}],
+        notas:'Adosados de teja naranja, con terrazas ocres y medianera azul claro.' },
       '5644718XG2854D': { color:'#f3f1ec', partes:[{en:[-36.45,508.35],altura:4.2}], fachadas:[
           { a:[-32.7,507.1], b:[-33.1,511.1], piezas:[{t:'ventana',m:.8,h:2.2,w:2.4,alto:1.3,hojas:3},{t:'reja',m:.8,h:2.25,w:2.4,fondo:.06}]},
           { a:[-33.7,505.7], b:[-32.7,507.1], piezas:[] }],
@@ -91,7 +113,7 @@
       grupos:[[34.8,-14.2,4],[12,26,3],[0,-14,2]],
       conCoches:['Avenida José Antonio','Calle Cruz','Avenida Europa','Avenida de Sierra Espuña'],
       conFarolas:['Avenida José Antonio','Calle Cruz','Calle Colón','Calle Marqués de Aledo','Calle Covadonga','Calle Emilio Rubio','Calle San Ramón'],
-      aparcados:[[47.3,19.6,1.75,'#5d6a76'],[47.2,16.8,1.68,'#e9e9e6'],[47.2,14.4,1.62,'#a82b25'],[47.1,12.1,1.6,'#a82b25'],[51,-.2,1.05,'#e9e9e6'],[52.2,-2.2,1.2,'#e9e9e6'],[56.2,30.5,0,'#27292d'],[56.4,35.6,0,'#27292d'],[56.1,21,3.1,'#e9e9e6'],[-14.4,20.6,.8,'#e9e9e6'],[-19.4,17.2,.95,'#dfe3e6']]
+      aparcados:[[46.4,17.7,1.78,'#5d6a76'],[46.3,14.9,1.7,'#e9e9e6'],[46.4,12.4,1.62,'#a82b25'],[46.3,10.1,1.57,'#7d3a30'],[-45,69.3,.1,'#4a6d86'],[-43.2,98.4,0,'#39475a'],[-26.2,17.9,1.5,'#27292d'],[-25.4,15.7,1.25,'#e9e9e6'],[51,-.2,1.05,'#e9e9e6'],[52.2,-2.2,1.2,'#e9e9e6'],[55.4,30.4,0,'#27292d'],[55.5,35.5,0,'#27292d'],[55.9,19.6,3.1,'#e9e9e6'],[-14.4,20.6,.8,'#e9e9e6'],[-19.4,17.2,.95,'#dfe3e6']]
     },
     entorno: {
       plataformas:[
@@ -104,7 +126,7 @@
       barandillas:[
         {linea:[[-14.4,2.4],[-13.9,9.9],[-12.2,13.7],[-3.9,14.8]],sobre:.8},
         {linea:[[59.1,26],[59.5,9],[58.2,2.8],[56.6,-2.7],[56.2,-11.7],[52.2,-14.6],[50.5,-8.8]],sobre:.05}],
-      farolas:[[-15.2,-23.6],[-22.6,-12.4],[2.4,-25],[38.4,-23.4],[38.6,-12],[45.6,-5.2],[24,4.5],[49.5,6.5],[58.3,12.5],[54.2,-2.6],[-7.5,-2],[1.5,9.5],[13.3,9.6],[8.4,24],[9.2,50]],
+      farolas:[[-15.2,-23.6],[-22.6,-12.4],[2.4,-25],[-52,74],[-56.4,89],[-60,102.5],[-67.3,126.4],[-71.3,141],[-73.4,157],[-74.5,174],[-46.6,68],[-46.6,88],[-45.8,107],[38.4,-23.4],[38.6,-12],[45.6,-5.2],[24,4.5],[49.5,6.5],[58.3,12.5],[54.2,-2.6],[-7.5,-2],[1.5,9.5],[13.3,9.6],[8.4,24],[9.2,50]],
       arboles:[
         {tipo:'cipres',en:[-10.9,10.8]},{tipo:'cipres',en:[-10.1,8.4]},{tipo:'cipres',en:[-9.4,6.2]},
         {en:[38.6,7.5],radio:2.8,alto:5.5,color:'#4d6236'}],

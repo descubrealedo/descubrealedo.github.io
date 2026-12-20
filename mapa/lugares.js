@@ -5,6 +5,12 @@
 window.ALEDO_CERCANAS_WEB = [{ ruta: "texturas/cerca/pabellon-polideportivo.jpg", x: -94, n: 1029, lado: 520 }];
 window.LUGARES_PUBLICOS = [
   {
+    // Cruz de la calle de la Cruz. Situada con OpenStreetMap y la ortofoto del PNOA.
+    nombre: "Cruz de las Cuestas", sector: "Monumento", lat: 37.792581, lng: -1.574131, distancia: 38, giro: -1.95, inclinacion: .42,
+    descripcion: "Está en la bajada de la calle de la Cruz, donde empiezan las Cuestas: el camino empinado por el que se entraba a la villa amurallada.",
+    icono: '<path d="M12 2v15M7 7h10M8 21h8M9.5 17h5"/>'
+  },
+  {
     nombre: "CEIP San Cristóbal", sector: "Colegio", lat: 37.796934, lng: -1.575766, distancia: 130,
     descripcion: "El colegio público del pueblo.",
     icono: '<path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6"/>'
