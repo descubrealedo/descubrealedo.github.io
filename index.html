@@ -589,7 +589,7 @@ body.det-open { overflow: hidden; }
 .hx-track:not(.is-flat) .hx__tile:nth-child(2) { translate: 0 calc((1 - var(--landing, 1)) * 40px); }
 .hx-track:not(.is-flat) .hx__tile:nth-child(3) { translate: 0 calc((1 - var(--landing, 1)) * 54px); }
 .hx-track:not(.is-flat) .hx__tile:nth-child(4) { translate: 0 calc((1 - var(--landing, 1)) * 68px); }
-.hx-track { position: relative; height: 260svh; }
+.hx-track { position: relative; height: 320svh; }
 .hx-stage { position: sticky; top: 0; height: 100svh; }
 .hx-stage > .hx { height: 100%; min-height: 0; }
 .hx-track.is-flat { height: auto; }
@@ -611,6 +611,7 @@ body.det-open { overflow: hidden; }
 /* Con el vuelo: sin foto; el menú va sobre la última imagen, oscurecida.
    Sin 3D: la foto de la portada de fondo. */
 .hx.is-3d ~ .hx__end { background: transparent; }
+.hx.is-3d ~ .hx__end::after { background: linear-gradient(180deg, rgba(20,26,6,0) 18%, rgba(20,26,6,.5) 52%, rgba(20,26,6,.86)); }
 .hx.is-3d ~ .hx__end img { display: none; }
 .hx__menu { padding-block: clamp(48px, 9vh, 112px) clamp(32px, 8vh, 88px); }
 .hx__menu h2 { margin: 0; color: inherit; font: 400 clamp(40px, 6vw, 84px)/1 var(--font-display); letter-spacing: -0.03em; }
@@ -638,7 +639,7 @@ body.det-open { overflow: hidden; }
 .hx__credit a { color: inherit; }
 .hx.is-3d .hx__credit { display: block; }
 @media (max-width: 767px) {
-  .hx-track { height: 210svh; }
+  .hx-track { height: 280svh; }
   .hx__hint { bottom: 30px; }
   .hx__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -2055,7 +2056,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   if (ev.length) { var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ev); document.head.appendChild(s); }
 })();
 </script>
-<script src="assets/vuelo.js?v=2"></script>
+<script src="assets/vuelo.js?v=3"></script>
 <script type="module" src="assets/system.js?v=6"></script>
 <script type="module" src="assets/motion/motion.js?v=6"></script>
 </body>
