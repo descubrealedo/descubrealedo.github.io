@@ -589,7 +589,7 @@ body.det-open { overflow: hidden; }
 .hx-track:not(.is-flat) .hx__tile:nth-child(2) { translate: 0 calc((1 - var(--landing, 1)) * 40px); }
 .hx-track:not(.is-flat) .hx__tile:nth-child(3) { translate: 0 calc((1 - var(--landing, 1)) * 54px); }
 .hx-track:not(.is-flat) .hx__tile:nth-child(4) { translate: 0 calc((1 - var(--landing, 1)) * 68px); }
-.hx-track { position: relative; height: 320svh; }
+.hx-track { position: relative; height: 290svh; }
 .hx-stage { position: sticky; top: 0; height: 100svh; }
 .hx-stage > .hx { height: 100%; min-height: 0; }
 .hx-track.is-flat { height: auto; }
@@ -637,9 +637,21 @@ body.det-open { overflow: hidden; }
 @keyframes hint { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { opacity: 0; } }
 .hx__credit { position: absolute; right: 10px; bottom: 6px; z-index: 2; margin: 0; padding: 3px 7px; border-radius: 4px; background: rgba(20,26,6,.6); font: 400 11px/1.3 var(--font-text); color: #fff; display: none; }
 .hx__credit a { color: inherit; }
+/* Sitios que se señalan durante el vuelo */
+.hx__datos ul { margin: 0; padding: 0; list-style: none; }
+.hx__datos { position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; list-style: none; pointer-events: none; display: none; }
+.hx.is-3d .hx__datos { display: block; }
+.hx__datos li { position: absolute; left: max(24px, calc((100% - 1120px) / 2)); bottom: 11vh; width: 340px; padding: 20px 24px 22px; visibility: hidden;
+  border-radius: 18px; background: rgba(20,26,6,.82); color: #fff; }
+.hx__datos strong { display: block; font: 500 clamp(21px, 1.9vw, 27px)/1.15 var(--font-display); }
+.hx__datos span { display: block; margin-top: 8px; font: 400 16px/1.45 var(--font-text); }
+.hx__datos svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; fill: none; stroke: #fff; stroke-width: 2; }
+.hx__datos svg circle:last-child { fill: #f3c9a8; stroke: none; }
 .hx.is-3d .hx__credit { display: block; }
 @media (max-width: 767px) {
-  .hx-track { height: 280svh; }
+  .hx-track { height: 255svh; }
+  .hx__datos li { left: 16px; right: 16px; bottom: 44px; width: auto; padding: 14px 18px 16px; }
+  .hx__datos li:nth-child(-n+3) { top: 84px; bottom: auto; }
   .hx__hint { bottom: 30px; }
   .hx__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -914,6 +926,16 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
           </div>
         </div>
         <span class="hx__hint" aria-hidden="true"><i></i>Baja y acércate a Aledo</span>
+        <div class="hx__datos">
+          <svg aria-hidden="true"><path/><circle r="9"/><circle r="4.5"/></svg>
+          <ul>
+            <li data-punto="cerro"><strong>Un cerro a 615 metros</strong><span>Barrancos a los lados y el valle del Guadalentín a los pies. Por eso Aledo está aquí arriba.</span></li>
+            <li data-punto="casco"><strong>El casco antiguo</strong><span>Conjunto Histórico desde 1988. Se recorre andando.</span></li>
+            <li data-punto="picota"><strong>La Picota</strong><span>Aquí se exponía a los condenados. Es la única que se conserva en la Región de Murcia.</span></li>
+            <li data-punto="iglesia"><strong>Santa María la Real</strong><span>Donde antes hubo una mezquita. Dentro está la Virgen de la Aurora, de Salzillo.</span></li>
+            <li data-punto="torre"><strong>Torre del Homenaje</strong><span>De finales del siglo XIII. Desde su mirador, en días claros, se ve el mar.</span></li>
+          </ul>
+        </div>
         <p class="hx__credit">Catastro · <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">IGN (PNOA)</a>, CC BY 4.0 · © OpenStreetMap</p>
       </section>
       <section class="hx__end" id="hx-end" aria-labelledby="hx-end-h">
@@ -921,7 +943,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
         <p class="credito" data-credito="fotos/pueblo-panoramica.jpg"></p>
         <div class="wrap hx__menu">
           <h2 id="hx-end-h">Aledo</h2>
-          <p>615 metros sobre el valle. ¿Por dónde empiezas?</p>
+          <p>A 615 metros de altitud. ¿Por dónde empiezas?</p>
           <div class="hx__tiles">
             <a class="hx__tile" href="historia.html">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2Z"/><path d="M12 6v14"/></svg>
@@ -950,7 +972,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   </div>
 
   <div class="cinta" aria-hidden="true">
-    <div class="cinta__rail"><div class="cinta__grupo"><span>Torre del Homenaje</span><i aria-hidden="true">✦</i><em>615 metros sobre el valle</em><i aria-hidden="true">✦</i><span>Orden de Santiago</span><i aria-hidden="true">✦</i><em>Sierra Espuña</em><i aria-hidden="true">✦</i><span>La Picota</span><i aria-hidden="true">✦</i><em>Conjunto Histórico</em><i aria-hidden="true">✦</i><span>Santa María la Real</span><i aria-hidden="true">✦</i><em>Estrecho de la Arboleja</em><i aria-hidden="true">✦</i><span>La muralla</span><i aria-hidden="true">✦</i><em>Valle del Guadalentín</em><i aria-hidden="true">✦</i></div><div class="cinta__grupo"><span>Torre del Homenaje</span><i aria-hidden="true">✦</i><em>615 metros sobre el valle</em><i aria-hidden="true">✦</i><span>Orden de Santiago</span><i aria-hidden="true">✦</i><em>Sierra Espuña</em><i aria-hidden="true">✦</i><span>La Picota</span><i aria-hidden="true">✦</i><em>Conjunto Histórico</em><i aria-hidden="true">✦</i><span>Santa María la Real</span><i aria-hidden="true">✦</i><em>Estrecho de la Arboleja</em><i aria-hidden="true">✦</i><span>La muralla</span><i aria-hidden="true">✦</i><em>Valle del Guadalentín</em><i aria-hidden="true">✦</i></div></div>
+    <div class="cinta__rail"><div class="cinta__grupo"><span>Torre del Homenaje</span><i aria-hidden="true">✦</i><em>615 metros de altitud</em><i aria-hidden="true">✦</i><span>Orden de Santiago</span><i aria-hidden="true">✦</i><em>Sierra Espuña</em><i aria-hidden="true">✦</i><span>La Picota</span><i aria-hidden="true">✦</i><em>Conjunto Histórico</em><i aria-hidden="true">✦</i><span>Santa María la Real</span><i aria-hidden="true">✦</i><em>Estrecho de la Arboleja</em><i aria-hidden="true">✦</i><span>La muralla</span><i aria-hidden="true">✦</i><em>Valle del Guadalentín</em><i aria-hidden="true">✦</i></div><div class="cinta__grupo"><span>Torre del Homenaje</span><i aria-hidden="true">✦</i><em>615 metros de altitud</em><i aria-hidden="true">✦</i><span>Orden de Santiago</span><i aria-hidden="true">✦</i><em>Sierra Espuña</em><i aria-hidden="true">✦</i><span>La Picota</span><i aria-hidden="true">✦</i><em>Conjunto Histórico</em><i aria-hidden="true">✦</i><span>Santa María la Real</span><i aria-hidden="true">✦</i><em>Estrecho de la Arboleja</em><i aria-hidden="true">✦</i><span>La muralla</span><i aria-hidden="true">✦</i><em>Valle del Guadalentín</em><i aria-hidden="true">✦</i></div></div>
   </div>
 
   <section class="franja-mapa" aria-labelledby="franja-mapa-h">
@@ -2056,7 +2078,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   if (ev.length) { var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ev); document.head.appendChild(s); }
 })();
 </script>
-<script src="assets/vuelo.js?v=3"></script>
+<script src="assets/vuelo.js?v=4"></script>
 <script type="module" src="assets/system.js?v=6"></script>
 <script type="module" src="assets/motion/motion.js?v=6"></script>
 </body>
