@@ -51,6 +51,8 @@
           { a:[12,45], b:[32.9,43.6], alto:5.8, color:'#eceae4', piezas:[1,4.6,8.2,11.8,15.4,18.4].flatMap(m=>[{t:'ventana',m,h:3.6,w:1.5,alto:1.5,color:'#8d9499'},{t:'ventana',m:m-.2,h:.5,w:1.9,alto:2,color:'#8d9499'}])}],
         notas:'Arrabal Taberna y su edificio: blanco, carpintería gris y teja anaranjada. La planta baja está tapada en las fotos.' },
       // El solar con tapia junto al Ayuntamiento figura edificado en el Catastro; en el vídeo está vacío.
+      // Explanada de aparcar frente a La Muralla: el Catastro la da construida, pero no hay ningún edificio (comprobado el 20-12-2026).
+      '5642401XG2854B': { nombre:'Aparcamiento frente a La Muralla', omitirMayorDe:1, notas:'Descampado.' },
       '5639708XG2853H': { omitirMayorDe:1, notas:'Solar.' }, '5639709XG2853H': { omitirMayorDe:1, notas:'Solar.' },
       '5639503XG2853H': { color:'#f1ede4', tejado:'dos aguas', fachadas:[
           { a:[-38,17.8], b:[-35.2,6], piezas:[{t:'ventana',m:2.2,h:1.2,w:1.2,alto:1,hojas:3},{t:'ventana',m:5.2,h:1.2,w:.9,alto:1.1},{t:'ventana',m:7.4,h:1.2,w:.6,alto:.8,hojas:1},{t:'ventana',m:9.6,h:1.2,w:.8,alto:1.1}]}],
@@ -79,9 +81,7 @@
     espacios: {
       plaza: {
         nombre:'Plaza del Castillo', osm:1314342043, color:'#bb8468', plantas:0,
-        patio:[[-13,-11],[-8,-12],[-2,2],[6,9],[3,15],[-10,19],[-17,17],[-17,8]],
-        pretil:[[[-17,17],[-17,8]],[[-17,8],[-13,-11]]],
-        notas:'Pavimento y pretil dibujados a mano entre el camino de OSM y la Picota. Límite aproximado.'
+        notas:'Explanada, muro, barandilla y pinos en castillo.js, medidos sobre la ortofoto.'
       },
       picota: { nombre:'La Picota', osm:4401884173, color:'#c08d68', plantas:0, notas:'Cilindro grueso de ladrillo y piedra con remate más estrecho, según la foto.' }
     },
@@ -105,12 +105,12 @@
         {linea:[[-14.4,2.4],[-13.9,9.9],[-12.2,13.7],[-3.9,14.8]],sobre:.8},
         {linea:[[45.6,2.6],[45.9,-5.8]]},{linea:[[46,-8.6],[46.2,-15.6],[43.2,-24.4],[40.8,-21],[32.2,-20.2],[18.2,-22.8]]},{linea:[[26.3,-11.4],[26.3,3]]},
         {linea:[[59.1,26],[60.1,12],[57.3,-7.1],[49.2,-11]],sobre:.05}],
-      farolas:[[27.2,-12.6],[44.8,-2],[44.6,-14],[24,4.5],[49.5,6.5],[58.6,12.5],[56.6,-5.5],[-7.5,-2],[1.5,9.5],[13.3,9.6],[8.4,24],[9.2,50]],
+      farolas:[[-15.2,-23.6],[-22.6,-12.4],[2.4,-25],[27.2,-12.6],[44.8,-2],[44.6,-14],[24,4.5],[49.5,6.5],[58.6,12.5],[56.6,-5.5],[-7.5,-2],[1.5,9.5],[13.3,9.6],[8.4,24],[9.2,50]],
       anillos:[{en:[36.7,-7.3],dentro:0,fuera:6,color:'#a96d60'},{en:[36.7,-7.3],dentro:6,fuera:8.1,color:'#d8b063'}],
       escaleras:[{a:[49.4,-7.2],b:[46.4,-7.2],ancho:2.4,desde:-.45,hasta:5.35,peldaños:12}],
       arboles:[
         {tipo:'cipres',en:[-10.9,10.8]},{tipo:'cipres',en:[-10.1,8.4]},{tipo:'cipres',en:[-9.4,6.2]},
-        {en:[-19.9,-6.4],radio:3.1,alto:7},{en:[-18,-17.5],radio:2.7,alto:6},{en:[38.6,7.5],radio:2.8,alto:5.5,color:'#4d6236'}],
+        {en:[38.6,7.5],radio:2.8,alto:5.5,color:'#4d6236'}],
       muros:[
         // Restos excavados en medio de la terraza.
         {linea:[[34.3,3.4],[34.6,-6.4],[39.6,-7]],cota:6.1,grosor:.4,color:'#bb9270',piedra:true},{linea:[[35.6,2.6],[37.6,-4.6]],cota:5.95,grosor:.5,color:'#bb9270',piedra:true},{linea:[[38.9,3.4],[39.4,-6.6]],cota:6,grosor:.4,color:'#bb9270',piedra:true},
@@ -119,9 +119,7 @@
         {linea:[[44.5,4.4],[43.3,15]],cota:4.1,grosor:.45,color:'#bd9c7c',piedra:true},
         // Bancal de los cipreses, delante de las tres casas.
         {linea:[[-14.4,2.4],[-13.9,9.9],[-12.2,13.7],[-3.9,14.8]],alto:.85,grosor:.4,color:'#bf9f80',piedra:true},
-        {linea:[[22.3,7.2],[25.9,-1.9]],alto:3.1,grosor:.5,color:'#c98f72',almenas:true},
-        {linea:[[6.5,4.4],[12.5,5.6],[15.2,3.6],[16.9,-2.7]],alto:1.2,grosor:1.6,color:'#3f5a30',seto:true},
-        {linea:[[12.6,2.6],[8.5,3.3],[4.6,2.9],[2.6,1.2],[2.3,-.8],[3.6,-2.8],[6.5,-3.8],[10,-3.8],[12.6,-2.9]],alto:.7,grosor:.4,color:'#bf9f80',piedra:true}],
+        {linea:[[22.3,7.2],[25.9,-1.9]],alto:3.1,grosor:.5,color:'#c98f72',almenas:true}],
       notas:'Colocados sobre la foto aérea. Alturas según el vídeo.'
     },
     monumentos: {

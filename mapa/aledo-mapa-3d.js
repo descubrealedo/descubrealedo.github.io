@@ -2,6 +2,10 @@
   'use strict';
   const G=typeof module==='object'?require('./geometria.js'):global.ALEDO_GEO;
   const colores=typeof module==='object'?require('./datos/colores.js'):global.ALEDO_COLORES||{};
+  const CERRO=typeof module==='object'?require('./castillo.js'):global.ALEDO_CASTILLO;
+  // Detalle del cerro según el aparato. ALEDO_ALTA solo se usa para sacar las imágenes del vuelo.
+  const FINURA=global.ALEDO_ALTA?{paso:.25,hojas:3.2,fino:1.75,matas:900,escala:26,sombra:6144,alta:1}:
+    global.innerWidth<=720?{paso:1.25,hojas:.4,fino:.7,matas:110,escala:10,sombra:1024,alta:0}:{paso:2.5/3,hojas:.6,fino:.8,matas:230,escala:13,sombra:2048,alta:0};
   const {clamp,mix,aristas,dentro,pares,lerp2,caja,area,distancia}=G;
   const add=(a,b)=>a.map((v,i)=>v+b[i]);
   const sub=(a,b)=>a.map((v,i)=>v-b[i]);
@@ -49,7 +53,7 @@
     return {vertice,tri,quad,datos:()=>v.subarray(0,usados)};
   }
 
-  function mallaTerreno({gruesa,detalle}) {
+  function mallaTerreno({gruesa,detalle},zona) {
     const total=gruesa.nx*gruesa.nn+detalle.nx*detalle.nn;
     const vertices=new Float32Array(total*anchoVertice);
     const indices=new Uint32Array(6*(gruesa.nx*gruesa.nn+detalle.nx*detalle.nn));
@@ -65,7 +69,7 @@
         const roca=saturar((.85-normal[1])*2.4);
         const tono=tierra.map((a,l)=>mix(mix(a,matorral[l],verde),peña[l],roca));
         vertices.set([px,h,-pn,...normal,...tono,1,0],(offset+k)*anchoVertice);
-        if(i===nx-1 || j===nn-1 || (r===gruesa && dentro(detalle.box,px+paso/2,pn+paso/2))) continue;
+        if(i===nx-1 || j===nn-1 || (r===gruesa && dentro(detalle.box,px+paso/2,pn+paso/2)) || (r===detalle && zona && dentro(zona,px+paso/2,pn+paso/2))) continue;
         const a=offset+k,b=a+1,c=a+nx,d=c+1;
         indices.set([a,b,c,c,b,d],cursor); cursor+=6;
       }
@@ -340,7 +344,7 @@
     const cuadro=(p,d)=>[[-d,-d],[d,-d],[d,d],[-d,d]].map(v=>add(p,v));
     for(const m of entorno.barandillas||[]) for(let i=1;i<m.linea.length;i++) {
       const [a,b]=[m.linea[i-1],m.linea[i]],k=Math.max(1,Math.round(distancia(a,b)/1.4)),tono=color(m.color||'#41484a'),dy=m.sobre||0;
-      for(let j=0;j<k;j++) {const u=lerp2(a,b,j/k),v=lerp2(a,b,(j+1)/k),yu=piso(...u)+dy,yv=piso(...v)+dy;prism(sueloUrbano,cuadro(u,.035),yu-.2,yu+1.05,tono,0,0);for(const h of [.2,.6,1]) barra(u,v,yu+h,yv+h,.045,tono);}
+      for(let j=0;j<k;j++) {const u=lerp2(a,b,j/k),v=lerp2(a,b,(j+1)/k),yu=piso(...u)+dy,yv=piso(...v)+dy;if(CERRO) CERRO.verja(sueloUrbano,world,u,v,yu,yv,tono);else {prism(sueloUrbano,cuadro(u,.035),yu-.2,yu+1.05,tono,0,0);for(const h of [.2,.6,1]) barra(u,v,yu+h,yv+h,.045,tono);}}
     }
     // Farolas de forja: en la plaza, en su sitio; en las calles principales, repartidas.
     const farola=(p,alto=3.9)=>{
@@ -363,7 +367,7 @@
     }
     for(const m of entorno.muros||[]) for(let i=1;i<m.linea.length;i++) {
       const [a,b]=[m.linea[i-1],m.linea[i]], l=distancia(a,b), pasos=Math.ceil(l/1.2), g=(m.grosor||.35)/2;
-      const n=mul([(b[1]-a[1])/l,(a[0]-b[0])/l],g), tono=color(m.color), mat=m.piedra?3:m.seto?5:0;
+      const n=mul([(b[1]-a[1])/l,(a[0]-b[0])/l],g), tono=color(m.color), mat=m.piedra?3.5:m.seto?5:0;
       for(let k=0;k<pasos;k++) {
         const p=lerp2(a,b,k/pasos),q=lerp2(a,b,(k+1)/pasos),s=[p,q,lerp2(p,q,.5)].map(v=>modelo.suelo(...v));
         const base=Math.min(...s)-.6, techo=m.cota!==undefined?m.cota:Math.max(...s)+m.alto;
@@ -479,6 +483,16 @@
         }
       }
     }
+    if(CERRO) CERRO.obra({malla:sueloUrbano,world,color,piso,prism},FINURA);
+    // Dónde no se deforma la peña: obra, calles y pie de las casas.
+    const obras=[...llanos,...(entorno.rebajes||[]),...(entorno.suelos||[])].map(q=>({box:caja(q.planta),p:q.planta}));
+    const viales=calles.filter(c=>c.tipo<2).flatMap(c=>c.p.slice(1).map((b,i)=>({a:c.p[i],b,r:c.tipo?1.2:2.4}))).filter(q=>CERRO&&dentro(CERRO.ZONA,...q.a,30));
+    const ocupado=(x,n)=>{
+      for(const q of obras) if(dentro(q.box,x,n)&&G.contiene(q.p,x,n)) return 0;
+      let d=1;for(const s of modelo.indice.cerca(x,n,2)) if(dentro(s.box,x,n,1.6)) d=Math.min(d,(G.proximidad(s.poly,x,n)-.3)/1.3);
+      for(const q of viales) d=Math.min(d,(distancia(G.cerca(q.a,q.b,x,n),[x,n])-q.r)/1.5);
+      return Math.max(0,d);
+    };
     const picota=lugares[singulares.espacios.picota.osm]?.p;
     if(picota) {
       const y=modelo.suelo(...picota), tono=color(singulares.espacios.picota.color);
@@ -487,7 +501,7 @@
       prism(sueloUrbano,anillo(1.05),y-.6,y+3.9,tono,3,0);
       prism(sueloUrbano,ocho(.80),y+3.9,y+4.35,mul(tono,.96),3,0);
     }
-    return {edificios:edificios.datos(),urbano:sueloUrbano.datos(),vial:vial.datos(),refIds,calles,lugares,piso,humos,campanas,farolas};
+    return {edificios:edificios.datos(),urbano:sueloUrbano.datos(),vial:vial.datos(),refIds,calles,lugares,piso,ocupado,humos,campanas,farolas};
   }
 
   function vista(ojo,centro) {
@@ -548,11 +562,29 @@
     in float nube;
     uniform sampler2D fotoPueblo, fotoLejos, fotoCerca;
     uniform vec3 cajaCerca;
-    uniform highp sampler2DShadow mapaSombra;
+    uniform sampler2D fotoCastillo;
+    uniform vec4 zonaCastillo;
+    uniform float conCastillo;
+    uniform highp sampler2DShadow mapaSombra, mapaSombra2;
+    uniform mat4 luz2;
     uniform vec2 texel;
     out vec4 rgba;
     float grano(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-    float bulto(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(grano(i),grano(i+vec2(1,0)),f.x),mix(grano(i+vec2(0,1)),grano(i+vec2(1,1)),f.x),f.y);}
+    ${FINURA.alta?'':'uniform highp sampler3D ruido;'}
+    float bulto(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);${FINURA.alta?'':'return texture(ruido,vec3((i+f+.5)/32.,.5/32.)).r;'}
+      return mix(mix(grano(i),grano(i+vec2(1,0)),f.x),mix(grano(i+vec2(0,1)),grano(i+vec2(1,1)),f.x),f.y);}
+    float azar3(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+    ${FINURA.alta?'':`float bulto3(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture(ruido,(i+f+.5)/32.).r;}`}
+    ${FINURA.alta?`float bulto3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(mix(azar3(i),azar3(i+vec3(1,0,0)),f.x),mix(azar3(i+vec3(0,1,0)),azar3(i+vec3(1,1,0)),f.x),f.y),
+        mix(mix(azar3(i+vec3(0,0,1)),azar3(i+vec3(1,0,1)),f.x),mix(azar3(i+vec3(0,1,1)),azar3(i+vec3(1,1,1)),f.x),f.y),f.z);}`:''}
+    // Inclina la luz según una altura h, sin geometría de más.
+    vec3 realce(vec3 n,float h){vec3 a=dFdx(pos),b=dFdy(pos),r1=cross(b,n),r2=cross(n,a);float k=dot(a,r1);
+      return normalize(abs(k)*n-sign(k)*(dFdx(h)*r1+dFdy(h)*r2)+n*1e-9);}
+    // Mampostería: x,y distancia a la piedra y a la junta; z, número de piedra.
+    vec3 piedras(vec2 p){vec2 i=floor(p),f=p-i;float a=9.,b=9.,s=0.;
+      for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),o=.18+.64*vec2(grano(i+g),grano(i+g+31.7));float d=length(g+o-f);if(d<a){b=a;a=d;s=grano(i+g+7.3);}else if(d<b)b=d;}
+      return vec3(a,b-a,s);}
     // Ortofoto PNOA: cajas en metros locales, iguales que las rejillas del relieve.
     vec3 aerea(vec2 p){
       vec2 a=vec2((p.x+2890.)/5480.,(3050.+p.y)/5360.), b=vec2((p.x+370.)/720.,(890.+p.y)/1200.);
@@ -564,6 +596,10 @@
       if(cajaCerca.z>0.){
         c=mix(c,cerca,smoothstep(0.,.08,min(orilla.x,orilla.y)));
       }
+      if(conCastillo>.5){
+        vec2 z=vec2(p.x-zonaCastillo.x,-p.y-zonaCastillo.y)/(zonaCastillo.zw-zonaCastillo.xy),o=min(z,1.-z);
+        if(min(o.x,o.y)>0.)c=mix(c,texture(fotoCastillo,vec2(z.x,1.-z.y)).rgb,smoothstep(0.,.03,min(o.x,o.y)));
+      }
       float l=dot(c,vec3(.3,.59,.11));
       c=mix(vec3(l),c,1.22);
       return clamp(pow(max(c,0.),vec3(.80))*vec3(1.10,1.07,.98),0.,1.);
@@ -573,7 +609,31 @@
       float m=material.x, d=length(ojo-pos);
       float detalle=1.-smoothstep(170.,720.,d);
       float f=grano(floor(pos.xz*1.7+pos.y));
-      if(m==1.){
+      if(m==1.25){ // peña del castillo: tono trae hueco, roca y terreno suelto
+        if(tono.z<.004&&n.y>.85)c=conFoto>.5?aerea(pos.xz):vec3(.62,.55,.44); // suelo de obra
+        else{
+        float ao=tono.x, roc=tono.y, lejos=smoothstep(60.,420.,d);
+        vec3 q=pos+.6*bulto3(pos*.7);
+        float g1=bulto3(q*vec3(1.1,1.5,1.1)), g2=bulto3(q*vec3(2.9,3.6,2.9)+5.), g3=bulto3(q*8.+9.), g4=bulto3(q*21.);
+        float grieta=(1.-smoothstep(0.,.07,abs(bulto3(q*vec3(.55,.95,.55)+17.)-.5)))*smoothstep(.35,.7,g2);
+        float capa=bulto3(vec3(pos.x*.10,pos.y*.95,pos.z*.10));
+        float h=.42*g1+.24*g2+.10*g3+.035*g4-.16*grieta;
+        vec3 real=vec3(.62,.55,.44);
+        if(conFoto>.5)real=aerea(pos.xz);
+        vec3 ocre=mix(vec3(.80,.66,.49),vec3(.90,.82,.69),smoothstep(.30,.72,capa*.6+g1*.4));
+        ocre=mix(ocre,vec3(.70,.50,.38),.55*smoothstep(.52,.80,bulto3(pos*.16+3.)));
+        ocre=mix(ocre,vec3(.60,.53,.45),.45*smoothstep(.55,.85,bulto3(pos*vec3(.5,.16,.5)+21.)));
+        ocre*=.90+.22*g2+.32*(g3-.5)+.24*(g4-.5);
+        ocre*=1.-.28*grieta;
+        // En los rellanos, tierra y hierba seca.
+        float rellano=smoothstep(.62,.88,n.y)*(1.-roc*.35);
+        vec3 tierra=mix(vec3(.70,.60,.45),vec3(.50,.48,.30),smoothstep(.42,.68,bulto3(pos*.55+8.)))*(.82+.36*g3);
+        vec3 suelto=mix(real,tierra,tono.z*.55);
+        float piedra=max(smoothstep(.15,.55,roc),smoothstep(.16,.42,1.-n.y));
+        c=mix(suelto,mix(ocre,tierra,rellano*.6),piedra);
+        c*=mix(1.,ao,.9);
+        n=realce(n,h*mix(.10,.72,piedra)*(1.-.6*lejos));}
+      }else if(m==1.){
         vec3 cara=normalize(cross(dFdx(pos),dFdy(pos)));
         float pendiente=smoothstep(.17,.79,1.-mix(n.y,abs(cara.y),.46));
         float estrato=sin(pos.y*.64+pos.x*.042+pos.z*.062+sin(pos.z*.09)*.8);
@@ -583,28 +643,75 @@
           vec3 real=aerea(pos.xz);
           float corte=smoothstep(.30,.62,1.-n.y);
           vec3 roca=mix(real,vec3(.76,.67,.56)*(.94+.06*estrato+.12*(f-.5)),.48);
+          float cerca=1.-smoothstep(150.,620.,d);
+          if(cerca>0.){ // de cerca, la foto estirada se cambia por piedra y tierra con grano
+            corte=mix(corte,smoothstep(.12,.40,1.-n.y),cerca);
+            float a=bulto3(pos*vec3(.9,1.3,.9)),b=bulto3(pos*3.3+4.),e=bulto3(pos*9.+2.);
+            float alza=clamp(.52/max(dot(real,vec3(.3,.59,.11)),.12),.7,2.1),sombraFoto=smoothstep(1.15,1.9,alza); // sombras ya puestas en la foto
+            vec3 monte=mix(vec3(.66,.56,.42),vec3(.50,.47,.31),smoothstep(.4,.66,bulto3(pos*.16+2.)))*(.80+.30*b);
+            real=mix(real,mix(real*alza,monte,.85*sombraFoto),.75*cerca*smoothstep(.02,.10,1.-n.y));
+            vec3 viva=mix(vec3(.78,.65,.49),vec3(.88,.79,.66),smoothstep(.3,.7,a))*(.72+.34*b+.22*e);
+            viva=mix(viva,vec3(.50,.48,.31)*(.7+.5*b),.75*smoothstep(.5,.68,bulto3(pos*.35+6.))*smoothstep(.35,.7,n.y));
+            roca=mix(roca,viva,cerca*.85);
+            float ladera=smoothstep(.02,.13,1.-n.y); // calles y plazas llanas se quedan limpias
+            real*=mix(1.,.80+.26*b+.22*e,cerca*ladera);
+            n=realce(n,(.35*a+.22*b+.06*e)*.45*cerca*ladera);
+          }
           c=mix(real,roca,corte);
         }
       }else if(m==2.){
         float ondas=sin((pos.x+pos.z*.23)*14.);
         float hilera=sin((pos.z-pos.x*.14)*9.);
-        c*=1.+detalle*(.085*ondas+.046*hilera+.14*(f-.5));
+        float tejas=1.-smoothstep(120.,300.,d);
+        if(tejas>0.&&n.y<.995){ // teja árabe: canales a favor de la pendiente e hiladas
+          vec2 baja=normalize(n.xz),de=vec2(-baja.y,baja.x);float u=dot(pos.xz,de)/.23,w=dot(pos.xz,baja)/.36;
+          float canal=abs(fract(u)-.5)*2.,solape=fract(w+.5*step(.5,fract(u*.5))),pieza=grano(vec2(floor(u),floor(w+.5*step(.5,fract(u*.5)))));
+          vec3 barro=mix(c,vec3(.74,.52,.38),.35)*(.74+.42*pieza)*(.70+.34*smoothstep(0.,.9,canal))*(.80+.20*smoothstep(0.,.22,solape));
+          barro=mix(barro,vec3(.62,.56,.46),.35*smoothstep(.5,.8,bulto(pos.xz*.6)));
+          c=mix(c*(1.+detalle*(.085*ondas+.046*hilera+.14*(f-.5))),barro,tejas);
+        }else c*=1.+detalle*(.085*ondas+.046*hilera+.14*(f-.5));
       }else if(m==1.5){ // tapial: tongadas horizontales y manchas
         float y=pos.y/.84, lado=abs(n.x)>.6?pos.z:pos.x;
         float junta=smoothstep(.0,.07,fract(y));
         c*=.90+.10*junta+.20*(bulto(vec2(lado*.55,pos.y*1.3))-.5)+.16*(bulto(vec2(lado*.16+7.,floor(y)*.9))-.5)+detalle*.05*(f-.5);
         c=mix(c,vec3(.86,.74,.64),.30*smoothstep(.55,.8,bulto(vec2(lado*.22,pos.y*.17)+3.)));
+        float cerca=1.-smoothstep(130.,380.,d);
+        if(cerca>0.){ // costra de cal en vetas, mechinales y desconchones
+          float veta=bulto(vec2(lado*.34,pos.y*3.1))*.62+bulto(vec2(lado*1.1+5.,pos.y*8.))*.38,fino=bulto3(pos*6.),capa=bulto(vec2(lado*.12+2.,floor(y)*.7));
+          vec3 t=mix(vec3(.69,.51,.41),vec3(.80,.64,.52),fino*.35+veta*.65);
+          t=mix(t,vec3(.87,.77,.66),.60*smoothstep(.50,.74,veta)*smoothstep(.25,.6,capa));
+          t=mix(t,vec3(.62,.45,.37),.45*smoothstep(.55,.78,bulto(vec2(lado*.5+9.,pos.y*1.7))));
+          t*=.86+.14*smoothstep(0.,.10,fract(y));
+          vec2 h=vec2(fract(lado/3.4+.5*mod(floor(y/3.),2.)),fract(y/3.));
+          t*=1.-.65*(1.-smoothstep(.018,.03,abs(h.x-.5)))*(1.-smoothstep(.03,.05,abs(h.y-.12)));
+          c=mix(c,t,.85*cerca);n=realce(n,(.030*fino+.018*veta)*cerca);
+        }
+      }else if(m==3.5){ // mampostería de piedra del lugar
+        vec2 t=normalize(vec2(-n.z,n.x)+1e-5);
+        vec2 u=n.y>.7?pos.xz*2.6:vec2(dot(pos.xz,t)*2.5,pos.y*3.5);
+        vec3 w=piedras(u);float junta=smoothstep(.03,.17,w.y),cerca=1.-smoothstep(110.,330.,d);
+        vec3 pieza=mix(vec3(.66,.52,.38),vec3(.83,.71,.55),w.z);pieza=mix(pieza,vec3(.60,.44,.35),.6*step(.78,fract(w.z*7.1)));
+        float g=bulto3(pos*9.);
+        c=mix(mix(tono,vec3(.70,.60,.48),.5),mix(vec3(.60,.52,.42),pieza*(.82+.34*g),junta),cerca);
+        c*=.86+.22*bulto(vec2(dot(pos.xz,t)*.35,pos.y*.5));
+        n=realce(n,(.10*junta+.05*(1.-w.x)+.02*g)*cerca);
       }else if(m==3.){
         float y=pos.y*3.35;
         float x=(abs(n.x)>.6?pos.z:pos.x)*1.75+mod(floor(y),2.)*.5;
         float junta=smoothstep(.0,.11,fract(y))*smoothstep(.0,.10,fract(x));
         c*=1.+detalle*(junta-.75)*.22;
       }
+      else if(m==5.){ // follaje
+        c*=1.05+.55*bulto3(pos*3.1);
+      }else if(m==0. && n.y<.5 && d<420.){ // enlucido: manchas, chorretones y zócalo
+        float lado=abs(n.x)>.6?pos.z:pos.x;
+        c*=1.+detalle*(.10*(bulto(vec2(lado*.5,pos.y*.22))-.5)+.07*(bulto(vec2(lado*3.1,pos.y*.5))-.5)+.05*(bulto3(pos*7.)-.5));
+      }
       if(conFoto>.5 && material.y>0. && (m==0.||m==2.) && n.y>.55){
         vec3 real=aerea(pos.xz);
         float brillo=dot(real,vec3(.3,.59,.11));
         real*=clamp(.50/max(brillo,.12),1.,1.7);
-        c=mix(c,real*(1.+(m==2.?detalle*.10*sin((pos.x+pos.z*.23)*14.):0.)),m==2.?.72:.85);
+        c=mix(c,real*(1.+(m==2.?detalle*.10*sin((pos.x+pos.z*.23)*14.):0.)),m==2.?.72-.5*(1.-smoothstep(120.,300.,d)):.85);
       }
       vec3 sp=sombra.xyz*.5+.5;
       float lambert=max(0.,dot(n,sol));
@@ -614,11 +721,24 @@
         vis=0.;
         for(int i=0;i<4;i++){vec2 off=vec2(float(i%2)-.5,float(i/2)-.5);
           vis+=texture(mapaSombra,vec3(sp.xy+off*texel,z))*.25;}
+        // Alrededor del castillo, un segundo mapa de sombra mucho más fino.
+        vec3 s2=(luz2*vec4(pos+n*.05,1.)).xyz*.5+.5;vec2 orilla=min(s2.xy,1.-s2.xy);
+        if(conCastillo>.5&&min(orilla.x,orilla.y)>.004&&s2.z<.999){
+          float v=0.,y=s2.z-(.0004+.0012*(1.-lambert));
+          float paso=1.1/float(textureSize(mapaSombra2,0).x);
+          ${FINURA.alta?'for(int i=0;i<9;i++)v+=texture(mapaSombra2,vec3(s2.xy+vec2(float(i%3)-1.,float(i/3)-1.)*paso,y))/9.;':'for(int i=0;i<4;i++)v+=texture(mapaSombra2,vec3(s2.xy+vec2(float(i%2)-.5,float(i/2)-.5)*paso,y))*.25;'}
+          vis=mix(vis,v,smoothstep(.004,.05,min(orilla.x,orilla.y)));
+        }
       }
       // Sombra de las nubes que pasan sobre el valle.
       vis*=1.-.62*nube*smoothstep(.2,.7,dia);
       vec3 noche=vec3(.33,.42,.68), calida=vec3(1.,.94,.83);
       vec3 luminancia=mix(noche,calida,dia)*(.62+.50*lambert*mix(.22,1.,vis));
+      if(conCastillo>.5){ // de cerca, sol más franco y sombra con el azul del cielo
+        float k=dia*(1.-smoothstep(160.,620.,d));
+        vec3 franca=vec3(1.04,.96,.83)*(.80*lambert*vis)+mix(vec3(.44,.41,.37),vec3(.45,.49,.55),.5+.5*n.y);
+        luminancia=mix(luminancia,franca,k);
+      }
       c*=luminancia;
       if(m>4.42 && m<5.)c=mix(vec3(.96,.62,.25)*(.55+.45*fract(m*7.3)),c,smoothstep(.02,.85,dia));
       if(marcado>0. && material.y==marcado)c=mix(c*1.14,vec3(1.,.70,.34),.27);
@@ -715,8 +835,9 @@
 
   const VIDA=typeof module==='object'?require('./vida.js'):global.ALEDO_VIDA;
   function renderizador(gl,modelo,escena) {
-    const pincel=programa(gl,vertice,fragmento,['vp','luz','sol','niebla','ojo','dia','marcado','mapaSombra','texel','fotoPueblo','fotoLejos','conFoto','fotoCerca','cajaCerca','tiempo']);
-    const actor=programa(gl,vActor,fragmento,['vp','luz','sol','niebla','ojo','dia','marcado','mapaSombra','texel','fotoPueblo','fotoLejos','conFoto','fotoCerca','cajaCerca','tiempo']);
+    const pincel=programa(gl,vertice,fragmento,['vp','luz','sol','niebla','ojo','dia','marcado','mapaSombra','texel','fotoPueblo','fotoLejos','conFoto','fotoCerca','cajaCerca','tiempo','fotoCastillo','zonaCastillo','conCastillo','mapaSombra2','luz2','ruido']);
+    // Personas y coches no usan materiales: su sombreador se queda en lo justo.
+    const actor=programa(gl,vActor,fragmento.replace('flat in vec2 material;','const vec2 material=vec2(0.);'),['vp','luz','sol','niebla','ojo','dia','marcado','mapaSombra','texel','fotoPueblo','fotoLejos','conFoto','fotoCerca','cajaCerca','tiempo','fotoCastillo','zonaCastillo','conCastillo','mapaSombra2','luz2','ruido']);
     const halo=programa(gl,vHalo,fHalo,['vp','alto']);
     const profundidad=programa(gl,vertice,encabezado+'void main(){}',['vp']);
     const cielo=programa(gl,vCielo,fCielo,['cielo','niebla','frente','derecha','arriba','sol','aspecto','dia','tiempo']);
@@ -742,7 +863,9 @@
       dibujar.enlazar=()=>gl.bindVertexArray(vao);
       return dibujar;
     }
-    const terreno=mallaTerreno(modelo.relieve);
+    // Casas y árboles, también por parcelas: de cerca no se dibuja el pueblo entero.
+    const sueltos=(v,lado)=>parcelas(v,Uint32Array.from({length:v.length/anchoVertice},(_,i)=>i),lado);
+    const terreno=mallaTerreno(modelo.relieve,CERRO?.ZONA);
     // El relieve va por parcelas y solo se dibujan las que caen dentro de la vista.
     function parcelas(v,indices,lado=420) {
       const grupos=new Map();
@@ -772,7 +895,12 @@
         if(largo) gl.drawElements(gl.TRIANGLES,largo,gl.UNSIGNED_INT,desde*4);
       };
     }
-    const plano=parcelas(terreno.v,terreno.i), edificios=subir(escena.edificios), urbano=subir(escena.urbano), vial=subir(escena.vial);
+    let peña=null, matas=null;
+    if(CERRO) {
+      const t=CERRO.terreno(modelo.suelo,FINURA.paso,escena.ocupado), m=constructorMalla();
+      CERRO.matorral(m,t.roca,FINURA,escena.ocupado);peña=parcelas(t.v,t.i,26);matas=subir(m.datos());
+    }
+    const plano=parcelas(terreno.v,terreno.i), edificios=sueltos(escena.edificios,90), urbano=subir(escena.urbano), vial=subir(escena.vial);
     let arboles=null, conFoto=false, texCerca=null, cajaCerca=[0,0,0];
     const vacio=gl.createVertexArray();
     // Cada pieza se sube una vez; por fotograma solo viajan los sitios.
@@ -798,6 +926,22 @@
     gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
     if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) throw Error('Búfer de sombras incompleto');
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    const lado2=FINURA.sombra, mapa2=gl.createTexture(), buffer2=gl.createFramebuffer();
+    gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,mapa2);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,lado2,lado2,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+    for(const [p,v] of [[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL],
+      [gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,p,v);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,buffer2);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,mapa2,0);
+    gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);
+    let conCastillo=false;
+    if(!FINURA.alta) { // ruido ya calculado: en el mapa en vivo, leerlo cuesta mucho menos
+      const r=new Uint8Array(32768);for(let i=0;i<r.length;i++) {const v=Math.sin(i*12.9898+(i%97)*78.233)*43758.5453;r[i]=255*(v-Math.floor(v));}
+      gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_3D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+      gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,32,32,32,0,gl.RED,gl.UNSIGNED_BYTE,r);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+      for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_3D,p,gl.LINEAR);
+      for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D,p,gl.REPEAT);
+      gl.activeTexture(gl.TEXTURE0);
+    }
     let hilo, anterior;
     function iluminar(hora) {
       const tonos=[
@@ -815,16 +959,22 @@
       const dia=mix(a[3],b[3],t), tramo=saturar((hora-6)/14), az=-2.2+3.45*tramo**1.63;
       const sol=dia<.18?unit([-.31,.57,.76]):unit([Math.sin(az),.15+.93*Math.sin(tramo*Math.PI),Math.cos(az)]);
       const foco=[-30,0,-200], luz=producto(orto(510,570,15,1700),vista(add(foco,mul(sol,810)),foco));
+      const centro2=[2,0,6], luz2=producto(orto(78,78,40,620),vista(add(centro2,mul(sol,320)),centro2));
       if(dia>.15) {
         gl.bindFramebuffer(gl.FRAMEBUFFER,bufferSombra);
         gl.viewport(0,0,resolucion,resolucion);
         gl.enable(gl.DEPTH_TEST); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.1,2);
         gl.clear(gl.DEPTH_BUFFER_BIT); profundidad.usar();
         gl.uniformMatrix4fv(profundidad.u.vp,false,luz);
-        plano(); edificios(); if(arboles) arboles();
+        plano(); if(peña) peña(); edificios(); if(arboles) arboles();
+        if(peña) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER,buffer2);gl.viewport(0,0,lado2,lado2);gl.clear(gl.DEPTH_BUFFER_BIT);
+          gl.uniformMatrix4fv(profundidad.u.vp,false,luz2);
+          peña();matas();edificios();urbano();if(arboles) arboles();
+        }
         gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       }
-      return {cielo:tono(1),niebla:tono(2),dia,sol,luz};
+      return {cielo:tono(1),niebla:tono(2),dia,sol,luz,luz2};
     }
     function pintar(camara,hora,marcado,w,h,vida) {
       if(hora!==anterior) {hilo=iluminar(hora);anterior=hora;}
@@ -848,11 +998,13 @@
       gl.uniform1f(u.dia,dia); gl.uniform1f(u.marcado,marcado||0);
       gl.uniform1i(u.mapaSombra,0);gl.uniform2f(u.texel,1/resolucion,1/resolucion);
       gl.uniform1i(u.fotoPueblo,1);gl.uniform1i(u.fotoLejos,2);gl.uniform1f(u.conFoto,conFoto?1:0);
+      gl.uniform1i(u.mapaSombra2,5);gl.uniform1i(u.ruido,6);gl.uniformMatrix4fv(u.luz2,false,hilo.luz2);gl.uniform1i(u.fotoCastillo,4);
+      gl.uniform1f(u.conCastillo,conCastillo?1:0);if(CERRO) gl.uniform4fv(u.zonaCastillo,CERRO.ZONA);
       gl.uniform1i(u.fotoCerca,3);gl.uniform3fv(u.cajaCerca,cajaCerca);
       };
       preparar(pincel);
       // Primero lo de delante: así no se calcula el suelo que queda tapado.
-      edificios(); urbano(); if(arboles) arboles(); if(!conFoto) vial(); plano(camara.vp);
+      edificios(camara.vp); urbano(); if(arboles) arboles(camara.vp); if(matas&&Math.hypot(camara.ojo[0],camara.ojo[1],camara.ojo[2])<480) matas(); if(!conFoto) vial(); if(peña) peña(camara.vp); plano(camara.vp);
       if(!vida) return;
       preparar(actor);
       for(const {tipo,vao,sitios,n} of elenco) {
@@ -881,6 +1033,14 @@
       });
       gl.activeTexture(gl.TEXTURE0); conFoto=true;
     };
+    pintar.castillo=lienzo=>{
+      gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,gl.RGB,gl.UNSIGNED_BYTE,lienzo);gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
+      const ani=gl.getExtension('EXT_texture_filter_anisotropic');if(ani) gl.texParameterf(gl.TEXTURE_2D,ani.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(FINURA.alta?16:8,gl.getParameter(ani.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      gl.activeTexture(gl.TEXTURE0);conCastillo=true;anterior=undefined;
+    };
     // Recorte nítido alrededor del negocio abierto: se guarda solo el último.
     pintar.cerca=(img,r)=>{
       gl.activeTexture(gl.TEXTURE3);
@@ -892,7 +1052,7 @@
       for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
       gl.activeTexture(gl.TEXTURE0); cajaCerca=[r.x,r.n,r.lado];
     };
-    pintar.arboles=v=>{arboles=subir(v);anterior=undefined;};
+    pintar.arboles=v=>{arboles=sueltos(v,160);anterior=undefined;};
     return pintar;
   }
 const sectores={
@@ -1443,9 +1603,12 @@ const dedos=new Map();
         }
         if(hojas<5) continue;
         const e=(i+1.5+azar(i,j)*1.6-.8)*1.5-370,n=890-(j+1.5+azar(j,i)*1.6-.8)*1.5;
+        if(CERRO?.dentroZona(e,n)) continue;
+        const vecino=FINURA.alta&&CERRO&&e>-110&&e<130&&n>-130&&n<170;
         if(modelo.indice.cerca(e,n,2).some(s=>dentro(s.box,e,n,1.6)&&G.proximidad(s.poly,e,n)<1.6)) continue;
         const y=modelo.suelo(e,n),alto=1.7+2.6*azar(i+3,j)*(hojas/9)+(hojas===9?1.1:0),radio=1.25+.85*azar(i,j+7);
         const tono=[r/hojas/255*1.35+.03,g/hojas/255*1.5+.05,b/hojas/255*1.05];
+        if(vecino) {CERRO.mata(malla,[e,y+alto*.5,-n],[radio*.95,alto*.55,radio*.95],Math.round(110*FINURA.hojas),.3/FINURA.fino,tono.map(v=>Math.min(.42,v*.95)),i+j*.7);continue;}
         const giro=azar(i,j)*6,anillo=(q,h)=>Array.from({length:6},(_,l)=>[e+q*radio*Math.cos(giro+l*Math.PI/3),y+h*alto,-n+q*radio*Math.sin(giro+l*Math.PI/3)]);
         const capas=[anillo(.55,-.05),anillo(1,.38),anillo(.66,.76)],punta=[e,y+alto,-n],eje=[e,y+alto*.4,-n];
         const cara=(...t)=>{for(const p of t) malla.vertice(p,unit(sub(p,eje)),tono,5,0);};
@@ -1457,7 +1620,7 @@ const dedos=new Map();
       }
       return malla.datos().slice();
     }
-    let fotos=null, verde=null, cercana=null;
+    let fotos=null, verde=null, cercana=null, patio=null;
     function recorteDe(x,n) {return [...(global.ALEDO_CERCANAS||[]),...(global.ALEDO_CERCANAS_WEB||[])].find(r=>Math.hypot(r.x-x,r.n-n)<60);}
     async function acercarFoto(r,p) {
       if(cercana?.r===r) return;
@@ -1469,12 +1632,14 @@ const dedos=new Map();
         if(disponible) {pintar.cerca(img,r);solicitar();}
       } catch(error) {console.warn('Sin recorte de foto aérea:',error);}
     }
-    function vestir() {if(fotos) {pintar.fotos(fotos);pintar.arboles(verde);if(cercana) pintar.cerca(cercana.img,cercana.r);asentado=performance.now()+2500;solicitar();}}
+    function vestir() {if(fotos) {pintar.fotos(fotos);pintar.arboles(verde);if(patio) pintar.castillo(patio);if(cercana) pintar.cerca(cercana.img,cercana.r);asentado=performance.now()+2500;solicitar();}}
     async function cargarFotos() {
       try {
         const reducir=movil.matches?{resizeWidth:1200,resizeHeight:2000,resizeQuality:'high'}:undefined;
         const leer=async(ruta,o)=>{const q=await fetch(ruta);if(!q.ok) throw Error(ruta+' '+q.status);return createImageBitmap(await q.blob(),...(o?[o]:[]));};
+        const cerro=CERRO?leer(FINURA.alta?'texturas/castillo-foto.jpg':'texturas/castillo.jpg').catch(e=>(console.warn('Sin foto del castillo:',e),null)):null;
         fotos=await Promise.all([leer('texturas/pueblo.jpg',reducir),leer('texturas/alrededores.jpg')]);
+        const f=await cerro;if(f) patio=FINURA.alta?CERRO.lienzo(f,CERRO.ZONA,FINURA.escala):f; // castillo.jpg ya lleva pintadas las losas
         verde=arboleda(fotos[0]);
         if(disponible) vestir();
       } catch(error) {asentado=performance.now()+2500;console.warn('Sin foto aérea, se usan los colores dibujados:',error);}

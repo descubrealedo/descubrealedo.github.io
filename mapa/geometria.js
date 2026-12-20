@@ -186,7 +186,21 @@
       // Al pie de los muros de obra el relieve suavizado asoma: ahí se rebaja.
       return rebajes.reduce((y,q)=>enPlanta([q.planta],x,n)?Math.min(y,q.cota):y,h);
     });
-    const suelo=(x,n)=>dentro(fina.box,x,n) ? leer(detalle,x,n,true) : leer(gruesa,x,n,true);
+    // El cerro del castillo lleva su propio relieve fino (castillo.js).
+    const cerro=typeof module==='object'?require('./castillo.js'):global.ALEDO_CASTILLO;
+    const exacto=(x,n)=>{
+      const h=dentro(fina.box,x,n) ? leer(detalle,x,n,true) : leer(gruesa,x,n,true);
+      if(!cerro?.dentroZona(x,n)) return h;
+      return rebajes.reduce((y,q)=>enPlanta([q.planta],x,n)?Math.min(y,q.cota):y,cerro.suelo(x,n,h));
+    };
+    // La cámara y los rótulos preguntan miles de veces por imagen: en el cerro se responde con cotas ya calculadas cada medio metro.
+    const Z=cerro?.ZONA, NX=Z?2*(Z[2]-Z[0])+1:0, guardadas=Z&&!global.ALEDO_ALTA?new Float32Array(NX*(2*(Z[3]-Z[1])+1)).fill(NaN):null;
+    const cota=(i,j)=>{const k=j*NX+i,h=guardadas[k];return h===h?h:guardadas[k]=exacto(Z[0]+i/2,Z[1]+j/2);};
+    const suelo=(x,n)=>{
+      if(!guardadas||!cerro.dentroZona(x,n)) return exacto(x,n);
+      const u=2*(x-Z[0]),v=2*(n-Z[1]),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;
+      return mix(mix(cota(i,j),a?cota(i+1,j):0,a),b?mix(cota(i,j+1),a?cota(i+1,j+1):0,a):0,b);
+    };
     return {gruesa,detalle,suelo};
   }
 
