@@ -118,7 +118,7 @@
     const red=calles.flatMap(c=>c.p.slice(1).map((b,i)=>[c.p[i],b]));
     const humos=[], campanas=[], farolas=[];
     const llanos=singulares.entorno?.plataformas||[];
-    const piso=(x,n)=>llanos.reduce((y,q)=>dentro(caja(q.planta),x,n)&&G.enPlanta([q.planta],x,n)?Math.max(y,q.cota):y,modelo.suelo(x,n));
+    const piso=(x,n)=>llanos.reduce((y,q)=>dentro(caja(q.planta),x,n)&&G.enPlanta([q.planta],x,n)?Math.max(y,q.cota):y,CERRO?.trasera(x,n)??modelo.suelo(x,n));
     const lugares={};
     for(const [id,[nombre,coords]] of Object.entries(datos.lugares)) {
       const ps=pares(coords);
@@ -205,7 +205,7 @@
             if(arco) edificios.tri(world(p,y+alto),world(q,y+alto),world(lerp2(p,q,.5),y+alto+ancho*.42),tono,0,id);
           };
           if(normal[0]>.75) { // cara este: puerta roja y los dos huecos rotos
-            const t=.64, y=Math.max(...[.3,1,2,3,4].map(d=>modelo.suelo(...add(lerp2(a,b,t),mul(normal,d)))));
+            const t=.64, y=Math.max(...[.3,1,2,3,4].map(d=>modelo.suelo(...add(lerp2(a,b,t),mul(normal,d)))))+(CERRO?.52:0); // tres escalones delante
             hueco(t,2.5,y-.1,3.5,color('#c79379'),false); hueco(t,1.9,y-.1,3.05,color('#8f3a30'),false,.16);
             hueco(t,1.7,y+5.6,2.4,vidrio); hueco(t-.02,1.3,y+12.4,1.5,vidrio);
           } else {hueco(.5,.8,s.alero-6.2,1.3,vidrio);hueco(.46,.6,s.alero-11.5,1,vidrio);}
@@ -488,6 +488,7 @@
     const obras=[...llanos,...(entorno.rebajes||[]),...(entorno.suelos||[])].map(q=>({box:caja(q.planta),p:q.planta}));
     const viales=calles.filter(c=>c.tipo<2).flatMap(c=>c.p.slice(1).map((b,i)=>({a:c.p[i],b,r:c.tipo?1.2:2.4}))).filter(q=>CERRO&&dentro(CERRO.ZONA,...q.a,30));
     const ocupado=(x,n)=>{
+      if(CERRO?.enObra(x,n)) return 0;
       for(const q of obras) if(dentro(q.box,x,n)&&G.contiene(q.p,x,n)) return 0;
       let d=1;for(const s of modelo.indice.cerca(x,n,2)) if(dentro(s.box,x,n,1.6)) d=Math.min(d,(G.proximidad(s.poly,x,n)-.3)/1.3);
       for(const q of viales) d=Math.min(d,(distancia(G.cerca(q.a,q.b,x,n),[x,n])-q.r)/1.5);

@@ -41,9 +41,47 @@
   };
   const alTramo=(r,x,n)=>{let d=Infinity;for(let i=1;i<r.length;i++) {const p=cerca(r[i-1],r[i],x,n);d=Math.min(d,Math.hypot(p[0]-x,p[1]-n));}return d;};
   const alAnillo=(r,x,n)=>{let d=Infinity;for(let i=0;i<r.length;i++) {const p=cerca(r[i],r[(i+1)%r.length],x,n);d=Math.min(d,Math.hypot(p[0]-x,p[1]-n));}return d;};
+  // Detrás de la torre. La losa clara llega hasta la barandilla curva; el suelo rojo es la misma plaza con otro
+  // color; una terraza más baja al este; y la bajada a los coches, unos escalones y una rampa pegada al muro.
+  const CENTRO=[37.2,-11.8], R0=6.45, R1=8.45, ROJA=5.4, MEDIA=4.5, PIE=2.5, COCHES=-.45;
+  const CLARA=[[16.3,-2],[26.05,-2],[26.05,-18.3],[32.8,-18.3],[33.7,-20.2],[35.3,-21.4],[39.6,-21.9],[40.2,-23],[40.2,-28.6],[31.8,-25],[24.5,-26.4],[16.3,-27.2]];
+  const BARANDA=[[26.05,-11],[26.05,-18.3],[32.8,-18.3],[33.7,-20.2],[35.3,-21.4],[39.6,-21.9],[40.2,-23],[40.2,-28.6]];
+  const FOSO=[[33.7,-1.6],[33.7,-11.3],[39.8,-11.3],[39.8,-1.6]];
+  const PUNTA=[[33.7,-19.2],[45.4,-19.2],[44.9,-25],[44.3,-28.6],[43.4,-29.7],[41.1,-29.8],[40.2,-28.6],[40.2,-23],[39.6,-21.9],[35.3,-21.4],[33.7,-20.2]];
+  const TRASERA=[[26.05,-1.6],[39.8,-1.6],[39.8,-4.4],[46.4,-4.4],[46.4,1.9],[48.4,1.9],[48.4,-19.2],[45.4,-19.2],[44.9,-25],[44.3,-28.6],[43.4,-29.7],[41.1,-29.8],[40.2,-28.6],[40.2,-23],[39.6,-21.9],[35.3,-21.4],[33.7,-20.2],[32.8,-18.3],[26.05,-18.3]];
+  const FILO=[[[16.3,-27.2],1.6],[[24.5,-26.4],1.6],[[31.8,-25],1.8],[[40.2,-28.6],2],[[41.1,-29.8],2.4],[[43.4,-29.7],2.6],[[44.3,-28.6],2.8],[[44.9,-25],3],[[45.4,-19.4],3.4],[[48.4,-19.4],2.2]];
+  const cotaClara=n=>n>-4?5.1+.13*(-1-n):5.49+.068*Math.min(14.3,-4-n);
+  const cotaRampa2=n=>mix(PIE,COCHES,clamp((n+15.6)/17.4,0,1));
+  // Cota de lo construido en la parte de atrás, o null si el punto no es obra.
+  function trasera(x,n) {
+    if(x<26||x>48.5||n>2||n<-30||!contiene(TRASERA,x,n)) return null;
+    if(contiene(FOSO,x,n)) return 4.2;
+    if(x>=46.4) return cotaRampa2(n);
+    if(n<-19.2) return ROJA;
+    if(x>=39.8&&n>-15.9) return MEDIA;
+    if(x>=42.7) return mix(MEDIA,PIE,(x-42.7)/3.7);
+    if(n<-17&&x>35) return mix(ROJA,MEDIA,clamp((x-35)/4.8,0,1));
+    if(x>=39.8) return MEDIA;
+    return mix(n>-11?cotaClara(n):mix(cotaClara(-11),ROJA,clamp((-11-n)/5,0,1)),ROJA,clamp((x-26.05)/4,0,1));
+  }
+  function sueloTrasero(x,n,h) {
+    const y=trasera(x,n);if(y!==null) return y-.75;
+    if(contiene(CLARA,x,n)) return (n<-11?alTramo(BARANDA,x,n):26.05-x)<1.3?ROJA-.75:mix(h,cotaClara(n),clamp((x-19)/4+(n<-9.5?1:0),0,1));
+    // Peña entre el patio y la terraza, y entre la rampa y la placeta de los coches.
+    if(x>=39.8&&x<46.4&&n>-4.4&&n<=.2) return Math.min(h,mix(3.2,cotaRampa2(n)-.5,clamp((x-40)/6,0,1)));
+    if(x>=48.4&&x<52.5&&n>-19.4&&n<1.9) return Math.min(h,mix(cotaRampa2(n)-.35,-.7,clamp((x-48.4)/2.2,0,1)));
+    if(x>14&&n<-18) {
+      let d=Infinity,z=0;for(let i=1;i<FILO.length;i++) {const a=FILO[i-1],b=FILO[i],p=cerca(a[0],b[0],x,n),e=Math.hypot(p[0]-x,p[1]-n);
+        if(e<d) {d=e;z=(p[0]>45.4?PIE:p[0]>40.3?ROJA:cotaClara(p[1]))-mix(a[1],b[1],distancia(a[0],p)/(distancia(a[0],b[0])||1));}}
+      if(d<6) h=mix(Math.min(Math.max(h,z-.3-1.3*d),z+.2*d),h,clamp((d-3.5)/2.5,0,1));
+    }
+    return h;
+  }
   // Cota final del suelo: h es la del MDT.
   function suelo(x,n,h) {
     if(!dentroZona(x,n)) return h;
+    if(x>16.3&&(x>26||n<-9.5)&&n<2) {if(x<53&&(n<1.9)) return sueloTrasero(x,n,h);}
+    if(x>20&&x<=26&&n>=-9.5&&n<-3) return x>24.8&&n<-4?cotaClara(n)-.8:mix(plazas(x,n,h),cotaClara(n)-.03,clamp((x-20)/3,0,1)*clamp(-3-n,0,1));
     if(contiene(EXPLANADA,x,n)) return plazas(x,n,h);
     if(x<4&&n<9&&n>-34) {
       const {d,m}=borde(x,n);
@@ -81,7 +119,7 @@
       const k=j*nx+i,x=x0+i*paso,n=n0+j*paso,y=H[k];
       const gx=(h(i-R,j)-h(i+R,j))/(2*R*paso),gn=(h(i,j-R)-h(i,j+R))/(2*R*paso),l=Math.hypot(gx,1,gn),pend=1-1/l;
       const orilla=clamp(Math.min(x-x0,n-n0,x1-x,n1-n)/6,0,1);
-      let libre=orilla*(contiene(EXPLANADA,x,n)||contiene(RAMPA,x,n)?0:1);
+      let libre=orilla*(contiene(EXPLANADA,x,n)||contiene(RAMPA,x,n)||contiene(CLARA,x,n)||contiene(TRASERA,x,n)?0:1);
       if(libre) libre*=clamp(ocupado(x,n),0,1);
       const roca=clamp((pend-.10)/.22,0,1), A=libre*(.10+1.5*roca);
       let d=0,hueco=0;
@@ -178,6 +216,58 @@
     const M=[[1.2,-8.6],[.9,-17],[.7,-26.4]];
     for(let i=1;i<M.length;i++) {const k=Math.ceil(distancia(M[i-1],M[i])/1.4);for(let j=0;j<k;j++) {const a=lerp2(M[i-1],M[i],j/k),b=lerp2(M[i-1],M[i],(j+1)/k);
       tramo(a,b,.45,(x,n)=>piso(x,n)-.3,(x,n)=>piso(x,n)+.78,piedra,3.5);tramo(a,b,.54,(x,n)=>piso(x,n)+.78,(x,n)=>piso(x,n)+.87,coronacion,0);}}
+    // ---- Detrás de la torre ----
+    const rojo=color('#a8655b'),amarillo=color('#d6a94f'),gris=color('#b9b6ae'),clara=color('#dccab0');
+    const losa=(p,t,c,g=.6)=>prism(malla,p,(x,n)=>(typeof t==='function'?t(x,n):t)-g,t,c,0,0);
+    const muro=(L,top,base,o={})=>{for(let i=1;i<L.length;i++) {const k=Math.ceil(distancia(L[i-1],L[i])/1.4);for(let j=0;j<k;j++) {
+      const a=lerp2(L[i-1],L[i],j/k),b=lerp2(L[i-1],L[i],(j+1)/k),T=typeof top==='function'?top:()=>top,B=typeof base==='function'?base:()=>base,g=o.grosor||.42;
+      tramo(a,b,g,B,T,piedra,3.5);tramo(a,b,g+.1,T,(x,n)=>T(x,n)+.1,coronacion,0);if(o.baranda) barandal(a,b,T(...a)+.1,T(...b)+.1);}}};
+    // Franja clara al borde de la barandilla curva, y suelo rojo a continuación.
+    const dentro=BARANDA.map((p,i)=>{ // la misma línea, metida hacia la plaza
+      const m=2.1,N=[[i-1,i],[i,i+1]].filter(([a,b])=>a>=0&&b<BARANDA.length).map(([a,b])=>{const A=BARANDA[a],B=BARANDA[b],l=distancia(A,B);return [(B[1]-A[1])/l,(A[0]-B[0])/l];});
+      const s=N.length>1?[N[0][0]+N[1][0],N[0][1]+N[1][1]]:N[0],k=m/(s[0]*N[0][0]+s[1]*N[0][1]);return [p[0]+s[0]*k,p[1]+s[1]*k];});
+    dentro[dentro.length-1]=[38.1,-27.7];
+    for(let i=1;i<BARANDA.length;i++) prism(malla,[BARANDA[i-1],BARANDA[i],dentro[i],dentro[i-1]],(x,n)=>cotaClara(n)-1.2,(x,n)=>cotaClara(n)+.012,clara,0,9999);
+    for(const [a,b] of [[-1.75,-4],[-4,-11.1]]) prism(malla,[[26.05,a],[23.95,a],[23.95,b],[26.05,b]],(x,n)=>cotaClara(n)-1.2,(x,n)=>cotaClara(n)+.012,clara,0,9999);
+    for(let i=0;i<4;i++) {const N=[-1.6,-4,-6.5,-9,-11,-12.5,-14.5,-16,-18.3];for(let j=1;j<N.length;j++)
+      losa([[26.05+i,N[j-1]],[26.05+i,N[j]],[27.05+i,N[j]],[27.05+i,N[j-1]]],(x,n)=>trasera(clamp(x,26.06,30),clamp(n,-18.2,-1.62)),rojo);}
+    losa([[30.05,-1.6],[30.05,-18.3],[32.8,-18.3],[33.7,-20.2],[35,-21.2],[35,-17],[39.8,-17],[39.8,-11.3],[33.7,-11.3],[33.7,-1.6]],ROJA,rojo);
+    losa([[35,-17],[35,-19.2],[39.8,-19.2],[39.8,-17]],(x)=>mix(ROJA,MEDIA,clamp((x-35)/4.8,0,1)),rojo);
+    losa(PUNTA,ROJA,rojo);
+    losa([[39.8,-19.2],[42.7,-19.2],[42.7,-15.9],[46.4,-15.9],[46.4,-4.4],[39.8,-4.4]],MEDIA,gris);
+    losa([[40.6,-19.4],[45.3,-19.4],[44.95,-24.6]],ROJA+.025,gris,.05);
+    // Círculo rojo y aro amarillo, siguiendo el suelo de cada nivel.
+    const enAro=(x,n)=>x<46.2&&n>-19&&trasera(x,n)!==null&&!contiene(FOSO,x,n)&&!(x>43&&n<-15.9)&&(x>39.8?n<-4.6:true);
+    const gajo=(r0,r1,k,N,c,sube,solo)=>{for(let i=0;i<N;i++) for(let j=0;j<k;j++) {
+      const P=(u,v)=>{const w=u*2*Math.PI/N,r=r0+(r1-r0)*v/k;return [CENTRO[0]+r*Math.cos(w),CENTRO[1]+r*Math.sin(w)];},m=P(i+.5,j+.5);if(!enAro(...m)||(solo&&!solo(m))) continue;
+      const q=[P(i,j),P(i,j+1),P(i+1,j+1),P(i+1,j)].map(p=>p[1]<-15.9&&p[0]>42.7?[42.7,p[1]]:p),y=q.map(p=>(trasera(...p.map((v,e)=>mix(v,m[e],.03)))??trasera(...m))),ym=trasera(...m);
+      malla.quad(...q.map((p,e)=>world(p,(Math.abs(y[e]-ym)>.35?ym:y[e])+sube)),c,0,0);}};
+    gajo(R0,R1,4,132,amarillo,.035);gajo(0,R0,14,132,rojo,.03,m=>m[0]>39.8);
+    // Barandilla curva, en el borde de la losa clara.
+    muro(BARANDA,(x,n)=>cotaClara(n)+.12,ROJA-.5,{baranda:true,grosor:.34});
+    // Excavación: foso con los restos de muros.
+    losa(FOSO,4.2,color('#b79a7d'));
+    muro([[33.9,-1.6],[33.9,-11.1],[39.6,-11.1]],ROJA+.22,3.8,{baranda:true});muro([[39.6,-11.1],[39.6,-1.6]],ROJA-.25,2.6,{grosor:.6});
+    muro([[35.5,-1.7],[35.5,-9.6],[38.1,-9.6],[38.1,-1.7]],4.85,4,{grosor:.75});
+    // Salto entre el suelo rojo de arriba y la terraza de en medio.
+    muro([[39.8,-11.3],[39.8,-17],[37.2,-17]],ROJA+.1,MEDIA-.4,{baranda:true,grosor:.36});
+    // Muros de la terraza hacia la rampa y la peña.
+    muro([[39.8,-4.4],[46.4,-4.4]],MEDIA+.15,.4,{baranda:true});
+    muro([[46.4,-4.4],[46.4,-15.9]],MEDIA+.15,(x,n)=>cotaRampa2(n)-.6,{baranda:true});
+    muro([[46.4,-15.9],[42.7,-15.9]],MEDIA+.15,PIE-.5,{baranda:true,grosor:.32});
+    muro([[36.6,-19.2],[45.4,-19.2],[46.4,-19.2]],(x)=>x>45.5?PIE+.9:ROJA+.12,PIE-2.6,{baranda:true,grosor:.34});
+    // Escalones y rampa pegada al muro, hasta los coches.
+    for(let i=0;i<11;i++) {const x0=42.7+i*3.7/11,y=MEDIA-(i+1)*(MEDIA-PIE)/12;prism(malla,[[x0,-19.05],[x0+.37,-19.05],[x0+.37,-16.05],[x0,-16.05]],y-.8,y,i%2?color('#c9c3b6'):color('#bab3a5'),0,0);}
+    for(const [a,b] of [[-19.2,-15.6],[-15.6,-10],[-10,-4],[-4,1.9]]) losa([[46.4,a],[48.3,a],[48.3,b],[46.4,b]],(x,n)=>cotaRampa2(n),rojo,1);
+    muro([[48.4,-19.2],[48.4,1.7]],(x,n)=>cotaRampa2(n)+.14,(x,n)=>cotaRampa2(n)-3,{baranda:true,grosor:.3});
+    muro([[46.4,-19.3],[48.4,-19.3]],PIE+.14,PIE-3.4,{baranda:true,grosor:.3});
+    // Muro y barandilla al borde de la peña.
+    for(let i=1;i<FILO.length-1;i++) {const [a,ma]=FILO[i-1],[b,mb]=FILO[i],alto=i>3?()=>ROJA+.12:(x,n)=>cotaClara(n)+.1;muro([a,b],alto,(x,n)=>alto(x,n)-Math.max(ma,mb)-3,{baranda:true,grosor:.4});}
+    // Murete blanco hacia el patio de la olivera.
+    prism(malla,[[26.3,-1.7],[39.8,-1.7],[39.8,-1.4],[26.3,-1.4]],2.6,6.5,color('#ddd5c8'),0,0);
+    // Banco corrido de la excavación y escalones de la puerta de la torre.
+    for(let i=0;i<3;i++) {const y=cotaClara(-14)+.5-i*.17,d=.5+i*.42,w=1.35+i*.28;prism(malla,[[16.25,-14.2-w],[16.3+d,-14.2-w],[16.3+d,-14.2+w],[16.25,-14.2+w]],y-.9,y-.02,i%2?color('#c8b294'):color('#d6c3a6'),0,0);}
+    for(const [x1,n0,n1,h] of [[17.3,-21.8,-15.6,.32],[18,-21,-15.9,.17]]) prism(malla,[[16.25,n0],[x1,n0],[x1,n1],[16.25,n1]],(x,n)=>cotaClara(n)-.5,(x,n)=>cotaClara(n)+h,color('#c9b596'),0,0);
     // Caseta bajo el pino grande.
     const k=[[-19.6,-2.9],[-14.4,-2.9],[-14.4,-.4],[-19.6,-.4]];
     prism(malla,k,(x,n)=>piso(x,n)-.2,piso(-17,-1.6)+2.35,color('#d8cfc0'),0,0);
@@ -204,8 +294,8 @@
     for(let i=1;i<bordillo.length;i++) {const k=Math.ceil(distancia(bordillo[i-1],bordillo[i])/1.4);for(let j=0;j<k;j++) {const a=lerp2(bordillo[i-1],bordillo[i],j/k),b=lerp2(bordillo[i-1],bordillo[i],(j+1)/k),alto=(x,n)=>mix(cotaCuesta(x,n),piso(x,n),clamp((n-11)/4,0,1));
       tramo(a,b,.34,(x,n)=>alto(x,n)-1.6,(x,n)=>alto(x,n)+.2,coronacion,0);if(i<4) barandal(a,b,alto(...a)+.18,alto(...b)+.18);}}
     // Escalinata ancha entre el seto y el muro almenado.
-    const huella=(ESC.s1-ESC.s0)/ESC.peldaños,canto=(5.35-BAJO)/ESC.peldaños,losa=[color('#cdbba0'),color('#c3b095')];
-    for(let i=0;i<ESC.peldaños;i++) {const s=ESC.s0+i*huella,y=BAJO+(i+1)*canto;prism(malla,[enEsc(s,0),enEsc(s+huella+.04,0),enEsc(s+huella+.04,ESC.ancho),enEsc(s,ESC.ancho)],y-canto-.5,y,losa[i%2],0,0);}
+    const huella=(ESC.s1-ESC.s0)/ESC.peldaños,canto=(5.35-BAJO)/ESC.peldaños,peldaño=[color('#cdbba0'),color('#c3b095')];
+    for(let i=0;i<ESC.peldaños;i++) {const s=ESC.s0+i*huella,y=BAJO+(i+1)*canto;prism(malla,[enEsc(s,0),enEsc(s+huella+.04,0),enEsc(s+huella+.04,ESC.ancho),enEsc(s,ESC.ancho)],y-canto-.5,y,peldaño[i%2],0,0);}
     // Seto recortado, por fuera de la terraza.
     for(let i=1;i<SETO.length;i++) {const k=Math.ceil(distancia(SETO[i-1],SETO[i])/.95);for(let j=0;j<k;j++) {const p=lerp2(SETO[i-1],SETO[i],(j+.5)/k),y0=piso(...p)-.1,y1=ALTO+.75,c=(y0+y1)/2,r=(y1-y0)/2;
       mata(malla,[p[0],c,-p[1]],[1.15,r*1.12,1.15],Math.round(230*q.hojas),.2/q.fino,verde,i*20+j,.22);}}
@@ -261,6 +351,12 @@
     // Plaza del Ayuntamiento y calle de la iglesia.
     losas([[7,17],[13,16.6],[18,15],[22,7.2],[26,-1],[26,-27],[46,-27],[46,4],[33,4],[21,8],[13.5,26],[18.8,28.6],[32,33.5],[42,38],[33,44],[8,45],[7,31]],CREMA,.9,.45,.12,'#8f8170');
     losas(EXPLANADA,CREMA,1.1,.55,-.06,'#8f8170');
+    losas(CLARA,CREMA,1.1,.55,-.06,'#8f8170');
+    // Dibujos del suelo delante de la puerta.
+    g.strokeStyle='rgba(150,92,76,.75)';g.lineWidth=.1;
+    for(const s of [1.35,1.1,.7]) g.strokeRect(21.7-s,-23.6-s,2*s,2*s);
+    g.beginPath();g.arc(21.7,-23.6,.62,0,7);g.stroke();g.strokeRect(21.2,-4.7,1.5,1.8);
+    g.strokeRect(20.4,-20.4,3,11.2);for(let i=1;i<14;i++) {g.globalAlpha=.55;g.strokeRect(20.4+(i%3)*.28,-20.4+i*.78,2.4-(i%2)*.4,.5);}g.globalAlpha=1;
     // Cenefas.
     g.lineWidth=.35;g.strokeStyle='rgba(150,96,82,.75)';g.beginPath();g.moveTo(-13,.9);for(const p of [[-8.5,2.2],[-5.5,5],[-1,10.5],[-.4,16.2]]) g.lineTo(...p);g.stroke();
     for(const p of [[-8.5,-4],[-8.5,-20]]) {g.lineWidth=.22;g.strokeStyle='rgba(138,118,98,.55)';g.beginPath();g.moveTo(p[0]-14,p[1]);g.lineTo(p[0]+9,p[1]);g.stroke();}
@@ -268,7 +364,6 @@
     // Rojo: rampa, bancal de los cipreses y miradores.
     losas(RAMPA,ROJO,.42,.21,-.2,'#6b463c',.16);
     losas([[-13.6,2],[-8.5,2],[-5.5,5],[-1,10.5],[-.6,16],[-4,16],[-11.6,16],[-12.4,13.7],[-13.9,9.9]],ROJO,.42,.21,.5,'#6b463c',.16);
-    losas([[26.2,-1],[46,-1],[46,-18.6],[26.2,-18.6]],ROJO,.42,.21,0,'#6b463c',.16);
     // Acera de la terraza y los cinco recuadros del suelo de la cuesta.
     losas(ACERA,ROJO,.42,.21,.5,'#6b463c',.16);
     g.save();g.translate(.35,5.35);g.rotate(Math.atan2(.72,.69));
@@ -286,7 +381,7 @@
     return k;
   }
 
-  const api={ZONA,EXPLANADA,suelo,terreno,obra,verja,mata,matorral,lienzo,dentroZona};
+  const api={trasera,enObra:(x,n)=>contiene(CLARA,x,n)||contiene(TRASERA,x,n),ZONA,EXPLANADA,suelo,terreno,obra,verja,mata,matorral,lienzo,dentroZona};
   if(typeof module==='object') module.exports=api;
   else global.ALEDO_CASTILLO=api;
 })(globalThis);
