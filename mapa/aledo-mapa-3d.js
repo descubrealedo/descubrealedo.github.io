@@ -1106,14 +1106,17 @@ const sectores={
       if(cerrado) ps.pop();
       lugares[id]={nombre,p:[0,1].map(i=>ps.reduce((s,p)=>s+p[i]/ps.length,0))};
     }
+    const puntoLocal=({lat,lng})=>G.utm(lat,lng).map((u,i)=>u-datos.centro[i]);
     const monumentos=(global.MONUMENTOS||[]).map(negocio=>{
       const lugar=lugares[singulares.monumentos[G.clave(negocio.nombre)]];
-      const p=lugar?.p, edificio=p&&modelo.asociar(p,4).parte;
+      const tieneCoordenadas=Number.isFinite(negocio.lat)&&Number.isFinite(negocio.lng);
+      const p=lugar?.p||(tieneCoordenadas?puntoLocal(negocio):undefined);
+      const edificio=p&&modelo.asociar(p,4).parte;
       const y=p?(edificio?.cima??modelo.suelo(...p)+4.5):0;
       return {negocio,p,edificio,monumento:true,ancla:p&&world(p,y)};
     });
     for(const negocio of global.LUGARES_PUBLICOS||[]) {
-      const u=G.utm(negocio.lat,negocio.lng), p=[u[0]-datos.centro[0],u[1]-datos.centro[1]];
+      const p=puntoLocal(negocio);
       const edificio=modelo.asociar(p,4).parte;
       monumentos.push({negocio,p,edificio,monumento:true,publico:negocio.sector!=='Monumento',ancla:world(p,edificio?.cima??modelo.suelo(...p)+4.5)});
     }

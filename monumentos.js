@@ -21,31 +21,39 @@
 window.MONUMENTOS = [
   {
     nombre: "Torre del Homenaje",
-    foto: "fotos/mon-torre-homenaje.jpg",
+    foto: "fotos/mon-torre-atardecer.jpg",
     encuadre: "50% 55%",
-    credito: "", // parece de Wikimedia Commons: falta autor y licencia
+    credito: "Descubre Aledo",
     descripcion: "El símbolo de Aledo y lo único que queda en pie del castillo. La levantó la Orden de Santiago en lo más alto de la peña; dentro está el centro de interpretación y, arriba, una terraza con vistas a Sierra Espuña y La Tercia."
   },
   {
     nombre: "Iglesia de Santa María la Real",
-    foto: "fotos/mon-santa-maria.jpg",
+    foto: "fotos/mon-santa-maria-atardecer.jpg",
     encuadre: "55% 50%",
-    credito: "",
+    credito: "Descubre Aledo",
     descripcion: "Junto a la torre, donde estuvo la mezquita del castillo. El templo de hoy, con sus dos campanarios, se terminó a principios del siglo XIX y guarda la Virgen de la Aurora de Salzillo (1775)."
   },
   {
     nombre: "Plaza del Castillo",
-    foto: "fotos/mon-plaza-castillo.jpg",
-    encuadre: "60% 50%",
-    credito: "",
+    foto: "fotos/mon-plaza-castillo-atardecer.jpg",
+    encuadre: "50% 50%",
+    credito: "Descubre Aledo",
     descripcion: "El sitio que ocupaba el castillo es hoy la plaza y el mirador del pueblo: la torre, la iglesia y, a los pies, todo el valle del Guadalentín. Aquí están también la Picota y la Puerta de las Tradiciones."
   },
   {
     nombre: "La Picota",
-    foto: "fotos/mon-picota.jpg",
-    encuadre: "62% 50%",
-    credito: "",
+    foto: "fotos/mon-picota-atardecer.jpg",
+    encuadre: "50% 50%",
+    credito: "Descubre Aledo",
     descripcion: "Columna de finales del siglo XVI, la única picota que se conserva en la Región de Murcia. Era el símbolo de la justicia de la villa: aquí se exponía a los condenados a la vergüenza pública."
+  },
+  {
+    nombre: "Puerta de las Tradiciones",
+    lat: 37.79160, lng: -1.57345,
+    foto: "fotos/mon-puerta-tradiciones-atardecer.jpg",
+    encuadre: "50% 50%",
+    credito: "Descubre Aledo",
+    descripcion: "Una puerta de bronce con las costumbres del pueblo grabadas: el Auto de los Reyes, los Jirillos, la Cuadrilla, la uva. Es obra de Antonio Labaña, de 2008."
   },
   {
     nombre: "La Muralla",
@@ -74,7 +82,6 @@ window.MONUMENTOS = [
 // Si hay foto propia o con permiso, se puede pasar a la lista de arriba.
 window.RINCONES = [
   { zona: "En el pueblo", sitios: [
-    ["Puerta de las Tradiciones", "Una puerta de bronce con las costumbres del pueblo grabadas: el Auto de los Reyes, los Jirillos, la Cuadrilla, la uva. Es obra de Antonio Labaña, de 2008."],
     ["Las Cuestas", "El camino empinado por el que se entraba a la villa amurallada. Paredes de greda, fósiles y la muralla encima."],
     ["Busto del Tío Juan Rita", "Homenaje a Juan Tudela Piernas, el trovero de la Cuadrilla de Aledo. Está en la calle donde nació, en «el Rancho», donde cada 6 de enero se hace el baile de pujas."],
     ["Monumento al Donante de Sangre", "En la Plaza de la Diputación. Lo puso la Hermandad de Donantes de Murcia porque Aledo fue durante años el pueblo de la región con más donantes por vecino."]

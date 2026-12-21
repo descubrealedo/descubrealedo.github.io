@@ -1243,7 +1243,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/vendor/leaflet.js"></script>
-<script src="negocios.js?v=13"></script>
+<script src="negocios.js?v=14"></script>
 <script>
 /* Datos para buscadores: cada negocio como LocalBusiness, sacado de negocios.js */
 (function () {
@@ -1264,7 +1264,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   document.head.appendChild(s);
 })();
 </script>
-<script src="monumentos.js?v=8"></script>
+<script src="monumentos.js?v=9"></script>
 <script src="agenda.js?v=4"></script>
 <script>
 (function () {
@@ -1614,7 +1614,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
       ? (estD ? '<p class="det__estado"><span class="biz__today biz__today--' + estD.clase + '"><i class="luz" aria-hidden="true"></i><span>' + esc(estD.texto) + '</span></span></p>' : '') +
         '<ul class="hrs">' + lineas.map(function (l) { return '<li' + (hoyEn(l) ? ' class="is-today"' : '') + '>' + esc(l) + '</li>'; }).join('') + '</ul>' +
         (n.horarioConfirmado ? '' : '<p class="hours__warn">' + ICLOCK + 'Horario pendiente de confirmar con el negocio</p>')
-      : '<p>Pregunta el horario por teléfono.</p>';
+      : (n.telefono ? '<p>Pregunta el horario por teléfono.</p>' : '<p>Horario pendiente de confirmar.</p>');
     var redes = ['web', 'instagram', 'facebook'].filter(function (k) { return n[k]; }).map(function (k) {
       return '<li><a href="' + esc(n[k]) + '" target="_blank" rel="noopener">' + SOC[k][1] + SOC[k][0] + '</a></li>'; }).join('');
     var otros = N.filter(function (x) { return x !== n && x.sector === n.sector; });

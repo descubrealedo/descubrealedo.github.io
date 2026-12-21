@@ -43,6 +43,7 @@ window.NEGOCIOS = [
     fotoAncho: 900,
     fotos: [
       { src: "fotos/arrabal-barra.jpg", credito: "Arrabal Taberna" },
+      { src: "fotos/arrabal-entrada.jpg", credito: "Descubre Aledo" },
       { src: "fotos/arrabal-pulpo.jpg", credito: "Arrabal Taberna" },
       { src: "fotos/arrabal-carne.jpg", credito: "Arrabal Taberna" },
       { src: "fotos/arrabal-gambas.jpg", credito: "Arrabal Taberna" }
@@ -62,11 +63,11 @@ window.NEGOCIOS = [
     web: "", // lamurallaaledo.com ya no es del bar (2026-12-10)
     instagram: "https://www.instagram.com/lamurallaaledo/",
     facebook: "https://www.facebook.com/LaMurallaAledo/",
-    foto: "fotos/muralla-fachada.jpg",
-    fotoMini: "fotos/mini/muralla-fachada.jpg",
+    foto: "fotos/muralla-entrada.jpg",
+    fotoMini: "fotos/mini/muralla-entrada.jpg",
     fotoAncho: 1600,
     fotos: [
-      { src: "fotos/muralla-fachada.jpg", credito: "La Muralla de Aledo" },
+      { src: "fotos/muralla-entrada.jpg", credito: "Descubre Aledo" },
       { src: "fotos/muralla-pan.jpg", credito: "La Muralla de Aledo" },
       { src: "fotos/muralla-vitrina.jpg", credito: "La Muralla de Aledo" },
       { src: "fotos/muralla-empanadas.jpg", credito: "La Muralla de Aledo" }
@@ -108,10 +109,11 @@ window.NEGOCIOS = [
     web: "",
     instagram: "",
     facebook: "",
-    foto: "fotos/mamis-cafe.jpg",
-    fotoMini: "fotos/mini/mamis-cafe.jpg",
-    fotoAncho: 215,
+    foto: "fotos/mamis-terraza.jpg",
+    fotoMini: "fotos/mini/mamis-terraza.jpg",
+    fotoAncho: 1600,
     fotos: [
+      { src: "fotos/mamis-terraza.jpg", credito: "Descubre Aledo" },
       { src: "fotos/mamis-cafe.jpg", credito: "Bar Las Mamis" },
       { src: "fotos/mamis-tapa.jpg", credito: "Bar Las Mamis" },
       { src: "fotos/mamis-almuerzo.jpg", credito: "Bar Las Mamis" }
@@ -157,16 +159,20 @@ window.NEGOCIOS = [
     web: "",
     instagram: "",
     facebook: "",
-    foto: "fotos/miguel.png",
-    fotoMini: "fotos/mini/miguel.jpg",
-    fotoAncho: 675,
+    foto: "fotos/miguel-fachada.jpg",
+    fotoMini: "fotos/mini/miguel-fachada.jpg",
+    fotoAncho: 1600,
+    fotos: [
+      { src: "fotos/miguel-fachada.jpg", credito: "Descubre Aledo" },
+      { src: "fotos/miguel.png", credito: "Autoservicio Miguel" }
+    ],
     icono: "🛒"
   },
 
   // ---------------------------------------------------------------
   //  Añadidos el 2026-12-10 desde Google Maps (elegidos por Jesús).
   //  Horarios sacados de Google: pendientes de confirmar en persona.
-  //  Sin foto todavía: sale el icono hasta tener una del negocio.
+  //  Las fichas sin foto muestran el icono del negocio.
   // ---------------------------------------------------------------
   {
     nombre: "Origen Taberna",
@@ -179,7 +185,10 @@ window.NEGOCIOS = [
     direccion: "Plaza de la Diputación, 6, 30859 Aledo, Murcia",
     resenas: "https://search.google.com/local/writereview?placeid=ChIJDS-KvEztZA0Re0X2-xsxWyc",
     web: "", instagram: "", facebook: "",
-    foto: "",
+    foto: "fotos/origen-fachada.jpg",
+    fotoMini: "fotos/mini/origen-fachada.jpg",
+    fotoAncho: 1600,
+    fotos: [{ src: "fotos/origen-fachada.jpg", credito: "Descubre Aledo" }],
     icono: "🍽️"
   },
   {
@@ -235,7 +244,10 @@ window.NEGOCIOS = [
     direccion: "Calle Quintana, 9, bajo, 30859 Aledo, Murcia",
     resenas: "https://search.google.com/local/writereview?placeid=ChIJecW2aYntZA0RL7gGsmnmUXE",
     web: "", instagram: "", facebook: "",
-    foto: "",
+    foto: "fotos/farmacia-fachada.jpg",
+    fotoMini: "fotos/mini/farmacia-fachada.jpg",
+    fotoAncho: 1600,
+    fotos: [{ src: "fotos/farmacia-fachada.jpg", credito: "Descubre Aledo" }],
     icono: "💊"
   },
   {
@@ -249,7 +261,10 @@ window.NEGOCIOS = [
     direccion: "Carretera C-21, 30859 Aledo, Murcia",
     resenas: "https://search.google.com/local/writereview?placeid=ChIJC3AabortZA0R5zNUmaNAgCI",
     web: "", instagram: "", facebook: "",
-    foto: "",
+    foto: "fotos/gasolinera-entrada.jpg",
+    fotoMini: "fotos/mini/gasolinera-entrada.jpg",
+    fotoAncho: 1600,
+    fotos: [{ src: "fotos/gasolinera-entrada.jpg", credito: "Descubre Aledo" }],
     icono: "⛽"
   },
   {
@@ -281,7 +296,10 @@ window.NEGOCIOS = [
     foto: "fotos/aledorural.jpg", // de su web
     fotoMini: "fotos/mini/aledorural.jpg",
     fotoAncho: 1200,
-
+    fotos: [
+      { src: "fotos/aledorural.jpg", credito: "Aledorural" },
+      { src: "fotos/aledorural-entrada.jpg", credito: "Descubre Aledo" }
+    ],
     icono: "🏠"
   },
   {
@@ -354,7 +372,10 @@ window.NEGOCIOS = [
     direccion: "Carretera a Lorca, 30859 Aledo, Murcia",
     resenas: "https://search.google.com/local/writereview?placeid=ChIJu62LY4rtZA0R9NXvB2ZZp7k",
     web: "", instagram: "", facebook: "",
-    foto: "",
+    foto: "fotos/agroset-nave.jpg",
+    fotoMini: "fotos/mini/agroset-nave.jpg",
+    fotoAncho: 1210,
+    fotos: [{ src: "fotos/agroset-nave.jpg", credito: "Descubre Aledo" }],
     icono: "🚜"
   },
   {
@@ -372,7 +393,10 @@ window.NEGOCIOS = [
     foto: "fotos/zuniga.jpg", // de su web
     fotoMini: "fotos/mini/zuniga.jpg",
     fotoAncho: 980,
-
+    fotos: [
+      { src: "fotos/zuniga.jpg", credito: "Agrícola Zúñiga" },
+      { src: "fotos/zuniga-entrada.jpg", credito: "Descubre Aledo" }
+    ],
     icono: "🥬"
   },
   {
@@ -410,6 +434,23 @@ window.NEGOCIOS = [
     fotoAncho: 1200,
 
     icono: "🍲"
+  },
+  {
+    nombre: "Peluquería Gema",
+    lat: 37.79566, lng: -1.57381,
+    sector: "Servicios",
+    descripcion: "Peluquería en el pueblo de Aledo.",
+    horario: "",
+    horarioConfirmado: false,
+    telefono: "",
+    direccion: "Aledo, Murcia",
+    resenas: "",
+    web: "", instagram: "", facebook: "",
+    foto: "fotos/peluqueria-gema.jpg",
+    fotoMini: "fotos/mini/peluqueria-gema.jpg",
+    fotoAncho: 1135,
+    fotos: [{ src: "fotos/peluqueria-gema.jpg", credito: "Descubre Aledo" }],
+    icono: "✂️"
   }
 ];
 
