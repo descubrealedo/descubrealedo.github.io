@@ -587,6 +587,13 @@
       for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),o=.18+.64*vec2(grano(i+g),grano(i+g+31.7));float d=length(g+o-f);if(d<a){b=a;a=d;s=grano(i+g+7.3);}else if(d<b)b=d;}
       return vec3(a,b-a,s);}
     // Ortofoto PNOA: cajas en metros locales, iguales que las rejillas del relieve.
+    // Dónde manda la foto de poniente: la ladera de la Cruz y el barranco de la calle Cruz.
+    float pesoOeste(vec2 q){
+      float viejo=smoothstep(-110.,-104.,q.x)*(1.-smoothstep(-20.,-14.,q.x))*smoothstep(-60.,-50.,q.y)*(1.-smoothstep(205.,215.,q.y));
+      float n=q.y,xe=n<262.?-57.:n<300.?mix(-57.,-75.,(n-262.)/38.):n<335.?mix(-75.,-100.,(n-300.)/35.):n<372.?mix(-100.,-128.,(n-335.)/37.):mix(-128.,-135.,clamp((n-372.)/33.,0.,1.));
+      float barranco=smoothstep(-215.,-209.,q.x)*(1.-smoothstep(xe-4.,xe,q.x))*smoothstep(203.,211.,n)*(1.-smoothstep(400.,408.,n));
+      return max(viejo,barranco);
+    }
     vec3 aerea(vec2 p){
       vec2 a=vec2((p.x+2890.)/5480.,(3050.+p.y)/5360.), b=vec2((p.x+370.)/720.,(890.+p.y)/1200.);
       vec3 lejos=texture(fotoLejos,a).rgb, pueblo=texture(fotoPueblo,b).rgb;
@@ -599,7 +606,7 @@
       }
       if(conCastillo>.5){
         vec2 w=vec2(p.x-zonaOeste.x,-p.y-zonaOeste.y)/(zonaOeste.zw-zonaOeste.xy),b=min(w,1.-w);
-        if(min(b.x,b.y)>0.)c=mix(c,texture(fotoOeste,vec2(w.x,1.-w.y)).rgb,smoothstep(0.,6.,b.x*(zonaOeste.z-zonaOeste.x))*smoothstep(0.,10.,b.y*(zonaOeste.w-zonaOeste.y)));
+        if(min(b.x,b.y)>0.)c=mix(c,texture(fotoOeste,vec2(w.x,1.-w.y)).rgb,pesoOeste(vec2(p.x,-p.y)));
         vec2 z=vec2(p.x-zonaCastillo.x,-p.y-zonaCastillo.y)/(zonaCastillo.zw-zonaCastillo.xy),o=min(z,1.-z);
         float poniente=smoothstep(25.,26.5,-p.y)*(1.-smoothstep(-21.,-18.,p.x));poniente=max(poniente,smoothstep(20.3,21.,-p.y)*(1.-smoothstep(-34.,-33.,p.x)));
         if(min(o.x,o.y)>0.)c=mix(c,texture(fotoCastillo,vec2(z.x,1.-z.y)).rgb,smoothstep(0.,.03,min(o.x,o.y))*(1.-poniente));
@@ -1613,7 +1620,7 @@ const dedos=new Map();
         }
         if(hojas<5) continue;
         const e=(i+1.5+azar(i,j)*1.6-.8)*1.5-370,n=890-(j+1.5+azar(j,i)*1.6-.8)*1.5;
-        if(CERRO?.dentroZona(e,n)) continue;
+        if(CERRO?.dentroZona(e,n)||CERRO?.enBarranco?.(e,n)) continue;
         const vecino=FINURA.alta&&CERRO&&e>-110&&e<130&&n>-130&&n<170;
         if(modelo.indice.cerca(e,n,2).some(s=>dentro(s.box,e,n,1.6)&&G.proximidad(s.poly,e,n)<1.6)) continue;
         const y=modelo.suelo(e,n),alto=1.7+2.6*azar(i+3,j)*(hojas/9)+(hojas===9?1.1:0),radio=1.25+.85*azar(i,j+7);
@@ -1649,7 +1656,7 @@ const dedos=new Map();
         const leer=async(ruta,o)=>{const q=await fetch(ruta);if(!q.ok) throw Error(ruta+' '+q.status);return createImageBitmap(await q.blob(),...(o?[o]:[]));};
         const cerro=CERRO?Promise.all(['castillo','oeste'].map(f=>leer('texturas/'+f+(FINURA.alta?'-foto.jpg':'.jpg')))).catch(e=>(console.warn('Sin foto del castillo:',e),null)):null;
         fotos=await Promise.all([leer('texturas/pueblo.jpg',reducir),leer('texturas/alrededores.jpg')]);
-        const f=await cerro;if(f) patio=FINURA.alta?[CERRO.lienzo(f[0],CERRO.CASTILLO,FINURA.escala),CERRO.lienzoOeste(f[1],[-130,-60,10,240],16)]:f; // castillo.jpg ya lleva pintadas las losas
+        const f=await cerro;if(f) patio=FINURA.alta?[CERRO.lienzo(f[0],CERRO.CASTILLO,FINURA.escala),CERRO.lienzoOeste(f[1],CERRO.OESTE,10)]:f; // castillo.jpg ya lleva pintadas las losas
         verde=arboleda(fotos[0]);
         if(disponible) vestir();
       } catch(error) {asentado=performance.now()+2500;console.warn('Sin foto aérea, se usan los colores dibujados:',error);}
