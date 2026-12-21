@@ -33,7 +33,7 @@
     return mix(z,arriba,clamp((-2.6-n)/1.2,0,1));
   }
   const cotaRampa=(x,n)=>-2.9+.21*(x+33)+.03*Math.max(0,n-5);
-  const dentroZona=(x,n)=>x>ZONA[0]&&x<ZONA[2]&&n>ZONA[1]&&n<ZONA[3]&&!(x>PUEBLO[0]&&n>PUEBLO[1]);
+  const dentroZona=(x,n)=>x>ZONA[0]&&x<ZONA[2]&&n>ZONA[1]&&n<ZONA[3]&&!(x>PUEBLO[0]&&n>PUEBLO[1])||n>=ZONA[3]&&n<ZONA2[3]&&x>ZONA2[0]&&x<ZONA2[2]&&contiene(NORTE,x,n);
   const borde=(x,n)=>{
     let d=Infinity,m=0;
     for(let i=1;i<BORDE.length;i++) {const a=BORDE[i-1],b=BORDE[i],p=cerca(a,b,x,n),e=Math.hypot(p[0]-x,p[1]-n);
@@ -79,10 +79,15 @@
     }
     return h;
   }
+  // Final de la calle Cruz: explanada del club de petanca, con sus casetas. Medido sobre la ortofoto del PNOA.
+  const EXPLANADA_N=[[-173.5,417],[-147,398.5],[-139.5,396],[-133,433],[-137,455],[-150,456],[-166,444],[-175,428]], COTA_EXPL=-34.6;
+  // Segunda parcela fina del relieve: la calle Cruz desde la Cruz hasta la explanada, con su ladera de fuera.
+  const ZONA2=[-182,215,-50,472];
+  const NORTE=[[-59.4,212.7],[-56.1,223],[-55.5,237.8],[-57.1,245.5],[-61.4,256.7],[-69.3,269.5],[-76.9,284.7],[-87.9,302.8],[-97.1,318],[-108.6,333.7],[-120.8,340.1],[-132.3,347.2],[-139,359],[-141.5,372.8],[-141.3,382.6],[-139.7,394.2],[-131,398],[-128,434],[-133,460],[-150,463],[-171,453],[-181,430],[-179,410],[-165,400],[-159.4,397],[-161.2,384.3],[-161.3,370.8],[-157.6,352],[-146.8,333.5],[-130.6,322.8],[-122.2,319.2],[-113.7,307],[-104.9,292.5],[-94.3,275],[-86.7,259.8],[-79,247.6],[-76,239.5],[-75.4,237],[-75.7,226.1],[-78.3,218.9],[-80,212]];
   // ---- Ladera de poniente: la bajada de la calle Cruz, las Cuestas y la Cruz ----
   // Borde de fuera de cada camino (o eje) con su cota: [x,n,y]. Medido sobre la ortofoto; las cotas, del MDT suavizado.
   const suaviza=(L,veces=2)=>{for(let k=0;k<veces;k++) {const r=[L[0]];for(let i=1;i<L.length;i++) {const a=L[i-1],b=L[i];r.push(a.map((v,e)=>mix(v,b[e],.25)),a.map((v,e)=>mix(v,b[e],.75)));}r.push(L[L.length-1]);L=r;}return L;};
-  const CALLE=suaviza([[-37.5,20.4,-4.3],[-38.2,24,-4.45],[-40.2,31,-4.9],[-42.9,40,-5.35],[-46.6,50.5,-6],[-49.3,60,-7],[-51.6,70,-8.7],[-54.1,80,-10.4],[-57.3,90,-11.9],[-59.9,100,-13.5],[-63,110,-15.2],[-65.4,118,-16.5],[-67.2,124,-17.1],[-69.2,131,-17.3],[-71.6,140,-17.3],[-73.2,150,-17.3],[-74.1,160,-17.4],[-74.9,170,-17.6],[-75.2,182,-18],[-72.4,196,-19.6],[-67.8,207,-21.2],[-65,214.5,-22.4]],1);
+  const CALLE=suaviza([[-37.5,20.4,-4.3],[-38.2,24,-4.45],[-40.2,31,-4.9],[-42.9,40,-5.35],[-46.6,50.5,-6],[-49.3,60,-7],[-51.6,70,-8.7],[-54.1,80,-10.4],[-57.3,90,-11.9],[-59.9,100,-13.5],[-63,110,-15.2],[-65.4,118,-16.5],[-67.2,124,-17.1],[-69.2,131,-17.3],[-71.6,140,-17.3],[-73.2,150,-17.3],[-74.1,160,-17.4],[-74.9,170,-17.6],[-75.2,182,-18],[-72.4,196,-19.6],[-67.8,207,-21.2],[-65,214.5,-22.4],[-61.9,223.9,-22.9],[-61.4,237.6,-23],[-62.7,243.7,-22.85],[-66.6,254,-22.65],[-74.5,266.6,-22.8],[-82.1,281.8,-23.6],[-92.9,299.7,-25.4],[-102,314.7,-27.4],[-112.6,329.4,-29.2],[-123.7,335,-30],[-136.6,343.1,-31.2],[-144.5,356.9,-32.4],[-147.4,372.2,-33.3],[-147.2,383.1,-33.9],[-145.5,395,-34.5]],1);
   const ALTA=suaviza([[-45.5,58.6,-6.95],[-46.5,64,-6.3],[-46.9,72,-5.3],[-46.9,85,-4.4],[-46.7,94,-3.7],[-46.1,102,-2.9],[-45.6,111,-1.9],[-45,118.8,-.9]],1);
   const ZIGZAG=suaviza([[-65.6,118.2,-16.65],[-65.4,111.5,-17.9],[-65.9,100,-20.7],[-67.1,90.5,-23.6],[-69.3,87.4,-24.75],[-71.6,90.2,-25],[-72.6,98.4,-25.7],[-75.2,107.3,-26.7],[-80,117.5,-28.6],[-83.6,124.4,-30],[-86.9,129.3,-31],[-88.6,127,-31.6],[-89.1,114.8,-34],[-90,104,-36.3],[-90.1,94,-38],[-90.4,88.4,-38.8],[-92.6,88.4,-39.4],[-95,94,-40.7],[-98,100.5,-42.6],[-100.6,104,-43.8]],2);
   const PISTA=[[-103.4,-15],[-103.2,13],[-105.3,20],[-107.3,33],[-107,42],[-105.4,54],[-103.4,66],[-101.8,80],[-101.6,96],[-103.2,106],[-106.4,118],[-109,128]];
@@ -98,11 +103,13 @@
   };
   // El tramo va de sur a norte, así que el pueblo (este) queda a la derecha: s negativo.
   const tabla=(T,n)=>{if(n<=T[0][0]) return T[0][1];for(let i=1;i<T.length;i++) if(n<T[i][0]) return mix(T[i-1][1],T[i][1],(n-T[i-1][0])/(T[i][0]-T[i-1][0]));return T[T.length-1][1];};
-  const PARED=[[44,0],[50,2.4],[60,2.6],[72,3.2],[85,5.4],[100,7.4],[115,6.5],[135,5],[150,5.5],[180,4.5],[205,2]];
+  const PARED=[[44,0],[50,2.4],[60,2.6],[72,3.2],[85,5.4],[100,7.4],[115,6.5],[135,5],[150,5.5],[180,4.5],[205,2],[214,1],[222,0]];
   const PIE_PENA=[[20,-15.5],[30,-16.6],[45,-17.6],[60,-17.8],[75,-19.2],[90,-21.2],[100,-22.2],[108,-21.5],[114,-19.5],[118,-17.4]];
   // Cota del firme, o null fuera de los caminos. holgura ensancha la franja.
   function firme(x,n,holgura=0) {
-    if(x>-33||x<-102||n<20.5||n>214.5) return null;
+    if(x>-33||x<-180||n<20.5||n>472) return null;
+    if(n>395&&contiene(EXPLANADA_N,x,n)) return COTA_EXPL;
+    if(x<-102&&n<214.5||n>396.5) return null;
     let q=junto(CALLE,x,n,9);
     if(q&&!q.fin&&-q.s>-holgura&&-q.s<ANCHO+holgura) return q.y;
     if(n>56&&n<120) {q=junto(ALTA,x,n,9);if(q&&!(q.fin&&q.d>holgura)&&-q.s>-holgura&&-q.s<ANCHO_ALTA+holgura) return q.y;}
@@ -114,11 +121,12 @@
   }
   function sueloOeste(x,n,h) {
     if(x>-33||n<20) return h;
-    const peso=clamp((n-20)/3,0,1)*clamp((215-n)/6,0,1),h0=h;
+    const peso=clamp((n-20)/3,0,1)*clamp((472-n)/6,0,1),h0=h;
     let q=junto(CALLE,x,n,22);
     if(q) {
       const d=-q.s-ANCHO,z=q.y;
-      if(d>0) { // pared de roca por dentro
+      if(d>0&&q.n>214) h=mix(z+.12,h,clamp(d/1.5,0,1));
+      else if(d>0) { // pared de roca por dentro
         const alto=tabla(PARED,q.n);
         h=Math.min(Math.max(h,z+Math.min(3.1*d,alto+.28*d)*clamp((20-d)/6,0,1)-60*clamp((d-14)/6,0,1)),z+(q.n<46?.12:.2)+4.2*d);
       } else if(q.s<0) h=z;
@@ -139,6 +147,7 @@
       if(q) {const d=Math.max(0,q.d-MEDIO);h=mix(Math.min(Math.max(h,q.y-1.1*d),q.y+1.7*d),h,clamp((d-3.5)/2,0,1));}
       const r=contiene(RELLANO,x,n)?0:alAnillo(RELLANO,x,n);if(r<4) h=mix(Math.min(Math.max(h,COTA_RELLANO-1.6*r),COTA_RELLANO+1.4*r),h,clamp((r-2)/2,0,1));
     }
+    if(n>380) {const r=contiene(EXPLANADA_N,x,n)?0:alAnillo(EXPLANADA_N,x,n);if(r<7) h=mix(COTA_EXPL-.02,h,clamp(r/7,0,1));}
     const f=firme(x,n,-.25);if(f!==null) h=f-.5;
     return mix(h0,h,peso);
   }
@@ -204,8 +213,8 @@
   }
 
   // Parcela fina del relieve. Devuelve vértices de 11 números como el resto del mapa.
-  function terreno(sueloFinal,paso,ocupado) {
-    const [x0,n0,x1,n1]=ZONA,nx=Math.round((x1-x0)/paso)+1,nn=Math.round((n1-n0)/paso)+1,N=nx*nn;
+  function terreno(sueloFinal,paso,ocupado,Z=ZONA,liso=0) {
+    const [x0,n0,x1,n1]=Z,nx=Math.round((x1-x0)/paso)+1,nn=Math.round((n1-n0)/paso)+1,N=nx*nn;
     const H=new Float32Array(N),P=new Float32Array(N*3),v=new Float32Array(N*11),dat=new Float32Array(N*3);
     for(let j=0;j<nn;j++) for(let i=0;i<nx;i++) H[j*nx+i]=sueloFinal(x0+i*paso,n0+j*paso);
     const R=Math.max(1,Math.round(1.5/paso)),h=(i,j)=>H[clamp(j,0,nn-1)*nx+clamp(i,0,nx-1)];
@@ -213,7 +222,7 @@
       const k=j*nx+i,x=x0+i*paso,n=n0+j*paso,y=H[k];
       const gx=(h(i-R,j)-h(i+R,j))/(2*R*paso),gn=(h(i,j-R)-h(i,j+R))/(2*R*paso),l=Math.hypot(gx,1,gn),pend=1-1/l;
       const orilla=clamp(Math.min(x-x0,n-n0,x1-x,n1-n,Math.hypot(Math.max(0,PUEBLO[0]-x),Math.max(0,PUEBLO[1]-n)))/6,0,1);
-      let libre=orilla*(x>-36&&n<20&&(contiene(EXPLANADA,x,n)||contiene(RAMPA,x,n)||contiene(CLARA,x,n)||contiene(TRASERA,x,n))?0:1);
+      let libre=liso?0:orilla*(x>-36&&n<20&&(contiene(EXPLANADA,x,n)||contiene(RAMPA,x,n)||contiene(CLARA,x,n)||contiene(TRASERA,x,n))?0:1);
       if(libre) libre*=clamp(ocupado(x,n),0,1);
       const roca=clamp((pend-.10)/.22,0,1), A=libre*(.10+1.5*roca);
       let d=0,hueco=0;
@@ -240,7 +249,7 @@
       v.set([P[k*3],P[k*3+1],P[k*3+2],m[0]/l,m[1]/l,m[2]/l,dat[k*3],dat[k*3+1],dat[k*3+2],1.25,0],k*11);
     }
     const idx=new Uint32Array(6*(nx-1)*(nn-1));let c=0;
-    for(let j=0;j<nn-1;j++) for(let i=0;i<nx-1;i++) {if(x0+(i+.5)*paso>PUEBLO[0]&&n0+(j+.5)*paso>PUEBLO[1]) continue;const a=j*nx+i,b=a+1,d=a+nx,e=d+1;idx.set([a,b,d,d,b,e],c);c+=6;}
+    for(let j=0;j<nn-1;j++) for(let i=0;i<nx-1;i++) {if(x0+(i+.5)*paso>PUEBLO[0]&&n0+(j+.5)*paso>PUEBLO[1]||liso&&[[0,0],[2.6,0],[-2.6,0],[0,2.6],[0,-2.6],[1.9,1.9],[-1.9,1.9],[1.9,-1.9],[-1.9,-1.9]].every(([a,b])=>!dentroZona(x0+(i+.5)*paso+a,n0+(j+.5)*paso+b))) continue;const a=j*nx+i,b=a+1,d=a+nx,e=d+1;idx.set([a,b,d,d,b,e],c);c+=6;}
     const roca=(x,n)=>{const k=clamp(Math.round((n-n0)/paso),0,nn-1)*nx+clamp(Math.round((x-x0)/paso),0,nx-1);return {p:[P[k*3],P[k*3+1],P[k*3+2]],pend:1-v[k*11+4],libre:dat[k*3+2],roca:dat[k*3+1]};};
     return {v,i:idx.subarray(0,c),roca};
   }
@@ -430,12 +439,19 @@
     corre(P2,(a,b)=>{muroBajo(a,b,.44,1.7,-.02,piedra,3.5);muroBajo(a,b,.4,.05,.30,adobe,0);muroBajo(a,b,.46,-.30,.36,coronacion,0);barandal(a,b,a[2]+.34,b[2]+.34);});
     const barra=(a,b,h,g)=>{const l=distancia(a,b)||1,v=[(b[1]-a[1])/l*g,(a[0]-b[0])/l*g],p=(k,e)=>world([k[0]+e*v[0],k[1]+e*v[1]],k[2]+h),o=(k,e)=>world([k[0]+e*v[0],k[1]+e*v[1]],k[2]+h+2*g);
       malla.quad(p(a,1),p(b,1),o(b,1),o(a,1),hierro,0,0);malla.quad(p(b,-1),p(a,-1),o(a,-1),o(b,-1),hierro,0,0);malla.quad(o(a,1),o(b,1),o(b,-1),o(a,-1),hierro,0,0);};
-    const P3=fina(puesta(trozo(CALLE,121.5,215),-.3),1.8);
+    const P3=fina([...puesta(trozo(CALLE,121.5,396),-.3),[-147.4,398.6,COTA_EXPL],[-173.2,416.6,COTA_EXPL]],1.8);
     corre(P3,(a,b)=>{muroBajo(a,b,.42,1.6,.34,piedra,3.5);muroBajo(a,b,.48,-.34,.42,coronacion,0);for(const h of [.62,.86,1.10]) barra(a,b,h,.018);barra(a,b,1.34,.028);
       prism(malla,[[-.03,-.03],[.03,-.03],[.03,.03],[-.03,.03]].map(v=>[a[0]+v[0],a[1]+v[1]]),a[2]+.4,a[2]+1.38,hierro,0,0);});
-    // La misma valla sigue por la calle Cruz hasta arriba.
-    corre(fina(puesta(CALLE_N,-.3),1.8),(a,b)=>{muroBajo(a,b,.42,1.6,.34,piedra,3.5);muroBajo(a,b,.48,-.34,.42,coronacion,0);for(const h of [.62,.86,1.10]) barra(a,b,h,.018);barra(a,b,1.34,.028);
-      prism(malla,[[-.03,-.03],[.03,-.03],[.03,.03],[-.03,.03]].map(v=>[a[0]+v[0],a[1]+v[1]]),a[2]+.4,a[2]+1.38,hierro,0,0);});
+    // Explanada de la petanca, de hormigón, y sus casetas (formas y alturas aproximadas, sacadas de la ortofoto).
+    prism(malla,EXPLANADA_N,COTA_EXPL-1.6,COTA_EXPL+.04,hormigon,0,9999);
+    {const y=COTA_EXPL+.04,muro=color('#e2d9c7'),blanco=color('#efebe2'),azotea=color('#b3ada2'),teja=color('#c47a52');
+     const caseta=(P,h,pared,techo)=>{prism(malla,P,y-.6,y+h,pared,0,0);prism(malla,P.map(([x,n])=>{const c=P.reduce((s,q)=>[s[0]+q[0]/P.length,s[1]+q[1]/P.length],[0,0]),l=Math.hypot(x-c[0],n-c[1])||1;return [x+(x-c[0])/l*.25,n+(n-c[1])/l*.25];}),y+h,y+h+.18,techo,0,0);};
+     caseta([[-162.9,436.4],[-152.5,440],[-150,433.6],[-160.4,429.6]],3,muro,azotea);
+     caseta([[-147.9,451.3],[-142.5,452.9],[-138.2,441.8],[-143.2,440.4]],3,muro,azotea);
+     caseta([[-148.6,435.7],[-142.1,436.4],[-141.4,432.1],[-147.9,431.1]],2.6,blanco,blanco);
+     const T=[[-152.1,440],[-141.4,444.6],[-138.2,437.9],[-148.6,434.3]],h=3.3;prism(malla,T,y-.6,y+h,muro,0,0);
+     const c=T.reduce((s,q)=>[s[0]+q[0]/4,s[1]+q[1]/4],[0,0]),ala=T.map(([x,n])=>[x+(x-c[0])*.12,n+(n-c[1])*.12]),cima=world(c,y+h+1.5);
+     for(let k=0;k<4;k++){const a=world(ala[k],y+h-.15),b=world(ala[(k+1)%4],y+h-.15);malla.quad(a,b,cima,cima,teja,0,0);malla.quad(b,a,cima,cima,teja,0,0);}}
     // Fuente de Allá Abajo: frente de piedra con dos caños, pila ancha, abrevadero, lavadero y balsa.
     // Se sabe que tiene esas partes; la forma y las medidas son aproximadas.
     {const o=FUENTE,e1=[-.6,.8],e2=[.8,.6],P=(a,b)=>[o[0]+e1[0]*a+e2[0]*b,o[1]+e1[1]*a+e2[1]*b],y=u.piso(...o);
@@ -621,7 +637,7 @@
     return k;
   }
 
-  const api={trasera,enObra:(x,n)=>x>0&&n<5&&(contiene(CLARA,x,n)||contiene(TRASERA,x,n))||firme(x,n,.5)!==null||(x<-96&&alTramo(PISTA,x,n)<2.4),ZONA,EXPLANADA,suelo,terreno,obra,verja,mata,matorral,lienzo,lienzoOeste,dentroZona,enBarranco,CASTILLO,OESTE,CRUZ};
+  const api={trasera,enObra:(x,n)=>x>0&&n<5&&(contiene(CLARA,x,n)||contiene(TRASERA,x,n))||firme(x,n,.5)!==null||(x<-96&&alTramo(PISTA,x,n)<2.4),ZONA,EXPLANADA,suelo,terreno,obra,verja,mata,matorral,lienzo,lienzoOeste,dentroZona,enBarranco,ZONA2,CASTILLO,OESTE,CRUZ};
   if(typeof module==='object') module.exports=api;
   else global.ALEDO_CASTILLO=api;
 })(globalThis);

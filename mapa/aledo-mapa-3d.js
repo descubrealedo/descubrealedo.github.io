@@ -913,7 +913,11 @@
     let peña=null, matas=null;
     if(CERRO) {
       const t=CERRO.terreno(modelo.suelo,FINURA.paso,escena.ocupado), m=constructorMalla();
-      CERRO.matorral(m,t.roca,FINURA,escena.ocupado);peña=parcelas(t.v,t.i,26);matas=sueltos(m.datos(),50);
+      CERRO.matorral(m,t.roca,FINURA,escena.ocupado);
+      // Segunda parcela fina: la calle Cruz hasta la explanada de la petanca.
+      const t2=CERRO.terreno(modelo.suelo,FINURA.paso,escena.ocupado,CERRO.ZONA2,1),o=t.v.length/11,V=new Float32Array(t.v.length+t2.v.length),I=new Uint32Array(t.i.length+t2.i.length);
+      V.set(t.v);V.set(t2.v,t.v.length);I.set(t.i);for(let k=0;k<t2.i.length;k++) I[t.i.length+k]=t2.i[k]+o;
+      peña=parcelas(V,I,26);matas=sueltos(m.datos(),50);
     }
     const plano=parcelas(terreno.v,terreno.i), edificios=sueltos(escena.edificios,90), urbano=sueltos(escena.urbano,45), vial=subir(escena.vial);
     let arboles=null, conFoto=false, texCerca=null, cajaCerca=[0,0,0];
