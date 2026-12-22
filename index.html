@@ -888,8 +888,8 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link nav__mapa" href="mapa/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa interactivo</a></div>
       <div class="nav__item"><a class="nav__link" href="historia.html">Historia</a></div>
-      <div class="nav__item"><a class="nav__link" href="#todos-los-monumentos">Qué ver</a></div>
-      <div class="nav__item"><a class="nav__link" href="#toda-la-agenda">Agenda</a></div>
+      <div class="nav__item"><a class="nav__link" href="/turismo/">Qué ver</a></div>
+      <div class="nav__item"><a class="nav__link" href="/fiestas/">Fiestas</a></div>
       <div class="nav__item"><a class="nav__link" href="informacion.html">Información</a></div>
       <div class="nav__item"><a class="nav__link" href="#todos-los-negocios">Negocios</a></div>
 
@@ -1227,7 +1227,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     </div>
     <nav class="pie__col" aria-labelledby="pie-1"><h2 id="pie-1">El pueblo</h2><ul>
       <li><a href="mapa/">Mapa interactivo</a></li>
-      <li><a href="historia.html">Historia</a></li><li><a href="#todos-los-monumentos">Qué ver</a></li><li><a href="#toda-la-agenda">Agenda</a></li><li><a href="informacion.html">Información útil</a></li><li><a href="#llegar">Cómo llegar</a></li><li><a href="#todos-los-negocios">Negocios</a></li>
+      <li><a href="historia.html">Historia</a></li><li><a href="/turismo/">Qué ver</a></li><li><a href="/fiestas/">Fiestas</a></li><li><a href="informacion.html">Información útil</a></li><li><a href="#llegar">Cómo llegar</a></li><li><a href="#todos-los-negocios">Negocios</a></li>
     </ul></nav>
     <nav class="pie__col" aria-labelledby="pie-2"><h2 id="pie-2">Esta web</h2><ul>
       <li><a href="#quienes">Qué es Descubre Aledo</a></li><li><a href="#ficha">Pide tu ficha gratis</a></li><li><a href="legal.html#contacto">Contacto</a></li>
@@ -2066,16 +2066,6 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
     io.observe(sec);
   }
-  // Datos para buscadores: las fiestas con fecha fija como Event
-  var ev = items.filter(function (x) { return !soloMes(x) && !x.ev.aprox && !x.ev.cuando.rango; }).map(function (x) {
-    var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-    return { '@context': 'https://schema.org', '@type': 'Event', name: x.ev.nombre + ' de Aledo', description: x.ev.descripcion,
-      startDate: iso(x.f.desde) + (x.ev.hora && +x.f.desde === +x.f.hasta ? 'T' + x.ev.hora.padStart(5, '0') + ':00+01:00' : ''), endDate: iso(x.f.hasta),
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
-      location: { '@type': 'Place', name: x.ev.lugar || 'Aledo', address: { '@type': 'PostalAddress', addressLocality: 'Aledo', addressRegion: 'Murcia', addressCountry: 'ES' } },
-      organizer: { '@type': 'Organization', name: 'Ayuntamiento de Aledo', url: 'https://www.aledo.es/' } };
-  });
-  if (ev.length) { var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ev); document.head.appendChild(s); }
 })();
 </script>
 <script src="assets/vuelo.js?v=8"></script>

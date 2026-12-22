@@ -1,0 +1,67 @@
+:root {
+  --p-bg: #ecebe7;
+  --p-surface: #e1dfd9;
+  --p-ink: #38450f;
+  --p-muted: #5a6537;
+  --p-accent: #38450f;
+  --p-accent-ink: #ecebe7;
+  --p-action: #38450f;
+  --p-action-ink: #ecebe7;
+  --font-display: "Literata", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-tracking: -.02em;
+}
+
+.guia-barra { border-bottom: 1px solid var(--line); }
+.guia-barra .wrap, .guia-pie .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-5);
+  padding-block: var(--s-3);
+}
+.guia-marca { display: inline-flex; gap: var(--s-2); align-items: center; font-weight: 700; }
+.guia-barra nav { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+.guia-barra a, .guia-pie a { display: inline-flex; align-items: center; min-height: 44px; }
+.guia-barra a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+.guia { padding-block: var(--s-7) var(--s-8); }
+.guia > div > section { margin-block-start: var(--s-7); }
+.guia h1, .guia h2, .guia h3 { margin: 0 0 var(--s-3); }
+.guia p { margin: 0 0 var(--s-3); }
+.guia p:last-child { margin-bottom: 0; }
+.guia-entrada {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: var(--s-5) var(--s-7);
+}
+.guia .guia-entrada p { font-size: var(--t-lead); max-width: 44ch; }
+.guia figure { margin: 0; }
+.guia figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 57%;
+  border-radius: var(--r-lg);
+}
+.guia figcaption { margin-top: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.guia .guia-destacado {
+  padding: clamp(var(--s-4), 4vw, var(--s-6));
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.guia-contenido { max-width: 78ch; }
+.guia-contenido :is(ul, ol) { margin: 0; padding-inline-start: var(--s-5); }
+.guia-contenido li + li { margin-top: var(--s-2); }
+.guia a:not(.btn) { text-decoration: underline; text-underline-offset: .2em; }
+.guia dl { margin: 0 0 var(--s-5); }
+.guia dt { font-weight: 700; }
+.guia dd { margin: 0 0 var(--s-3); }
+.guia-pie { border-top: 1px solid var(--line); }
+
+@media (max-width: 767px) {
+  .guia { padding-block-start: var(--s-5); }
+  .guia-entrada { grid-template-columns: 1fr; }
+}
