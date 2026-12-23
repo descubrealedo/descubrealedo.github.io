@@ -65,3 +65,17 @@
   .guia { padding-block-start: var(--s-5); }
   .guia-entrada { grid-template-columns: 1fr; }
 }
+
+/* Listas que pinta guias.js */
+.guia [hidden] { display: none; }
+.guia-contenido ol:not(.guia-lista) { list-style: decimal; }
+.guia .guia-lista { padding: 0; }
+.guia .guia-lista > li { padding-block: var(--s-4); border-top: 1px solid var(--line); }
+.guia .guia-lista > li + li { margin: 0; }
+.guia .guia-lista h3, .guia .guia-fichas h3 { margin: 0 0 var(--s-1); font-size: var(--t-card); }
+.guia .guia-lista p, .guia .guia-fichas p { margin: 0 0 var(--s-1); }
+.guia .guia-meta { color: var(--muted); }
+.guia .guia-meta a, .guia .guia-lista h3 a { display: inline-block; padding-block: var(--s-2); }
+.guia .guia-fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--s-6) var(--s-5); margin: 0 0 var(--s-6); padding: 0; }
+.guia .guia-fichas figure { margin-bottom: var(--s-3); }
+.guia .guia-zona { margin-top: var(--s-5); }

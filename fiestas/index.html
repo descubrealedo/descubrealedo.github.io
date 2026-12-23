@@ -15,7 +15,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="stylesheet" href="/assets/fuentes/fuentes.css">
   <link rel="stylesheet" href="/assets/system.css?v=6">
-  <link rel="stylesheet" href="/assets/guias.css">
+  <link rel="stylesheet" href="/assets/guias.css?v=2">
 </head>
 <body>
   <header class="guia-barra">
@@ -24,6 +24,7 @@
       <nav aria-label="Principal">
         <a href="/turismo/">Turismo</a>
         <a href="/fiestas/" aria-current="page">Fiestas</a>
+        <a href="/gastronomia/">Gastronomía</a>
         <a href="/mapa/">Mapa</a>
         <a href="/informacion.html">Información</a>
       </nav>
@@ -41,13 +42,16 @@
           <figcaption>Plaza del Castillo · Descubre Aledo</figcaption>
         </figure>
       </div>
-      <section class="guia-destacado">
+      <section class="guia-destacado" data-hasta="2027-01-06">
         <h2>Auto de Reyes Magos de 2027</h2>
         <p>El programa municipal indica el <time datetime="2027-01-06T10:30:00+01:00">6 de enero de 2027 a las 10:30</time> en la Plaza de la Diputación.</p>
         <a class="btn btn--primary" href="/fiestas/auto-reyes-magos-2027/">Ver el horario y el lugar</a>
       </section>
+      <section class="guia-contenido" id="guia-navidad" hidden></section>
       <section class="guia-contenido">
-        <h2>Calendario habitual</h2>
+        <h2>Agenda del pueblo</h2>
+        <p>Ordenada por la próxima fecha. Confirma el programa de cada edición antes de venir.</p>
+        <div id="guia-agenda">
         <dl>
           <dt>Enero</dt>
           <dd>El 6 de enero se representa el Auto de Reyes Magos. En enero también suele celebrarse el Encuentro de Cuadrillas.</dd>
@@ -62,6 +66,7 @@
           <dt>Agosto</dt>
           <dd>Se celebran la Fiesta de El Barrio, La Noche en Vela y las Fiestas Patronales. Las fechas concretas se toman del programa de cada edición.</dd>
         </dl>
+        </div>
       </section>
       <section class="guia-contenido">
         <h2>La Noche en Vela</h2>
@@ -77,5 +82,7 @@
   <footer class="guia-pie">
     <div class="wrap"><a href="/">Descubre Aledo</a><a href="/legal.html">Aviso legal y contacto</a></div>
   </footer>
+<script defer src="/agenda.js?v=4"></script>
+<script defer src="/assets/guias.js?v=1"></script>
 </body>
 </html>
