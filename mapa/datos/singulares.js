@@ -142,7 +142,8 @@
     monumentos: {
       'torre-del-homenaje':1040063523, 'iglesia-de-santa-maria-la-real':183291009,
       'plaza-del-castillo':1314342043, 'la-picota':4401884173,
-      'la-muralla':1314342041, 'casco-historico':433067659
+      'la-muralla':1314342041, 'casco-historico':433067659,
+      'busto-del-tio-juan-rita':4569042075, 'monumento-al-donante-de-sangre':5789416474
     }
   };
   if (typeof module==='object') module.exports=datos;

@@ -75,25 +75,90 @@ window.MONUMENTOS = [
     encuadre: "50% 50%",
     credito: "",
     descripcion: "Un cañón de roca rojiza en la rambla de Lébor, con paredes de hasta 15 metros. Paseo fácil, pero no vayas si llueve: la rambla se llena en minutos."
+  },
+  {
+    nombre: "Fuente de Allá Abajo",
+    lat: 37.794256, lng: -1.575281, distancia: 40, giro: 2.4, inclinacion: .5,
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "Fuente de 1892, bajo las Cuestas, donde el agua brota sola. Durante mucho tiempo fue la única que abastecía al pueblo: un caño para el abrevadero y otro para el lavadero y la balsa de riego."
+  },
+  {
+    nombre: "Cruz de las Cuestas",
+    lat: 37.792581, lng: -1.574131, distancia: 38, giro: -1.95, inclinacion: .42,
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "La cruz de la calle de la Cruz marca el comienzo de las Cuestas, el camino empinado por el que se entraba a la villa amurallada. Bajando se ven paredes de greda, fósiles y la muralla encima."
+  },
+  {
+    nombre: "Busto del Tío Juan Rita",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "Homenaje a Juan Tudela Piernas, el trovero de la Cuadrilla de Aledo. Está en la calle donde nació, en «el Rancho», donde cada 6 de enero se hace el baile de pujas."
+  },
+  {
+    nombre: "Monumento al Donante de Sangre",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "En la Plaza de la Diputación. Lo puso la Hermandad de Donantes de Murcia porque Aledo fue durante años el pueblo de la región con más donantes por vecino."
+  },
+  {
+    nombre: "Las Canales y sus alfarerías",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "El barrio de los alfareros, a 600 metros del casco. Se conservan hornos morunos y restos de las balsas donde preparaban el barro."
+  },
+  {
+    nombre: "Arco de Aledo",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "A 2 km, hacia Sierra Espuña. Por encima pasaba el agua que bajaba de la sierra al pueblo. Aquí se cruzan varios senderos."
+  },
+  {
+    nombre: "Torre del Agua",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "La Torreta, ligada a la antigua captación de agua, en la zona de la Rambla de los Molinos. Se restauró en 2023."
+  },
+  {
+    nombre: "Molino Nuevo de Patalache",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "Molino de agua del siglo XVIII en la Rambla de los Molinos, al oeste del pueblo. Se conserva entero, aunque deteriorado."
+  },
+  {
+    nombre: "Cueva de la Mauta",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "Cueva de travertino en la cabecera de la Rambla de los Molinos: la formó el agua al ir dejando la cal. La senda está casi perdida; no vayas después de lluvias y no recojas fósiles."
+  },
+  {
+    nombre: "Ermita de Los Allozos",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "A unos 4 km, en un caserío abandonado que era paso obligado hacia Lorca. Está en ruinas: mírala desde fuera."
+  },
+  {
+    nombre: "Torre de Chichar",
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "Los restos de una torre, quizá de vigía, para avisar con fuego o humo entre Aledo y Lorca. Queda poco en pie."
   }
 ];
 
-// Más sitios, sin foto. Fuente: aledo.es, «Lugares de interés» (revisado el 2026-12-16).
-// Si hay foto propia o con permiso, se puede pasar a la lista de arriba.
-window.RINCONES = [
-  { zona: "En el pueblo", sitios: [
-    ["Las Cuestas", "El camino empinado por el que se entraba a la villa amurallada. Paredes de greda, fósiles y la muralla encima."],
-    ["Busto del Tío Juan Rita", "Homenaje a Juan Tudela Piernas, el trovero de la Cuadrilla de Aledo. Está en la calle donde nació, en «el Rancho», donde cada 6 de enero se hace el baile de pujas."],
-    ["Monumento al Donante de Sangre", "En la Plaza de la Diputación. Lo puso la Hermandad de Donantes de Murcia porque Aledo fue durante años el pueblo de la región con más donantes por vecino."]
-  ] },
-  { zona: "Por los alrededores", sitios: [
-    ["Arco de Aledo", "A 2 km, hacia Sierra Espuña. Por encima pasaba el agua que bajaba de la sierra al pueblo. Aquí se cruzan varios senderos."],
-    ["Las Canales y sus alfarerías", "A 600 metros. El barrio de los alfareros, con hornos morunos. Todavía se trabaja el barro y se puede visitar."],
-    ["Rambla de los Molinos", "Seis molinos de agua, al oeste del pueblo. El mejor conservado es el de Patalache."],
-    ["Ermita de Los Allozos", "A unos 4 km, en un caserío abandonado que era paso obligado hacia Lorca. De 1792 y en ruinas: mírala desde fuera."],
-    ["Torre de Chichar", "Los restos de una torre, quizá de vigía, para avisar con fuego o humo entre Aledo y Lorca. Queda poco en pie."]
-  ] }
-];
+// Más sitios, sin ficha propia (ahora mismo todos la tienen).
+window.RINCONES = [];
 
 // Vistas del pueblo de la portada y las cabeceras
 window.CREDITOS_PUEBLO = {

@@ -5,18 +5,6 @@
 window.ALEDO_CERCANAS_WEB = [{ ruta: "texturas/cerca/pabellon-polideportivo.jpg", x: -94, n: 1029, lado: 520 }];
 window.LUGARES_PUBLICOS = [
   {
-    // Situada con la ortofoto del PNOA y OpenStreetMap.
-    nombre: "Fuente de Allá Abajo", sector: "Monumento", lat: 37.794256, lng: -1.575281, distancia: 40, giro: 2.4, inclinacion: .5,
-    descripcion: "Fuente de 1892 donde el agua brota sola desde tiempos remotos. Durante mucho tiempo fue la única que abastecía al pueblo: tiene dos caños, uno para el abrevadero y otro para el lavadero y la balsa donde se guardaba el agua de riego.",
-    icono: '<path d="M12 3c-3 4-5 6.5-5 9a5 5 0 0 0 10 0c0-2.5-2-5-5-9Z"/>'
-  },
-  {
-    // Cruz de la calle de la Cruz. Situada con OpenStreetMap y la ortofoto del PNOA.
-    nombre: "Cruz de las Cuestas", sector: "Monumento", lat: 37.792581, lng: -1.574131, distancia: 38, giro: -1.95, inclinacion: .42,
-    descripcion: "Está en la bajada de la calle de la Cruz, donde empiezan las Cuestas: el camino empinado por el que se entraba a la villa amurallada.",
-    icono: '<path d="M12 2v15M7 7h10M8 21h8M9.5 17h5"/>'
-  },
-  {
     nombre: "CEIP San Cristóbal", sector: "Colegio", lat: 37.796934, lng: -1.575766, distancia: 130,
     descripcion: "El colegio público del pueblo.",
     icono: '<path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6"/>'
