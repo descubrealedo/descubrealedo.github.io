@@ -41,7 +41,7 @@
   --clay: #b4532a; --clay-ink: #fff7f0;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* un color por sector */
-  --s-bares: #b4532a; --s-aloja: #4f6238; --s-tiendas: #a8741f; --s-serv: #3f6578; --s-campo: #6b7d2a;
+  --s-bares: #b4532a; --s-aloja: #4f6238; --s-tiendas: #946519; --s-serv: #3f6578; --s-campo: #6b7d2a;
 }
 .btn { transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out); }
 .btn:active { transform: scale(0.97); }
@@ -129,7 +129,8 @@ main.story > .story__hero {
   letter-spacing: -.045em;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.story__figure span { font: 600 15px/1.35 var(--font-text); letter-spacing: 0; }
+.story__figure span { font: 600 15px/1.35 var(--font-text); letter-spacing: 0; color: #9a4522; }
+.story__chapter--dark .story__figure span { color: inherit; }
 .story__chapter > p, .story__list, .story__sources { max-width: 65ch; }
 .story__chapter > p + p { margin-top: 16px; }
 .story__chapter--dark { isolation: isolate; color: var(--bg); border: 0; }

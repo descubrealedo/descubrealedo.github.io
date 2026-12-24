@@ -55,7 +55,7 @@ if (vistasCompletas[location.hash]) {
   --clay: #b4532a; --clay-ink: #fff7f0;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* un color por sector */
-  --s-bares: #b4532a; --s-aloja: #4f6238; --s-tiendas: #a8741f; --s-serv: #3f6578; --s-campo: #6b7d2a;
+  --s-bares: #b4532a; --s-aloja: #4f6238; --s-tiendas: #946519; --s-serv: #3f6578; --s-campo: #6b7d2a;
 }
 html { scroll-behavior: smooth; }
 ::selection { background: var(--clay); color: var(--clay-ink); }
@@ -665,7 +665,7 @@ body.det-open { overflow: hidden; }
 main > section.agenda > .agenda__in { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   grid-template-areas: "head head" "navi navi" "next list" "nota list"; gap: 28px clamp(32px, 5vw, 72px); align-items: start; }
 .agenda__head { grid-area: head; max-width: 60ch; }
-.agenda__kicker { margin: 0 0 10px; font: 600 13px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); }
+.agenda__kicker { margin: 0 0 10px; font: 600 13px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: #9a4522; }
 .agenda h2 { margin: 0; font: 400 clamp(44px, 6vw, 88px)/.95 var(--font-display); letter-spacing: -.035em; }
 .agenda h2 em { font-style: italic; color: var(--clay); }
 .agenda__sub { margin: 18px 0 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--muted); }
@@ -680,7 +680,8 @@ main > section.agenda > .agenda__in { display: grid !important; grid-template-co
 .ticket:hover { rotate: 0deg; translate: 0 -4px; }
 .ticket__label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0;
   font: 600 12px/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: #f3c9a8; }
-.ticket__cuenta { padding: 6px 10px; border-radius: 999px; background: rgba(255,247,240,.16); letter-spacing: .02em; text-transform: none; font-size: 13px; color: #fff7f0; white-space: nowrap; }
+.ticket__label > span:first-child { color: #fff7f0; }
+.ticket__cuenta { padding: 6px 10px; border-radius: 999px; background: rgba(42,14,4,.28); letter-spacing: .02em; text-transform: none; font-size: 13px; color: #fff7f0; white-space: nowrap; }
 .ticket__fecha { display: flex; align-items: baseline; gap: 14px; margin: 4px 0 0; }
 .ticket__dia { font: 400 clamp(88px, 11vw, 150px)/.8 var(--font-display); letter-spacing: -.05em; }
 .ticket__mes { font: 400 italic clamp(26px, 2.6vw, 36px)/1 var(--font-display); color: #f3c9a8; }
@@ -788,8 +789,8 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
 .js-linea .history__timeline li::before { transform: translateX(-50%) scale(.4); opacity: .35;
   transition: transform 500ms cubic-bezier(.34,1.56,.64,1), opacity 300ms, box-shadow 600ms; }
 .js-linea .history__timeline li.is-on::before { transform: translateX(-50%) scale(1.5); opacity: 1; box-shadow: 0 0 0 6px rgba(180,83,42,.15); }
-.js-linea .history__timeline li > * { opacity: .35; transition: opacity 500ms var(--ease-out), translate 500ms var(--ease-out); translate: 12px 0; }
-.js-linea .history__timeline li.is-on > * { opacity: 1; translate: 0 0; }
+.js-linea .history__timeline li > * { transition: translate 500ms var(--ease-out); translate: 12px 0; }
+.js-linea .history__timeline li.is-on > * { translate: 0 0; }
 .history__timeline strong { font: 400 clamp(28px, 3.2vw, 44px)/1 var(--font-display); letter-spacing: -.02em; }
 .history__timeline p { margin: 0; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.5; color: var(--muted); }
 .history__actions { margin-top: var(--s-4); }
@@ -810,6 +811,9 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
 .foot__logo { display: block; flex: none; }
 .foot__logo img { display: block; height: 64px; width: auto; }
 @media (max-width: 639px) { .foot__logo img { height: 52px; } }
+/* Contraste mínimo 4,5:1 (accesibilidad) */
+.ticket__meta, .ticket__meta > span, .cta__box > div > p { color: #fff7f0; }
+.ag__mes, .llegar__bus td small { color: #9a4522; }
 </style>
 <script type="application/ld+json">
 {

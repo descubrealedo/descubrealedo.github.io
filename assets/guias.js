@@ -42,7 +42,7 @@
         var nota = soloMes ? 'Día por confirmar' : ev.fechaTexto ? '' : (ev.aprox ? 'Fecha aproximada' : falta(x.f.desde, x.f.hasta));
         return '<li><h3>' + e(ev.nombre) + '</h3><p class="guia-fecha"><strong>' + e(cuando.charAt(0).toUpperCase() + cuando.slice(1)) + '</strong>' +
           (ev.hora ? ' · ' + e(ev.hora) + ' h' : '') + (nota ? ' · ' + nota : '') + '</p><p>' + e(ev.descripcion) + '</p><p class="guia-meta">' + e(ev.lugar || 'Aledo') +
-          (soloMes || ev.cuando.rango ? '' : ' · <a href="' + e(calendario(ev, x.f)) + '" target="_blank" rel="noopener" aria-label="Añadir ' + e(ev.nombre) + ' a mi calendario">Añadir al calendario</a>') + '</p></li>';
+          (soloMes || ev.cuando.rango ? '' : ' · <a href="' + e(calendario(ev, x.f)) + '" target="_blank" rel="noopener" aria-label="Añadir al calendario: ' + e(ev.nombre) + '">Añadir al calendario</a>') + '</p></li>';
       }).join('') + '</ol>';
   }
 

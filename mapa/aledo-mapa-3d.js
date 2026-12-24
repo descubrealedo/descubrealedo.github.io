@@ -1077,7 +1077,7 @@
     return pintar;
   }
 const sectores={
-    'Bares y restaurantes':'#b4532a', 'Alojamientos':'#4f6238', 'Tiendas':'#a8741f',
+    'Bares y restaurantes':'#b4532a', 'Alojamientos':'#4f6238', 'Tiendas':'#946519',
     'Servicios':'#3f6578', 'Campo y empresas':'#6b7d2a'
   };
   const idFicha=n=>'../index.html#'+G.clave(n.nombre);
@@ -1457,7 +1457,7 @@ const sectores={
     }
     const anda=()=>vivo&&disponible&&enPantalla&&!document.hidden;
     function movimiento(si) {
-      vivo=si;$('movimiento').textContent=si?'Pausar':'Animar';$('movimiento').setAttribute('aria-label',si?'Pausar las animaciones':'Poner en marcha las animaciones');
+      vivo=si;$('movimiento').textContent=si?'Pausar':'Animar';$('movimiento').setAttribute('aria-label',si?'Pausar las animaciones':'Animar el mapa');
       relojAntes=0;solicitar();
     }
     function fotograma(t) {
