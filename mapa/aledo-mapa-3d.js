@@ -1229,6 +1229,7 @@ const sectores={
       const h=el('h2','',n.nombre);h.id='nombre-ficha';cuerpo.append(h);
       if(n.direccion) cuerpo.append(el('p','direccion',n.direccion));
       if(p.monumento && n.descripcion) cuerpo.append(el('p','descripcion',n.descripcion));
+      if(p.monumento && n.aviso) cuerpo.append(el('p','descripcion','⚠ '+n.aviso));
       if(n.horario) cuerpo.append(el('p','horario',n.horario));
       if(n.horarioConfirmado===false) cuerpo.append(el('p','confirmacion','Horario sin confirmar'));
       if(p.fuera && p.p) cuerpo.append(el('p','distancia',km(Math.hypot(...p.p))+' desde la plaza del Castillo · '+rumbo(p.p)));

@@ -1,5 +1,6 @@
 // ===============================================================
 //  DESCUBRE ALEDO — MONUMENTOS Y FOTOS DEL PUEBLO
+//  zona: "pueblo" o "alrededores". aviso: solo en sitios difíciles.
 //  Aquí van las tarjetas de "Monumentos de Aledo" y el crédito
 //  de cada foto que no es nuestra.
 //
@@ -21,6 +22,7 @@
 window.MONUMENTOS = [
   {
     nombre: "Torre del Homenaje",
+    zona: "pueblo",
     foto: "fotos/mon-torre-atardecer.jpg",
     encuadre: "50% 55%",
     credito: "Descubre Aledo",
@@ -28,6 +30,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Iglesia de Santa María la Real",
+    zona: "pueblo",
     foto: "fotos/mon-santa-maria-atardecer.jpg",
     encuadre: "55% 50%",
     credito: "Descubre Aledo",
@@ -35,6 +38,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Plaza del Castillo",
+    zona: "pueblo",
     foto: "fotos/mon-plaza-castillo-atardecer.jpg",
     encuadre: "50% 50%",
     credito: "Descubre Aledo",
@@ -42,6 +46,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "La Picota",
+    zona: "pueblo",
     foto: "fotos/mon-picota-atardecer.jpg",
     encuadre: "50% 50%",
     credito: "Descubre Aledo",
@@ -49,6 +54,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Puerta de las Tradiciones",
+    zona: "pueblo",
     lat: 37.79160, lng: -1.57345,
     foto: "fotos/mon-puerta-tradiciones-atardecer.jpg",
     encuadre: "50% 50%",
@@ -57,6 +63,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "La Muralla",
+    zona: "pueblo",
     foto: "fotos/mon-muralla.jpg",
     encuadre: "50% 50%",
     credito: "",
@@ -64,28 +71,15 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Casco histórico",
+    zona: "pueblo",
     foto: "fotos/mon-casco-historico.jpg",
     encuadre: "55% 50%",
     credito: "",
     descripcion: "Calles empinadas, tejados de teja árabe y casas encaladas alrededor de la iglesia. Desde 1988 es Conjunto Histórico, Bien de Interés Cultural: se ve mejor andando, sin prisa."
   },
   {
-    nombre: "Estrecho de la Arboleja",
-    foto: "fotos/mon-estrecho-arboleja.jpg",
-    encuadre: "50% 50%",
-    credito: "",
-    descripcion: "Un cañón de roca rojiza en la rambla de Lébor, con paredes de hasta 15 metros. Paseo fácil, pero no vayas si llueve: la rambla se llena en minutos."
-  },
-  {
-    nombre: "Fuente de Allá Abajo",
-    lat: 37.794256, lng: -1.575281, distancia: 40, giro: 2.4, inclinacion: .5,
-    foto: "fotos/mon-sin-foto.svg",
-    encuadre: "50% 50%",
-    credito: "",
-    descripcion: "Fuente de 1892, bajo las Cuestas, donde el agua brota sola. Durante mucho tiempo fue la única que abastecía al pueblo: un caño para el abrevadero y otro para el lavadero y la balsa de riego."
-  },
-  {
     nombre: "Cruz de las Cuestas",
+    zona: "pueblo",
     lat: 37.792581, lng: -1.574131, distancia: 38, giro: -1.95, inclinacion: .42,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
@@ -93,7 +87,17 @@ window.MONUMENTOS = [
     descripcion: "La cruz de la calle de la Cruz marca el comienzo de las Cuestas, el camino empinado por el que se entraba a la villa amurallada. Bajando se ven paredes de greda, fósiles y la muralla encima."
   },
   {
+    nombre: "Fuente de Allá Abajo",
+    zona: "pueblo",
+    lat: 37.794256, lng: -1.575281, distancia: 40, giro: 2.4, inclinacion: .5,
+    foto: "fotos/mon-sin-foto.svg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "Fuente de 1892, bajo las Cuestas, donde el agua brota sola. Durante mucho tiempo fue la única que abastecía al pueblo: un caño para el abrevadero y otro para el lavadero y la balsa de riego."
+  },
+  {
     nombre: "Busto del Tío Juan Rita",
+    zona: "pueblo",
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
@@ -101,6 +105,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Monumento al Donante de Sangre",
+    zona: "pueblo",
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
@@ -108,6 +113,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Las Canales y sus alfarerías",
+    zona: "alrededores",
     lat: 37.797108, lng: -1.579027, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
@@ -115,7 +121,17 @@ window.MONUMENTOS = [
     descripcion: "El barrio de los alfareros, a 600 metros del casco. Se conservan hornos morunos y restos de las balsas donde preparaban el barro."
   },
   {
+    nombre: "Estrecho de la Arboleja",
+    zona: "alrededores",
+    aviso: "No vayas si llueve o hay aviso: la rambla se llena en minutos.",
+    foto: "fotos/mon-estrecho-arboleja.jpg",
+    encuadre: "50% 50%",
+    credito: "",
+    descripcion: "Un cañón de roca rojiza en la rambla de Lébor, con paredes de hasta 15 metros. Paseo fácil."
+  },
+  {
     nombre: "Arco de Aledo",
+    zona: "alrededores",
     lat: 37.808194, lng: -1.569179, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
@@ -124,6 +140,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Torre del Agua",
+    zona: "alrededores",
     lat: 37.787843, lng: -1.574172, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
@@ -132,6 +149,7 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Molino Nuevo de Patalache",
+    zona: "alrededores",
     lat: 37.791099, lng: -1.583329, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
@@ -140,22 +158,28 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Cueva de la Mauta",
+    zona: "alrededores",
+    aviso: "Difícil de encontrar: la senda está casi perdida. No vayas después de lluvias.",
     lat: 37.790848, lng: -1.583496, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
-    descripcion: "Cueva de travertino en la cabecera de la Rambla de los Molinos: la formó el agua al ir dejando la cal. La senda está casi perdida; no vayas después de lluvias y no recojas fósiles."
+    descripcion: "Cueva de travertino en la cabecera de la Rambla de los Molinos: la formó el agua al ir dejando la cal. No recojas fósiles."
   },
   {
     nombre: "Ermita de Los Allozos",
+    zona: "alrededores",
+    aviso: "Está en ruinas: no entres, mírala desde fuera. A unos 4 km del pueblo.",
     lat: 37.773489, lng: -1.610645, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
-    descripcion: "A unos 4 km, en un caserío abandonado que era paso obligado hacia Lorca. Está en ruinas: mírala desde fuera."
+    descripcion: "A unos 4 km, en un caserío abandonado que era paso obligado hacia Lorca."
   },
   {
     nombre: "Torre de Chichar",
+    zona: "alrededores",
+    aviso: "Lejos del pueblo, a unos 6 km en línea recta, y en lo alto de un monte.",
     lat: 37.764097, lng: -1.639165, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",

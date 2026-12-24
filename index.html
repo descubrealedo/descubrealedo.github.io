@@ -246,6 +246,11 @@ main > section.monu > .mas { display: grid !important; grid-template-columns: mi
 .monu.is-paused .monu__bar, .monu__list:hover .monu__bar { animation-play-state: paused; }
 @keyframes monu-bar { from { width: 0; } to { width: 100%; } }
 .monu__mini { display: none; }
+.monu__zonas { display: flex; flex-wrap: wrap; gap: 10px; }
+.monu__zonas button { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid #B99A65; background: transparent; color: #F8F5EC; font: 600 15px/1.2 var(--font-text); cursor: pointer; }
+.monu__zonas button[aria-pressed="true"] { background: #F8F5EC; color: #194631; }
+.monu__list li[hidden] { display: none !important; }
+.monu__aviso, .monu__item[aria-pressed="true"] .monu__aviso { display: block; max-width: 50ch; padding: 8px 12px; border-radius: 10px; background: #f6e3d8; color: #6f2f12; font: 600 14px/1.45 var(--font-text); }
 
 /* La silueta de Aledo, que se dibuja en dorado al llegar */
 .monu__sky { display: block; width: 100%; height: auto; margin-top: clamp(56px, 8vw, 112px); }
@@ -1054,6 +1059,10 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
           <p>Sube hasta la torre y <em>empieza por ahí.</em></p>
           <p>La iglesia está al lado, la muralla a los pies y el valle entero delante. Todo eso se ve andando. Para el Estrecho de la Arboleja, a dos kilómetros, coge el coche o ponte las botas.</p>
         </div>
+        <div class="monu__zonas" id="monu-zonas" role="group" aria-label="Elegir zona">
+          <button type="button" data-zona="pueblo" aria-pressed="true">En el pueblo</button>
+          <button type="button" data-zona="alrededores" aria-pressed="false">Por los alrededores</button>
+        </div>
       </div>
       <div class="monu__stage" aria-live="polite">
         <span class="monu__sol" aria-hidden="true"></span>
@@ -1268,7 +1277,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   document.head.appendChild(s);
 })();
 </script>
-<script src="monumentos.js?v=12"></script>
+<script src="monumentos.js?v=13"></script>
 <script src="agenda.js?v=4"></script>
 <script>
 (function () {
@@ -1521,6 +1530,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
         '<span class="monu__mini" style="--encuadre:' + esc(m.encuadre || '50% 50%') + '"><img src="' + esc(m.foto) + '" alt="" loading="lazy" decoding="async">' +
         (m.credito ? '<span class="credito">' + esc(textoCredito(m.credito)) + '</span>' : '') + '</span>' +
         '<span class="monu__name">' + esc(m.nombre) + '</span><span class="monu__desc">' + esc(m.descripcion) + '</span>' +
+        (m.aviso ? '<span class="monu__aviso">⚠ ' + esc(m.aviso) + '</span>' : '') +
         '<i class="monu__bar" aria-hidden="true"></i></button></li>';
     }).join('');
     // Más rincones, sin foto
@@ -1530,7 +1540,16 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     }).join('');
     var botones = list.querySelectorAll('.monu__item');
     var puntos = document.getElementById('monu-count');
-    puntos.innerHTML = M.map(function (m, i) { return '<li' + (i ? '' : ' class="is-on"') + '></li>'; }).join('');
+    var zonas = document.getElementById('monu-zonas'), visibles = [];
+    function ponZona(z) {
+      visibles = [];
+      botones.forEach(function (b, i) { var si = M[i].zona === z; b.parentNode.hidden = !si; if (si) visibles.push(i); });
+      zonas.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.zona === z); });
+      puntos.innerHTML = visibles.map(function (i, j) { return '<li' + (j ? '' : ' class="is-on"') + '></li>'; }).join('');
+      list.scrollLeft = 0;
+      muestra(visibles[0]);
+    }
+    zonas.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ponZona(b.dataset.zona); });
     list.addEventListener('scroll', function () {
       var li = list.firstElementChild; if (!li) return;
       var n = Math.round(list.scrollLeft / (li.offsetWidth + 16));
@@ -1565,10 +1584,10 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
     });
     // cambia solo cada 7 s (la línea dorada marca el tiempo); se para al pasar el ratón o si no se ve
     list.addEventListener('animationend', function (e) {
-      if (e.target.classList.contains('monu__bar') && list.classList.contains('is-auto')) muestra((cur + 1) % M.length);
+      if (e.target.classList.contains('monu__bar') && list.classList.contains('is-auto')) muestra(visibles[(visibles.indexOf(cur) + 1) % visibles.length]);
     });
     if (!quieto && matchMedia('(min-width: 900px)').matches) list.classList.add('is-auto');
-    muestra(0);
+    ponZona('pueblo');
     if ('IntersectionObserver' in window) {
       if (!quieto) sec.classList.add('va-a-dibujar');
       var vigia = new IntersectionObserver(function (entradas) {
