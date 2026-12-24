@@ -202,7 +202,10 @@ window.NEGOCIOS = [
     direccion: "Calle Lorca, 1, 30859 Aledo, Murcia",
     resenas: "https://search.google.com/local/writereview?placeid=ChIJA1-ZfgDtZA0RVA1bLtam62Q",
     web: "", instagram: "", facebook: "",
-    foto: "",
+    foto: "fotos/dtapeo-entrada.jpg",
+    fotoMini: "fotos/mini/dtapeo-entrada.jpg",
+    fotoAncho: 1600,
+    fotos: [{ src: "fotos/dtapeo-entrada.jpg", credito: "Descubre Aledo" }],
     icono: "🍺"
   },
   {
