@@ -87,9 +87,9 @@ window.MONUMENTOS = [
   {
     nombre: "Cruz de las Cuestas",
     lat: 37.792581, lng: -1.574131, distancia: 38, giro: -1.95, inclinacion: .42,
-    foto: "fotos/mon-sin-foto.svg",
+    foto: "fotos/mon-prueba-cuestas.jpg",
     encuadre: "50% 50%",
-    credito: "",
+    credito: "aledo.es (de prueba)",
     descripcion: "La cruz de la calle de la Cruz marca el comienzo de las Cuestas, el camino empinado por el que se entraba a la villa amurallada. Bajando se ven paredes de greda, fósiles y la muralla encima."
   },
   {
@@ -97,17 +97,18 @@ window.MONUMENTOS = [
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
-    descripcion: "Homenaje a Juan Tudela Piernas, el trovero de la Cuadrilla de Aledo. Está en la calle donde nació, en «el Rancho», donde cada 6 de enero se hace el baile de pujas."
+    descripcion: "Homenaje a Juan Tudela Piernas, el trovero de la Cuadrilla de Aledo. Es obra de Antonio Labaña y está en la calle Marqueses, donde nació: «el Rancho», donde cada 6 de enero se hace el baile de pujas."
   },
   {
     nombre: "Monumento al Donante de Sangre",
-    foto: "fotos/mon-sin-foto.svg",
+    foto: "fotos/mon-prueba-donantes.jpg",
     encuadre: "50% 50%",
-    credito: "",
+    credito: "aledo.es (de prueba)",
     descripcion: "En la Plaza de la Diputación. Lo puso la Hermandad de Donantes de Murcia porque Aledo fue durante años el pueblo de la región con más donantes por vecino."
   },
   {
     nombre: "Las Canales y sus alfarerías",
+    lat: 37.797108, lng: -1.579027, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
@@ -115,13 +116,15 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Arco de Aledo",
-    foto: "fotos/mon-sin-foto.svg",
+    lat: 37.808194, lng: -1.569179, distancia: 140,
+    foto: "fotos/mon-prueba-arcoaledo.jpg",
     encuadre: "50% 50%",
-    credito: "",
+    credito: "aledo.es (de prueba)",
     descripcion: "A 2 km, hacia Sierra Espuña. Por encima pasaba el agua que bajaba de la sierra al pueblo. Aquí se cruzan varios senderos."
   },
   {
     nombre: "Torre del Agua",
+    lat: 37.787843, lng: -1.574172, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
@@ -129,13 +132,15 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Molino Nuevo de Patalache",
-    foto: "fotos/mon-sin-foto.svg",
+    lat: 37.791099, lng: -1.583329, distancia: 140,
+    foto: "fotos/mon-prueba-molinos.jpg",
     encuadre: "50% 50%",
-    credito: "",
+    credito: "aledo.es (de prueba)",
     descripcion: "Molino de agua del siglo XVIII en la Rambla de los Molinos, al oeste del pueblo. Se conserva entero, aunque deteriorado."
   },
   {
     nombre: "Cueva de la Mauta",
+    lat: 37.790848, lng: -1.583496, distancia: 140,
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
@@ -143,16 +148,18 @@ window.MONUMENTOS = [
   },
   {
     nombre: "Ermita de Los Allozos",
-    foto: "fotos/mon-sin-foto.svg",
+    lat: 37.773489, lng: -1.610645, distancia: 140,
+    foto: "fotos/mon-prueba-ermita.jpg",
     encuadre: "50% 50%",
-    credito: "",
+    credito: "aledo.es (de prueba)",
     descripcion: "A unos 4 km, en un caserío abandonado que era paso obligado hacia Lorca. Está en ruinas: mírala desde fuera."
   },
   {
     nombre: "Torre de Chichar",
-    foto: "fotos/mon-sin-foto.svg",
+    lat: 37.764097, lng: -1.639165, distancia: 140,
+    foto: "fotos/mon-prueba-torrechichar.jpg",
     encuadre: "50% 50%",
-    credito: "",
+    credito: "aledo.es (de prueba)",
     descripcion: "Los restos de una torre, quizá de vigía, para avisar con fuego o humo entre Aledo y Lorca. Queda poco en pie."
   }
 ];
