@@ -68,7 +68,7 @@
       return '<h3 class="guia-zona">' + z[1] + '</h3><ul class="guia-fichas">' + window.MONUMENTOS.filter(function (m) { return m.zona === z[0]; }).map(function (m) {
       return '<li><figure><img src="/' + e(m.foto) + '" alt="' + e(m.nombre) + '" loading="lazy" decoding="async" style="object-position:' + e(m.encuadre || '50% 50%') + '">' +
         (m.credito ? '<figcaption>Foto: ' + e(m.credito) + '</figcaption>' : '') + '</figure><h3>' + e(m.nombre) + '</h3><p>' + e(m.descripcion) + '</p>' +
-        (m.aviso ? '<p><strong>⚠ ' + e(m.aviso) + '</strong></p>' : '') + '</li>';
+        (m.aviso ? '<details class="guia-aviso"><summary>⚠ Antes de ir</summary><p>' + e(m.aviso) + '</p></details>' : '') + '</li>';
       }).join('') + '</ul>';
     }).join('') + (window.RINCONES || []).map(function (z) {
       return '<h3 class="guia-zona">' + e(z.zona) + '</h3><dl>' + z.sitios.map(function (s) { return '<dt>' + e(s[0]) + '</dt><dd>' + e(s[1]) + '</dd>'; }).join('') + '</dl>';

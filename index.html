@@ -250,7 +250,12 @@ main > section.monu > .mas { display: grid !important; grid-template-columns: mi
 .monu__zonas button { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid #B99A65; background: transparent; color: #F8F5EC; font: 600 15px/1.2 var(--font-text); cursor: pointer; }
 .monu__zonas button[aria-pressed="true"] { background: #F8F5EC; color: #194631; }
 .monu__list li[hidden] { display: none !important; }
-.monu__aviso, .monu__item[aria-pressed="true"] .monu__aviso { display: block; max-width: 50ch; padding: 8px 12px; border-radius: 10px; background: #f6e3d8; color: #6f2f12; font: 600 14px/1.45 var(--font-text); }
+.monu__aviso { font: 400 13px/1.45 var(--font-text); color: #e2cb9c; padding: 6px 4px 0; max-width: 50ch; }
+.monu__aviso summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; font-weight: 600; }
+.monu__aviso p { margin: 0 0 8px; color: #F8F5EC; }
+@media (min-width: 900px) { .monu__item[aria-pressed="false"] + .monu__aviso { display: none; } }
+.monu__ped { margin: 0; font: 400 15px/1.5 var(--font-text); }
+.monu__ped a { color: #e2cb9c; }
 
 /* La silueta de Aledo, que se dibuja en dorado al llegar */
 .monu__sky { display: block; width: 100%; height: auto; margin-top: clamp(56px, 8vw, 112px); }
@@ -1063,6 +1068,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
           <button type="button" data-zona="pueblo" aria-pressed="true">En el pueblo</button>
           <button type="button" data-zona="alrededores" aria-pressed="false">Por los alrededores</button>
         </div>
+        <p class="monu__ped"><a href="turismo/index.html#pedanias">Conoce las pedanías de Aledo</a></p>
       </div>
       <div class="monu__stage" aria-live="polite">
         <span class="monu__sol" aria-hidden="true"></span>
@@ -1277,7 +1283,7 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
   document.head.appendChild(s);
 })();
 </script>
-<script src="monumentos.js?v=13"></script>
+<script src="monumentos.js?v=14"></script>
 <script src="agenda.js?v=4"></script>
 <script>
 (function () {
@@ -1530,8 +1536,8 @@ main > section.llegar > .llegar__in { display: grid !important; grid-template-co
         '<span class="monu__mini" style="--encuadre:' + esc(m.encuadre || '50% 50%') + '"><img src="' + esc(m.foto) + '" alt="" loading="lazy" decoding="async">' +
         (m.credito ? '<span class="credito">' + esc(textoCredito(m.credito)) + '</span>' : '') + '</span>' +
         '<span class="monu__name">' + esc(m.nombre) + '</span><span class="monu__desc">' + esc(m.descripcion) + '</span>' +
-        (m.aviso ? '<span class="monu__aviso">⚠ ' + esc(m.aviso) + '</span>' : '') +
-        '<i class="monu__bar" aria-hidden="true"></i></button></li>';
+        '<i class="monu__bar" aria-hidden="true"></i></button>' +
+        (m.aviso ? '<details class="monu__aviso"><summary>⚠ Antes de ir</summary><p>' + esc(m.aviso) + '</p></details>' : '') + '</li>';
     }).join('');
     // Más rincones, sin foto
     var mas = document.getElementById('mas-rincones'), Z = window.RINCONES || [];

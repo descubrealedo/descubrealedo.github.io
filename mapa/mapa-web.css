@@ -99,3 +99,4 @@ body {
   #alternar { min-height: 44px }
   .solo-lista #ficha { max-height: 100% }
 }
+.aviso-mapa { margin: .25rem 0; font-size: .72rem; line-height: 1.35; color: #8a3d1b; }

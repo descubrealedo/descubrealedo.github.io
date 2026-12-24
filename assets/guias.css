@@ -79,3 +79,5 @@
 .guia .guia-fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--s-6) var(--s-5); margin: 0 0 var(--s-6); padding: 0; }
 .guia .guia-fichas figure { margin-bottom: var(--s-3); }
 .guia .guia-zona { margin-top: var(--s-5); }
+.guia .guia-aviso { font-size: .85rem; }
+.guia .guia-aviso summary { cursor: pointer; min-height: 32px; font-weight: 600; }

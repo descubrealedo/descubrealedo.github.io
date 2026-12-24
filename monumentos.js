@@ -118,7 +118,7 @@ window.MONUMENTOS = [
     foto: "fotos/mon-sin-foto.svg",
     encuadre: "50% 50%",
     credito: "",
-    descripcion: "El barrio de los alfareros, a 600 metros del casco. Se conservan hornos morunos y restos de las balsas donde preparaban el barro."
+    descripcion: "La pedanía de los alfareros, a 600 metros del casco. Se conservan hornos morunos y restos de las balsas donde preparaban el barro."
   },
   {
     nombre: "Estrecho de la Arboleja",
