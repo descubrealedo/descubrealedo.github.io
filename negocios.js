@@ -195,7 +195,7 @@ window.NEGOCIOS = [
     nombre: "D'Tapeo Bar",
     lat: 37.7953432, lng: -1.572655, // ubicación para el mapa
     sector: "Bares y restaurantes",
-    descripcion: "Bar de tapeo en la calle Lorca. Abre temprano para el café y los fines de semana alarga hasta la madrugada.",
+    descripcion: "Bar de tapeo en la calle Lorca, justo debajo del Centro Social de Mayores: se entra por el mismo edificio. Abre temprano para el café y los fines de semana alarga hasta la madrugada.",
     horario: "Domingo a jueves: 7:00–21:00. Viernes y sábado: 7:00–1:00.",
     horarioConfirmado: false,
     telefono: "",
