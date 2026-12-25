@@ -205,7 +205,10 @@ window.NEGOCIOS = [
     foto: "fotos/dtapeo-entrada.jpg",
     fotoMini: "fotos/mini/dtapeo-entrada.jpg",
     fotoAncho: 1600,
-    fotos: [{ src: "fotos/dtapeo-entrada.jpg", credito: "Descubre Aledo" }],
+    fotos: [
+      { src: "fotos/dtapeo-entrada.jpg", credito: "Descubre Aledo" },
+      { src: "fotos/dtapeo-interior.jpg", credito: "D'Tapeo Bar" }
+    ],
     icono: "🍺"
   },
   {
