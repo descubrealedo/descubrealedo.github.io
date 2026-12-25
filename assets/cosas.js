@@ -1,7 +1,7 @@
 // «Cosas de aquí»: pinta lo que Jesús ha marcado con «sí» en la hoja de respuestas.
 (function () {
-  var FORMULARIO = ''; // enlace del formulario (el que se manda por WhatsApp)
-  var DATOS = '';      // dirección de la aplicación web del script (acaba en /exec)
+  var FORMULARIO = 'https://docs.google.com/forms/d/e/1FAIpQLSfXX0us8qm38si6G_UkWkLg9fesQdOa0kpmlKSFPOsNdPyzIA/viewform'; // enlace del formulario (el que se manda por WhatsApp)
+  var DATOS = 'https://script.google.com/macros/s/AKfycbwVnS-y0b9SNBtT2vTup_J2RGxRSZNMN3yC5Hz_gM9yPUh_Wa0EKQ-H0r0Uxz2qyKzX/exec'; // dirección de la aplicación web del script (acaba en /exec)
   var caja = document.getElementById('cosas'), boton = document.getElementById('contar');
   if (FORMULARIO) {
     boton.href = FORMULARIO; boton.hidden = false;
