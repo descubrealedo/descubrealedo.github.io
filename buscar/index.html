@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es" data-type="place" data-radius="soft" data-buttons="block">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscar en Aledo · Descubre Aledo</title>
+  <meta name="description" content="Busca en Descubre Aledo: negocios, monumentos, fiestas, rutas, teléfonos, autobús y gastronomía de Aledo (Murcia).">
+  <link rel="canonical" href="https://descubrealedo.es/buscar/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="/assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="/assets/system.css?v=6">
+  <link rel="stylesheet" href="/assets/guias.css?v=20261224">
+  <style>
+    .busca input { box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 var(--s-4); font: inherit; font-size: 18px; color: inherit; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); }
+    .busca ul { list-style: none; margin: 0; padding: 0; }
+    .busca li { border-bottom: 1px solid var(--line); }
+    .guia .busca li a { display: block; padding: var(--s-3) 0; text-decoration: none; }
+    .busca li strong { display: block; }
+    .busca li span { display: block; font-size: var(--t-small); color: var(--muted); }
+    .busca .ideas { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-block: var(--s-3); }
+    .busca .ideas button { min-height: 44px; padding: 0 var(--s-4); font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="guia-barra">
+    <div class="wrap">
+      <a class="guia-marca" href="/"><img src="/marca/icono.png" width="28" height="34" alt="">Descubre Aledo</a>
+      <nav aria-label="Principal">
+        <a href="/buscar/" aria-current="page">Buscar</a>
+        <a href="/turismo/">Turismo</a>
+        <a href="/fiestas/">Fiestas</a>
+        <a href="/gastronomia/">Gastronomía</a>
+        <a href="/mapa/">Mapa</a>
+        <a href="/informacion.html">Información</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guia wrap">
+    <div class="guia-contenido busca">
+      <h1>Buscar en Aledo</h1>
+      <input id="q" type="search" aria-label="Qué buscas" placeholder="Farmacia, autobús, torre, jallullo…" autocomplete="off">
+      <div class="ideas" id="ideas"></div>
+      <p id="cuenta" role="status"></p>
+      <ul id="res"></ul>
+      <noscript><p>El buscador necesita JavaScript. Tienes todo en la <a href="/">portada</a>.</p></noscript>
+    </div>
+  </main>
+  <footer class="guia-pie">
+    <div class="wrap"><a href="/">Descubre Aledo</a><a href="/legal.html">Aviso legal y contacto</a></div>
+  </footer>
+<script defer src="/negocios.js?v=15"></script>
+<script defer src="/monumentos.js?v=14"></script>
+<script defer src="/agenda.js?v=4"></script>
+<script defer src="/assets/buscar.js?v=1"></script>
+</body>
+</html>
