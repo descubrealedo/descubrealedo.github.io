@@ -5,6 +5,7 @@
   var APARTADOS = ['Historias y leyendas', 'Palabras y dichos', 'Recetas de casa', 'Lugares y parajes', 'Recuerdos de antes'];
   var caja = document.getElementById('cosas'), boton = document.getElementById('contar');
   if (FORMULARIO) { boton.href = FORMULARIO; boton.hidden = false; }
+  else document.getElementById('pronto').hidden = false;
 
   function el(tag, texto, clase) { var n = document.createElement(tag); n.textContent = texto; if (clase) n.className = clase; return n; }
   function pinta(lista) {

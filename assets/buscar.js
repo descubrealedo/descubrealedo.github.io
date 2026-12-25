@@ -32,6 +32,7 @@
     ['Jallullo, gornazo, migas y mantellina', 'Qué se come y se bebe en Aledo', '/gastronomia/', 'comida plato tipico receta gastronomia jallullo gornazo migas mantellina uva dominga'],
     ['Auto de Reyes Magos 2027', '6 de enero · horario y lugar', '/fiestas/auto-reyes-magos-2027/', 'reyes auto navidad enero cuadrilla'],
     ['Mapa interactivo', 'El pueblo en 3D, con los negocios', '/mapa/', 'mapa calle donde esta plano'],
+    ['Cosas de aquí', 'Historias, palabras, recetas y recuerdos de los vecinos', '/cosas-de-aqui/', 'leyenda historia palabra dicho receta recuerdo vecino paraje cosas'],
     ['Contacto y avisar de un error', 'Escribe a Descubre Aledo', '/legal.html#contacto', 'contacto correo error sugerencia foto']
   ];
 
