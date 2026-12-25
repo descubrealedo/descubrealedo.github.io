@@ -11,10 +11,19 @@
   <link rel="stylesheet" href="/assets/system.css?v=6">
   <link rel="stylesheet" href="/assets/guias.css?v=20261224">
   <style>
-    .cosa { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
-    .cosa h3 { margin-bottom: var(--s-2); }
+    .estreno { text-align: center; max-width: 46rem; margin: 0 auto var(--s-6); }
+    .guia .estreno h1 { font-size: clamp(40px, 11vw, 68px); line-height: 1.05; }
+    .sello { display: inline-block; padding: 6px 14px; margin-bottom: var(--s-4); border-radius: 999px; background: #b4532a; color: #fff7f0; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+    .guia .estreno figure img { aspect-ratio: 16 / 9; margin-top: var(--s-5); }
+    .fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s-4); }
+    .ficha { padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+    .ficha i { display: block; font-style: normal; font-size: 32px; margin-bottom: var(--s-2); }
+    .guia .ficha h2 { font-size: 22px; }
+    .ficha em { color: var(--muted); }
+    .cierre { text-align: center; margin-top: var(--s-7); }
+    .cosa { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+    .guia .cosa h3 { font-size: 18px; margin-bottom: var(--s-1); }
     .cosa p { white-space: pre-line; overflow-wrap: anywhere; }
-    .cosa small { color: var(--muted); }
   </style>
 </head>
 <body>
@@ -34,18 +43,30 @@
     </div>
   </header>
   <main class="guia wrap">
-    <div class="guia-contenido">
-      <h1>Cosas de aquí</h1>
-      <p>Lo que solo sabemos la gente de Aledo, contado por los vecinos. Cada texto es el recuerdo de quien lo manda; lo revisamos antes de publicarlo.</p>
-      <p><a class="btn btn--primary" id="contar" href="#" target="_blank" rel="noopener" hidden>Cuenta la tuya</a></p>
-      <p id="pronto" hidden><strong>Muy pronto podrás mandarnos la tuya desde aquí.</strong> Ve pensando cuál.</p>
-      <div id="cosas"><p>Cargando…</p></div>
-      <p>¿Sale algo sobre ti que quieres quitar? <a href="/legal.html#contacto">Escríbenos</a>.</p>
+    <div>
+      <div class="estreno">
+        <span class="sello" id="sello">Próximamente</span>
+        <h1>Cosas de aquí</h1>
+        <p>Se vienen cositas. Un rincón para guardar lo que solo sabemos la gente de Aledo, contado por los propios vecinos.</p>
+        <figure><img src="/fotos/pueblo-panoramica.jpg" alt="Aledo sobre su peña, con la torre y la iglesia"><figcaption>Descubre Aledo</figcaption></figure>
+      </div>
+      <div class="fichas" id="cosas">
+        <section class="ficha" data-apartado="Historias y leyendas"><i aria-hidden="true">📖</i><h2>Historias y leyendas</h2><p>Lo que contaban los abuelos al fresco.</p><p><em>¿Cuál te contaron a ti?</em></p></section>
+        <section class="ficha" data-apartado="Palabras y dichos"><i aria-hidden="true">💬</i><h2>Palabras y dichos</h2><p>Cómo se habla aquí y qué significa.</p><p><em>¿Qué palabra solo se oye en Aledo?</em></p></section>
+        <section class="ficha" data-apartado="Recetas de casa"><i aria-hidden="true">🍲</i><h2>Recetas de casa</h2><p>Lo que se guisa en casa y no sale en las cartas.</p><p><em>¿Cómo lo hacía tu madre?</em></p></section>
+        <section class="ficha" data-apartado="Lugares y parajes"><i aria-hidden="true">🧭</i><h2>Lugares y parajes</h2><p>Los nombres de verdad de cada rincón.</p><p><em>¿Cómo llamáis a ese sitio?</em></p></section>
+        <section class="ficha" data-apartado="Recuerdos de antes"><i aria-hidden="true">🕰️</i><h2>Recuerdos de antes</h2><p>Oficios, personajes y sitios que ya no están.</p><p><em>¿Qué echas de menos?</em></p></section>
+      </div>
+      <div class="cierre">
+        <p id="pronto"><strong>Muy pronto podrás mandarnos la tuya desde aquí.</strong><br>Ve pensando cuál.</p>
+        <p><a class="btn btn--primary" id="contar" href="#" target="_blank" rel="noopener" hidden>Cuenta la tuya</a></p>
+        <p>Cada texto lo revisamos antes de publicarlo. ¿Sale algo sobre ti que quieres quitar? <a href="/legal.html#contacto">Escríbenos</a>.</p>
+      </div>
     </div>
   </main>
   <footer class="guia-pie">
     <div class="wrap"><a href="/">Descubre Aledo</a><a href="/legal.html">Aviso legal y contacto</a></div>
   </footer>
-<script defer src="/assets/cosas.js?v=1"></script>
+<script defer src="/assets/cosas.js?v=2"></script>
 </body>
 </html>
