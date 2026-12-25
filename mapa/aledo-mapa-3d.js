@@ -962,6 +962,28 @@
       gl.activeTexture(gl.TEXTURE0);
     }
     let hilo, anterior;
+    // Posición real del sol en Aledo (37,79° N, 1,57° O) para el día de hoy y la hora del reloj de España.
+    // En el mapa: x es el este y −z el norte.
+    const enAledo=zona=>new Date(new Date().toLocaleString('en-US',{timeZone:zona}));
+    const hoy=enAledo('Europe/Madrid'), huso=Math.round((hoy-enAledo('UTC'))/36e5);
+    const g=2*Math.PI/365*Math.floor((hoy-new Date(hoy.getFullYear(),0,1))/864e5);
+    const ecuacion=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)); // minutos
+    const decl=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+    const latitud=37.794*Math.PI/180, mediodia=12+huso+1.573/15-ecuacion/60;
+    const medioDia=Math.acos((Math.sin(-.0145)-Math.sin(latitud)*Math.sin(decl))/(Math.cos(latitud)*Math.cos(decl)))*12/Math.PI;
+    const amanece=mediodia-medioDia, anochece=mediodia+medioDia;
+    function astro(hora) {
+      const H=(hora-mediodia)*Math.PI/12;
+      const este=-Math.cos(decl)*Math.sin(H);
+      const norte=Math.cos(latitud)*Math.sin(decl)-Math.sin(latitud)*Math.cos(decl)*Math.cos(H);
+      const alto=Math.sin(latitud)*Math.sin(decl)+Math.cos(latitud)*Math.cos(decl)*Math.cos(H);
+      return unit([este,Math.max(.13,alto),-norte]); // con el sol muy bajo las sombras no se hacen infinitas
+    }
+    // Los colores del cielo están pensados para amanecer a las 7 y anochecer a las 20: se estiran al día de hoy
+    function horaCielo(h) {
+      const p=[[0,0],[amanece,7],[mediodia,13.5],[anochece,20],[24,24]], i=Math.max(1,p.findIndex(q=>q[0]>h));
+      const a=p[i-1],b=p[i]; return Math.min(23.99,a[1]+(h-a[0])/(b[0]-a[0])*(b[1]-a[1]));
+    }
     function iluminar(hora) {
       const tonos=[
         [0,'#192941','#353850',.04],
@@ -973,10 +995,10 @@
         [22,'#192941','#353850',.04],
         [24,'#192941','#353850',.04]
       ];
-      const i=tonos.findIndex(a=>a[0]>hora),a=tonos[i-1],b=tonos[i],t=suavizar((hora-a[0])/(b[0]-a[0]));
+      const cuando=horaCielo(hora), i=tonos.findIndex(a=>a[0]>cuando),a=tonos[i-1],b=tonos[i],t=suavizar((cuando-a[0])/(b[0]-a[0]));
       const tono=j=>color(a[j]).map((v,k)=>mix(v,color(b[j])[k],t));
-      const dia=mix(a[3],b[3],t), tramo=saturar((hora-6)/14), az=-2.2+3.45*tramo**1.63;
-      const sol=dia<.18?unit([-.31,.57,.76]):unit([Math.sin(az),.15+.93*Math.sin(tramo*Math.PI),Math.cos(az)]);
+      const dia=mix(a[3],b[3],t);
+      const sol=dia<.18?unit([-.31,.57,.76]):astro(hora);
       const foco=[-30,0,-200], luz=producto(orto(510,570,15,1700),vista(add(foco,mul(sol,810)),foco));
       const centro2=[-16,-6,-46], luz2=producto(orto(118,118,40,620),vista(add(centro2,mul(sol,320)),centro2));
       if(dia>.15) {
