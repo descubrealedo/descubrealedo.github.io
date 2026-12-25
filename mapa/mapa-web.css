@@ -100,3 +100,6 @@ body {
   .solo-lista #ficha { max-height: 100% }
 }
 .aviso-mapa { margin: .25rem 0; font-size: .72rem; line-height: 1.35; color: #8a3d1b; }
+
+/* Con el menú completo, en pantallas medianas no caben los dos últimos */
+@media (min-width: 1024px) and (max-width: 1279px) { #enlaces-mapa a[href$="#quienes"], #enlaces-mapa a[href$="#ficha"] { display: none } #enlaces-mapa a { padding-inline: 8px } }

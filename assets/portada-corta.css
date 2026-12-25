@@ -100,3 +100,4 @@ html:not([data-completo]) .ticket { position: relative; top: auto; }
 @media (max-width: 339px) { .nav .nav__lupa { display: none !important; } }
 /* En ordenador ya está «Buscar» escrito en el menú */
 @media (min-width: 1024px) { .nav .nav__lupa { display: none !important; } }
+.nav.is-open .nav__actions .nav__lupa { display: none !important; }
