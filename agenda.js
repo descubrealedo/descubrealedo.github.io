@@ -21,7 +21,7 @@ window.AGENDA = [
     cuando: { fija: { mes: 1, dia: 6 } },
     hora: "10:30",
     lugar: "Plaza de la Diputación",
-    descripcion: "Se representa cada 6 de enero desde 1788. Los tres Reyes llegan por tres puntos del pueblo y se encuentran en la plaza; antes, desde las 8:00, la Cuadrilla de Aledo hace migas para quien se acerque."
+    descripcion: "Se representa cada 6 de enero desde 1788. Los tres Reyes llegan por tres puntos del pueblo y se encuentran en la plaza; antes, por la mañana temprano, se hacen migas en las casas de los vecinos."
   },
   {
     nombre: "Encuentro de Cuadrillas Villa de Aledo",
