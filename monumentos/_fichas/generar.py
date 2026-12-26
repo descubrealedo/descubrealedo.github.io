@@ -72,7 +72,7 @@ def ficha(f):
     if "mapa" in f:
         a, b, v = f["mapa"]; u = f'/mapa/#vista={v}'
         sec('', 'mapa', 'En el mapa', f'<h2>Desde el aire</h2><figure class="ancha"><a href="{u}">{img(a, b)}</a><figcaption>Mapa 3D de Descubre Aledo. <a href="{u}">Muévete por el mapa</a>. {MAPA}</figcaption></figure>')
-    sec('tierra', 'ninos', 'Para peques', '<h2>Busca y encuentra</h2><ul class="juego">'+''.join(f'<li><h3>{a}</h3><details><summary>Ver la respuesta</summary><p>{b}</p></details></li>' for a, b in f["juego"])+'</ul>')
+    sec('tierra', 'curiosidades', 'Curiosidades', '<h2>Curiosidades</h2><ul class="juego">'+''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in f["curiosidades"])+'</ul>')
     if "cuento" in f: sec('', '', None, f'<h2>{f["cuento"][0]}</h2><p class="intro" style="max-width:46ch">{f["cuento"][1]}</p>')
     v = f["visita"]; m = (len(v)+1)//2
     sec('', 'visita', 'La visita', f'<h2>Antes de ir</h2><div class="dos">{dl(v[:m])}{dl(v[m:])}</div>', ' style="background:#ebe3cf"')
@@ -122,7 +122,7 @@ def main():
             h = h.replace('"/monumentos/', '"').replace('/assets/fuentes/', 'fuentes/').replace('<link rel="icon" href="/favicon.ico">\n', '')
             h = re.sub(r'href="/(?!/)', 'href="https://descubrealedo.es/', h)
             t = re.search(r'<title>(.*?)</title>', h)[1]
-            h = h.replace('</title>', f'</title>\n<meta name="claude:search" content="{t}. Página ilustrada en verde y tierra con historia, dibujos, preguntas para niños y datos para la visita. Prueba privada.">', 1)
+            h = h.replace('</title>', f'</title>\n<meta name="claude:search" content="{t}. Página ilustrada en verde y tierra con historia, dibujos, curiosidades y datos para la visita. Prueba privada.">', 1)
             (d/(f'{s or "index"}.html')).write_text(h)
         for x in ('ficha.css', 'ficha.js'): shutil.copy(MON/x, d/x)
         shutil.copytree(MON/'img', d/'img', dirs_exist_ok=True)
