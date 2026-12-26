@@ -109,3 +109,5 @@
 @media (max-width: 560px) { .guia-dia li { grid-template-columns: 1fr; } }
 .guia-entrada .guia-destacado { margin-block: var(--s-4); }
 .guia-entrada .guia-destacado dd:last-child { margin-bottom: 0; }
+.guia .guia-dibujo { max-width: 620px; margin-top: var(--s-3); }
+.guia .guia-dibujo img { aspect-ratio: auto; height: auto; }
