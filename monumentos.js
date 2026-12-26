@@ -189,7 +189,17 @@ window.MONUMENTOS = [
 ];
 
 // Más sitios, sin ficha propia (ahora mismo todos la tienen).
-window.RINCONES = [];
+// Más rincones: sitios con nombre propio, sin foto, sin tablilla y sin punto en el mapa
+window.RINCONES = [
+  { zona: "En el pueblo", sitios: [
+    ["Calle de los Romanos", "Mirador al oeste, excavado en la roca. Fíjate en las paredes: hay conchas y erizos fósiles de cuando esto era mar, hace unos siete millones de años."],
+    ["Torre del Agujero", "Una de las torres de la muralla que cerraba la villa."]
+  ] },
+  { zona: "El agua del castillo", sitios: [
+    ["Pozo de los Moros", "Galería medieval en la ladera suroeste, con una escalera de caracol tallada en la roca. Daba agua al castillo para aguantar los asedios, y la Torre del Agua la defendía. Es Bien de Interés Cultural."],
+    ["Mina del Caracol", "Galería del siglo XVI que sacaba el agua del Pozo de los Moros para regar la huerta."]
+  ] }
+];
 
 // Vistas del pueblo de la portada y las cabeceras
 window.CREDITOS_PUEBLO = {

@@ -46,6 +46,9 @@
   (window.MONUMENTOS || []).forEach(function (m) {
     mete('Qué ver', m.nombre, m.descripcion.split('. ')[0], '/#todos-los-monumentos', m.descripcion + ' monumento visitar ver');
   });
+  (window.RINCONES || []).forEach(function (z) {
+    z.sitios.forEach(function (s) { mete('Qué ver', s[0], s[1].split('. ')[0], '/turismo/#guia-monumentos', s[1] + ' rincon visitar ver'); });
+  });
   (window.AGENDA || []).forEach(function (a) {
     mete('Fiesta', a.nombre, a.lugar || 'Aledo', '/fiestas/', a.descripcion + ' fiesta agenda');
   });

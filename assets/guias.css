@@ -72,12 +72,23 @@
 .guia .guia-lista { padding: 0; }
 .guia .guia-lista > li { padding-block: var(--s-4); border-top: 1px solid var(--line); }
 .guia .guia-lista > li + li { margin: 0; }
-.guia .guia-lista h3, .guia .guia-fichas h3 { margin: 0 0 var(--s-1); font-size: var(--t-card); }
-.guia .guia-lista p, .guia .guia-fichas p { margin: 0 0 var(--s-1); }
+.guia .guia-lista h3 { margin: 0 0 var(--s-1); font-size: var(--t-card); }
+.guia .guia-lista p { margin: 0 0 var(--s-1); }
 .guia .guia-meta { color: var(--muted); }
 .guia .guia-meta a, .guia .guia-lista h3 a { display: inline-block; padding-block: var(--s-2); }
-.guia .guia-fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--s-6) var(--s-5); margin: 0 0 var(--s-6); padding: 0; }
-.guia .guia-fichas figure { margin-bottom: var(--s-3); }
+.guia-pestanas { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
+.guia-pestanas button { min-height: 44px; padding: 0 var(--s-3); border: 1px solid var(--p-action); border-radius: 999px; background: none; color: var(--p-action); font: 600 .95rem var(--font-text); cursor: pointer; }
+.guia-pestanas button[aria-pressed="true"] { background: var(--p-action); color: var(--p-action-ink); }
+.guia .guia-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr)); gap: var(--s-4) var(--s-3); margin: 0; padding: 0; list-style: none; align-items: start; }
+.guia-tarjetas li:has(details[open]) { grid-column: 1 / -1; }
+.guia-tarjetas details[open] { display: block; max-width: 640px; }
+.guia-tarjetas summary { display: block; cursor: pointer; list-style: none; }
+.guia-tarjetas summary::-webkit-details-marker { display: none; }
+.guia-tarjetas img, .guia-sinfoto { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.guia-sinfoto { background: #194631 url(/fotos/mon-sin-foto.svg) center / cover; }
+.guia-nombre { display: flex; justify-content: space-between; gap: var(--s-2); padding-top: var(--s-2); font-weight: 700; line-height: 1.25; }
+.guia-nombre::after { content: "+"; font-size: 1.3em; line-height: .9; }
+.guia-tarjetas details[open] .guia-nombre::after { content: "–"; }
+.guia-tarjetas details p { margin: var(--s-2) 0 0; }
 .guia .guia-zona { margin-top: var(--s-5); }
 .guia .guia-aviso { font-size: .85rem; }
-.guia .guia-aviso summary { cursor: pointer; min-height: 32px; font-weight: 600; }

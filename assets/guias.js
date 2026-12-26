@@ -62,17 +62,33 @@
   }
 
   // Turismo: monumentos con foto y otros rincones
+  // Tres pestañas de tarjetas pequeñas; la historia se abre al tocar la tarjeta
   var monu = $('guia-monumentos');
   if (monu && window.MONUMENTOS) {
-    monu.innerHTML = [['pueblo', 'En el pueblo'], ['alrededores', 'Por los alrededores']].map(function (z) {
-      return '<h3 class="guia-zona">' + z[1] + '</h3><ul class="guia-fichas">' + window.MONUMENTOS.filter(function (m) { return m.zona === z[0]; }).map(function (m) {
-      return '<li><figure><img src="/' + e(m.foto) + '" alt="' + e(m.nombre) + '" loading="lazy" decoding="async" style="object-position:' + e(m.encuadre || '50% 50%') + '">' +
-        (m.credito ? '<figcaption>Foto: ' + e(m.credito) + '</figcaption>' : '') + '</figure><h3>' + e(m.nombre) + '</h3><p>' + e(m.descripcion) + '</p>' +
-        (m.aviso ? '<details class="guia-aviso"><summary>⚠ Antes de ir</summary><p>' + e(m.aviso) + '</p></details>' : '') + '</li>';
+    var rincones = window.RINCONES || [];
+    var tarjetas = function (zona) {
+      return '<ul class="guia-tarjetas">' + window.MONUMENTOS.filter(function (m) { return m.zona === zona; }).map(function (m) {
+        var sinFoto = /sin-foto/.test(m.foto);
+        return '<li><details><summary>' + (sinFoto ? '<span class="guia-sinfoto" aria-hidden="true"></span>' :
+          '<img src="/' + e(m.foto) + '" alt="" loading="lazy" decoding="async" style="object-position:' + e(m.encuadre || '50% 50%') + '">') +
+          '<span class="guia-nombre">' + e(m.nombre) + '</span></summary><div><p>' + e(m.descripcion) + '</p>' +
+          (m.aviso ? '<p class="guia-aviso"><strong>Antes de ir:</strong> ' + e(m.aviso) + '</p>' : '') +
+          (m.credito ? '<p class="guia-meta">Foto: ' + e(m.credito) + '</p>' : '') + '</div></details></li>';
       }).join('') + '</ul>';
-    }).join('') + (window.RINCONES || []).map(function (z) {
+    };
+    var grupos = [['En el pueblo', tarjetas('pueblo')], ['Alrededores', tarjetas('alrededores')]];
+    if (rincones.length) grupos.push(['Más rincones', rincones.map(function (z) {
       return '<h3 class="guia-zona">' + e(z.zona) + '</h3><dl>' + z.sitios.map(function (s) { return '<dt>' + e(s[0]) + '</dt><dd>' + e(s[1]) + '</dd>'; }).join('') + '</dl>';
-    }).join('');
+    }).join('')]);
+    monu.innerHTML = '<div class="guia-pestanas" role="group" aria-label="Elegir zona">' + grupos.map(function (g, i) {
+      return '<button type="button" aria-pressed="' + !i + '" aria-controls="guia-zona-' + i + '">' + g[0] + '</button>';
+    }).join('') + '</div>' + grupos.map(function (g, i) { return '<div id="guia-zona-' + i + '"' + (i ? ' hidden' : '') + '>' + g[1] + '</div>'; }).join('');
+    var pestanas = [].slice.call(monu.querySelectorAll('.guia-pestanas button'));
+    pestanas.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        pestanas.forEach(function (o, j) { o.setAttribute('aria-pressed', i === j); $('guia-zona-' + j).hidden = i !== j; });
+      });
+    });
   }
 
   // Gastronomía: todos los bares y restaurantes, por orden alfabético
