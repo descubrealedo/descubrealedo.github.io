@@ -101,3 +101,10 @@ html:not([data-completo]) .ticket { position: relative; top: auto; }
 /* En ordenador ya está «Buscar» escrito en el menú */
 @media (min-width: 1024px) { .nav .nav__lupa { display: none !important; } }
 .nav.is-open .nav__actions .nav__lupa { display: none !important; }
+/* Menú del móvil: llega hasta abajo entero, sin barra fija que tape las últimas secciones */
+@media (max-width: 1023px) {
+  .nav.is-open .nav__links { bottom: auto; height: calc(100vh - var(--nav)); height: calc(100dvh - var(--nav)); padding-bottom: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .nav.is-open .nav__item { flex: none; }
+  .nav.is-open .nav__links::after { content: ""; flex: none; height: calc(96px + env(safe-area-inset-bottom)); }
+  .nav.is-open .nav__actions { display: none !important; }
+}
