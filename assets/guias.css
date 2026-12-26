@@ -92,22 +92,3 @@
 .guia-tarjetas details p { margin: var(--s-2) 0 0; }
 .guia .guia-zona { margin-top: var(--s-5); }
 .guia .guia-aviso { font-size: .85rem; }
-
-/* Auto de Reyes: el día paso a paso */
-.guia-botones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
-.guia-botones a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
-.guia-contenido ol.guia-dia { list-style: none; padding: 0; margin-top: var(--s-4); }
-.guia-dia li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--s-1) var(--s-4); padding-block: var(--s-4); border-top: 1px solid var(--line); }
-.guia-contenido .guia-dia li + li { margin: 0; }
-.guia-dia b { font: 400 1.25rem/1.25 var(--font-display); color: var(--muted); }
-.guia-dia h3 { font-size: var(--t-card); }
-.guia .guia-dia h3 { margin-bottom: var(--s-1); }
-.guia-dia .es-hora b { font-size: 2.1rem; line-height: 1; color: #b4532a; }
-.guia .guia-cartel { max-width: 340px; margin-bottom: var(--s-4); }
-.guia .guia-cartel img { aspect-ratio: auto; height: auto; }
-.guia-cartel figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
-@media (max-width: 560px) { .guia-dia li { grid-template-columns: 1fr; } }
-.guia-entrada .guia-destacado { margin-block: var(--s-4); }
-.guia-entrada .guia-destacado dd:last-child { margin-bottom: 0; }
-.guia .guia-dibujo { max-width: 620px; margin-top: var(--s-3); }
-.guia .guia-dibujo img { aspect-ratio: auto; height: auto; }
