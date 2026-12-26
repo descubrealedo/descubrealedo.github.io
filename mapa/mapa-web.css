@@ -103,3 +103,5 @@ body {
 
 /* Con el menú completo, en pantallas medianas no caben los dos últimos */
 @media (min-width: 1024px) and (max-width: 1279px) { #enlaces-mapa a[href$="#quienes"], #enlaces-mapa a[href$="#ficha"] { display: none } #enlaces-mapa a { padding-inline: 8px } }
+/* Menú del móvil: margen abajo para que la última sección no quede cortada */
+@media (max-width: 1023px) { #menu-mapa[aria-expanded="true"] + #enlaces-mapa { max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); overscroll-behavior: contain; } #menu-mapa[aria-expanded="true"] + #enlaces-mapa::after { content: ""; height: calc(80px + env(safe-area-inset-bottom)); } }
