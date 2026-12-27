@@ -12,7 +12,7 @@ const lista = window.NEGOCIOS.filter((n) => solo ? solo.split(',').map((x) => x.
   .map((n) => ({ nombre: n.nombre, url: 'https://descubrealedo.es/r/#' + slug(n.nombre), directo: /writereview/.test(window.enlaceResena(n)) }));
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(path.join(raiz, f)).toString('base64');
 const fuentes = fs.readFileSync(path.join(raiz, 'assets/fuentes/fuentes.css'), 'utf8').replace(/url\(["']?([^"')]+)["']?\)/g, (_, u) => `url(${b64(path.join('assets/fuentes', path.basename(u.split('?')[0])), 'font/woff2')})`);
-const icono = b64('herramientas/pegatinas/logo.png', 'image/png');
+const icono = b64('marca/icono.png', 'image/png');
 const movil = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#38450f"/><rect x="25" y="22" width="30" height="52" rx="6" fill="none" stroke="#fffaf0" stroke-width="4.5"/><path d="M36 67h8M64 38q8 10 0 20M72 31q14 17 0 34" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round"/></svg>';
 (async () => {
   for (const n of lista) n.qr = await QR.toString(n.url, { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#1c2408', light: '#ffffff' } });
@@ -26,7 +26,7 @@ const movil = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#
 section{width:210mm;height:296.5mm;padding:9mm 10mm;break-after:page;overflow:hidden}header{font-size:3.2mm;display:flex;align-items:center;gap:2mm;height:7mm}hr{width:50mm;border:0;border-top:.4mm solid #000}
 main{display:grid;grid-template-columns:repeat(${cols},${D}mm);gap:6mm;justify-content:center;padding-top:3mm}
 .p{width:${D}mm;height:${D}mm;border-radius:50%;background:#fffaf0;border:${.9 * u}mm solid #38450f;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:${4.2 * u}mm}
-.p>img{height:${11 * u}mm}mm;height:${11 * u}mm;mix-blend-mode:multiply;clip-path:inset(4%)}.p h1{font:600 ${6.2 * u}mm/1 Literata,serif;letter-spacing:-.02em;margin:${1.2 * u}mm 0 ${2.8 * u}mm}
+.p>img{height:${11 * u}mm}.p h1{font:600 ${6.2 * u}mm/1 Literata,serif;letter-spacing:-.02em;margin:${1.2 * u}mm 0 ${2.8 * u}mm}
 .dos{display:flex;gap:${5 * u}mm}.dos b{display:block;font-size:${3.3 * u}mm;margin-top:${1.4 * u}mm}.m svg,.q i{display:block;width:${26 * u}mm;height:${26 * u}mm}.q i{background:#fff;padding:${1.6 * u}mm}.q svg{display:block;width:100%;height:100%}
 .p h2{font:700 ${4 * u}mm/1.12 Figtree;color:#8f2f22;margin-top:${2.6 * u}mm;width:${50 * u}mm;height:${9 * u}mm;display:flex;align-items:center;justify-content:center;text-wrap:balance}.p span{font-size:${2.7 * u}mm;margin-top:${.8 * u}mm}
 .t{padding:16mm}h3{font:600 9mm/1.1 Literata,serif}.t p{font-size:4.2mm;margin:4mm 0 6mm}table{border-collapse:collapse;width:100%;font-size:3.9mm}td:last-child{white-space:nowrap;font-size:3.6mm}td{border-top:.2mm solid #999;padding:2.3mm 2mm 2.3mm 0;vertical-align:top}td:first-child{font-weight:700}small{color:#8f2f22}</style>${hojas.join('')}`;
